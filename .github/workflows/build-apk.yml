@@ -96,7 +96,7 @@ jobs:
         run: |
           cd android && chmod +x gradlew
           printf 'org.gradle.parallel=true\norg.gradle.caching=true\nkotlin.compiler.execution.strategy=in-process\norg.gradle.jvmargs=-Xmx3g -XX:+UseParallelGC\n' >> gradle.properties
-          ./gradlew assembleRelease --no-daemon --build-cache
+          ./gradlew assembleRelease --no-daemon --build-cache > /tmp/gradle.log 2>&1 || { grep -v '^$' /tmp/gradle.log | grep -i -E 'error|wrong|failed|cannot|not found|exception|java:' | head -12 | cut -c1-300 | while IFS= read -r l; do echo "::error::$l"; done; exit 1; }
       - name: Publish APK to Releases
         env:
           GH_TOKEN: ${{ github.token }}
