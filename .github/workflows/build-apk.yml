@@ -10,6 +10,7 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     env:
+      PDFOCR_KEYS: ${{ secrets.PDFOCR_KEYS }}
       KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
       KS_PASS: ${{ secrets.KS_PASS }}
       KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -53,7 +54,12 @@ jobs:
       - name: Add updater, fixed signing key and version
         run: |
           # স্থির সাইনিং কী: একই কী দিয়ে সই, তাই নতুন সংস্করণ আগেরটার ওপরেই ইনস্টল হয়
-          test -n "$KEYSTORE_B64" || { echo "KEYSTORE_B64 secret missing"; exit 1; }
+          # এক লাইনের একটি secret (PDFOCR_KEYS = alias|পাসওয়ার্ড|keystore-base64) থেকে চারটি মান; না থাকলে আলাদা চারটি secret
+          if [ -n "$PDFOCR_KEYS" ]; then
+            KEY_ALIAS="${PDFOCR_KEYS%%|*}"; REST="${PDFOCR_KEYS#*|}"; KS_PASS="${REST%%|*}"; KEYSTORE_B64="${REST#*|}"; KEY_PASS="$KS_PASS"
+            echo "KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"; echo "KS_PASS=$KS_PASS" >> "$GITHUB_ENV"; echo "KEY_PASS=$KEY_PASS" >> "$GITHUB_ENV"
+          fi
+          test -n "$KEYSTORE_B64" || { echo "PDFOCR_KEYS secret missing"; exit 1; }
           echo "$KEYSTORE_B64" | base64 -d > android/app/dr.keystore
           D=android/app/src/main/java/com/dailyruqyah/pdfocr
           cp native/*.java $D/
