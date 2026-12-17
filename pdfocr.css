@@ -184,3 +184,5 @@ html:has(#drPdfOcr:not([hidden])) body{overflow:hidden}
 .po-card .po-meth .po-mb:active,.po-card .po-meth .po-mb.run{background:var(--primary-light);color:var(--primary);border-color:var(--border)}
 .po-card .po-meth .po-mb:disabled:not(.run){background:var(--bg);color:var(--text-sub);border-color:var(--border);opacity:.5}
 .po-card .po-meth .po-mb.run:disabled{opacity:1}
+
+#drPdfOcr .po-head{border-radius:18px;margin:0 0 10px;padding:12px 14px}
