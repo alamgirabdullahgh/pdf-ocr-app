@@ -1,0 +1,25 @@
+const V="dr-shell-v1";
+// PDF to OCR — অফলাইনে অ্যাপ খোলার জন্য
+const SHELL=["./","index.html","style.css?v=1","note.css?v=1","pdfocr.css?v=1","note.js?v=1","pdfocr.js?v=1","app.js?v=1","boot.js?v=1","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","data/lib/pdf.min.js?v=1","data/lib/pdf.worker.min.js?v=1","data/lib/pdf-lib.min.js?v=1","fonts/noto-sans-bengali-bengali-wght.woff2","fonts/noto-sans-bengali-latin-wght.woff2","fonts/indopak-waqf-lazim.woff2"];
+self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("dr-shell-")&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener("fetch",e=>{
+ const r=e.request,u=new URL(r.url);
+ if(r.method!=="GET"||u.origin!==location.origin)return;
+ if(/[?&]_c=/.test(u.search))return;                                        // সংস্করণ-যাচাইয়ের অনুরোধ: সরাসরি নেট থেকে, ক্যাশে নকল নয়
+ if(u.pathname.indexOf("/_capacitor_file_/")===0)return;                  // ফোনের ভেতরের অডিও ফাইল: সরাসরি, ক্যাশে নকল নয়
+ if(/\/data\/(quran-|hadith-chunks)/.test(u.pathname))return;                 // বড় ডেটা: অ্যাপের নিজস্ব ক্যাশ
+ /* ওয়েবসাইট (ব্লগের iframe) ও অ্যাপ সবসময় সর্বশেষ সংস্করণ দেখাবে: পাতা ও যেসব ফাইলের ঠিকানায় ?v= নেই সেগুলো আগে নেট থেকে (ব্রাউজারের HTTP ক্যাশ এড়িয়ে) আনে; নেট না থাকলে বা ৪ সেকেন্ডে সাড়া না এলে ক্যাশ থেকে (অফলাইন কাজ করে) */
+ const fresh=r.mode==="navigate"||(!/[?&]v=/.test(u.search)&&/\.(html|js|css|json|webmanifest)$/.test(u.pathname));
+ e.respondWith(caches.open(V).then(async c=>{
+  if(fresh){
+   const key=r.mode==="navigate"?r:r;
+   try{
+    const res=await Promise.race([fetch(r,{cache:"no-cache"}),new Promise((_,j)=>setTimeout(()=>j(0),4000))]);
+    if(res&&res.ok){c.put(r,res.clone());return res}
+   }catch(_){}
+   return (await c.match(key,{ignoreSearch:r.mode==="navigate"}))||(r.mode==="navigate"?await c.match("index.html"):Response.error());
+  }
+  const hit=await c.match(r);
+  const net=fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}).catch(()=>null);
+  return hit||await net||Response.error()}))});

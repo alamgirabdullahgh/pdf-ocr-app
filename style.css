@@ -1,0 +1,1350 @@
+/* ফন্ট: পুরো অ্যাপে মাত্র দুটি — বাংলা (ও ইংরেজি সংখ্যা/অক্ষর): Noto Sans Bengali; আরবি: IndoPak (মাসনুন রুকইয়াহর কুরআনের ফন্ট) */
+@font-face{font-family:"DR Bangla";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-bengali-bengali-wght.woff2) format("woff2-variations");size-adjust:90%;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"DR Bangla";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-bengali-latin-wght.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DR Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/indopak-waqf-lazim.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF,U+E000-F8FF}
+/* Daily Ruqyah — premium থিম: গভীর পান্না-সবুজ + সোনালি, হাতির-দাঁতের মতো উষ্ণ জমিন */
+:root{--mf-paper:#fbf6e9;--mf-ink:#2d3a6b;--mf-accent:#c2762b;--mf-line:#c9c3a8;--mf-head:#ece9f6;--mf-font:var(--font-ar)}
+:root{--primary:#0a5240;--primary-dark:#073b2e;--primary-light:#e4efe9;--accent:#b8923a;--accent-light:#f6efdc;--danger:#c0392b;--danger-light:#fbe4e0;--info:#0b6aa0;--info-light:#e0f0f8;--success:#16794c;--warning:#b36b00;--warning-light:#fff6e0;--bg:#f3efe4;--card-bg:#fffdf9;--border:#d9d1b8;--border-light:#e8e2d0;--text-main:#16241e;--text-sub:#3c5247;--text-muted:#68786f;--radius-sm:8px;--radius-md:12px;--radius-lg:18px;--shadow-card:0 1px 0 rgba(255,255,255,.8) inset,0 12px 32px -14px rgba(7,59,46,.28),0 2px 6px rgba(7,59,46,.06);--shadow-pop:0 10px 30px rgba(7,59,46,.25);--bar-h:56px;--ar-size:26px;--font-main:"DR Bangla",system-ui,sans-serif;--font-ar:"DR Arabic","Noto Naskh Arabic",serif;--font-head:var(--font-main);--font-display:var(--font-main)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar-h) + 12px)}
+html{background:var(--bg)}
+body{color:var(--text-main);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:lining-nums;background:var(--bg);margin:0;padding:0 0 40px;font-family:var(--font-main);background-image:radial-gradient(1200px 380px at 50% -120px,rgba(10,82,64,.10),transparent 70%);background-repeat:no-repeat}
+body.dr-lock{overflow:hidden}
+button,input,select{font-family:inherit}
+@media (prefers-color-scheme:dark){
+ :root{--primary:#1fa07a;--primary-dark:#0f6e52;--primary-light:#16271f;--accent:#d8b25a;--accent-light:#2a2417;--danger-light:#3a1f1c;--bg:#08100d;--card-bg:#101b16;--border:#2a4034;--border-light:#1f3027;--text-main:#e8f0ea;--text-sub:#b3c9bb;--text-muted:#8ea599;--shadow-card:0 1px 0 rgba(255,255,255,.04) inset,0 14px 34px -14px rgba(0,0,0,.7);--shadow-pop:0 10px 30px rgba(0,0,0,.6)}
+ body{background-image:radial-gradient(1200px 380px at 50% -120px,rgba(31,160,122,.14),transparent 70%)}
+ .rs-vt mark{color:#ff8a80!important}
+ .rs-bar{box-shadow:0 6px 22px rgba(0,0,0,.4)!important}
+}
+/* ---------- উপরের বার ---------- */
+.dr-top{position:sticky;top:0;z-index:30;padding:env(safe-area-inset-top) 0 0;background:none;box-shadow:none;border-radius:0;color:#fff}
+body.is-home .dr-top{position:relative}
+body.is-home #drWidget .drw{border-radius:24px 24px 0 0}
+/* লোগো-নামের বার সব পাতায় হুবহু এক */
+.dr-brand{box-sizing:border-box;width:calc(100% - 24px);max-width:660px;margin:0 auto;background:linear-gradient(160deg,#052e24 0%,#0a5240 60%,#0d6650 100%);border-radius:0 0 24px 24px;box-shadow:0 8px 18px -10px rgba(5,46,36,.6)}
+#drWidget{padding:0 12px}
+.dr-menu{flex:none;width:44px;height:44px;border:0;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
+.dr-menu:active{background:rgba(255,255,255,.2)}
+.dr-brand{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:var(--bar-h);padding:0 8px}
+.dr-brand img{width:30px;height:30px;border-radius:9px;box-shadow:0 0 0 1.5px rgba(216,178,90,.7)}
+.dr-brand span{font-family:var(--font-display);font-size:20px;letter-spacing:.07em;font-weight:700;color:#f6e9c4;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.dr-bar-sp{flex:none;width:44px}
+/* ---------- সাইডবার ---------- */
+.dr-scrim{position:fixed;inset:0;z-index:40;background:rgba(3,20,15,.55);opacity:0;pointer-events:none;transition:opacity .25s;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.dr-scrim.on{opacity:1;pointer-events:auto}
+.dr-side{position:fixed;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:50;box-sizing:border-box;width:min(84vw,330px);min-height:50vh;min-height:50dvh;max-height:calc(100vh - 66px - env(safe-area-inset-bottom) - env(safe-area-inset-top) - 8px);max-height:calc(100dvh - 66px - env(safe-area-inset-bottom) - env(safe-area-inset-top) - 8px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--card-bg);transform:translateX(104%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;box-shadow:var(--shadow-pop);padding-bottom:0;border-radius:22px 0 0 22px}
+.dr-side.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.dr-side-head{display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 16px 18px;background:linear-gradient(135deg,#052e24,#0a5240 65%,#0d6650);color:#fff;border-radius:22px 0 0 0;box-shadow:0 1px 0 rgba(216,178,90,.6)}
+.dr-side-head img{width:46px;height:46px;border-radius:13px;box-shadow:0 0 0 2px rgba(216,178,90,.75)}
+.dr-side-head div{flex:1;min-width:0}
+.dr-side-head b{display:block;font-family:var(--font-display);font-size:20px;letter-spacing:.06em;color:#f6e9c4}
+.dr-side-head small{display:block;font-size:12px;opacity:.8;margin-top:2px}
+.dr-x{flex:none;width:36px;height:36px;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:15px;cursor:pointer}
+.dr-side-sec{margin:18px 18px 6px;font-size:11.5px;font-weight:700;letter-spacing:.09em;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.dr-side-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.dr-nav{display:flex;align-items:center;gap:13px;margin:2px 10px;padding:9px 10px;border-radius:14px;color:var(--text-main);text-decoration:none;font-size:15.5px;font-weight:600;position:relative;transition:background .15s}
+.dr-nav i{flex:none;width:38px;height:38px;border-radius:12px;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px;font-weight:700;border:1px solid var(--border-light)}
+.dr-nav i.ar{font-family:var(--font-ar);font-size:20px}
+.dr-nav:active{background:var(--primary-light)}
+.dr-nav.on{background:linear-gradient(90deg,var(--accent-light),transparent);color:var(--primary)}
+.dr-nav.on::before{content:"";position:absolute;left:-10px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
+.dr-nav.on i{background:var(--primary);color:#fff;border-color:var(--primary)}
+/* ---------- মূল কার্ড ---------- */
+.dr-main{padding:14px 12px 0}
+.rs-box{background:var(--card-bg);border:1px solid var(--border-light);border-radius:22px;max-width:660px;margin:0 auto;padding:18px 16px 20px;box-shadow:var(--shadow-card)}
+.rs-box[hidden]{display:none}
+.dr-hello{padding:2px 4px 2px;text-align:center}
+.dr-hello b{display:block;font-size:19px;color:var(--primary);letter-spacing:.01em}
+.dr-hello span{display:block;margin-top:4px;font-size:12.5px;color:var(--text-muted);line-height:1.6}
+.dr-hello::after{content:"";display:block;width:56px;height:2px;margin:12px auto 0;border-radius:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.dr-inst{display:none;margin:0 0 12px;padding:9px 12px;border:1px dashed var(--accent);border-radius:14px;font-size:13px;color:var(--text-sub);background:var(--accent-light)}
+.dr-inst button{margin-left:8px;border:0;background:var(--primary);color:#fff;border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.rs-sub{color:var(--text-muted);font-size:13px;margin:0 0 12px;line-height:1.9}
+.rs-sub div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+/* সার্চ বার */
+.rs-bar{display:flex;align-items:center;gap:4px;margin-top:14px;padding:5px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:18px;box-shadow:0 8px 24px -10px rgba(7,59,46,.28),inset 0 1px 0 rgba(255,255,255,.6);transition:border-color .2s,box-shadow .2s}
+.rs-bar:focus-within{border-color:var(--accent);box-shadow:0 10px 28px -10px rgba(7,59,46,.35),0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.rs-ib{border:0;background:color-mix(in srgb,var(--primary) 9%,transparent);color:var(--primary);border-radius:13px;padding:0;width:44px;height:44px;font-size:19px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .1s}
+
+.rs-ib:active{transform:scale(.94);background:var(--primary);color:#fff}
+.rs-ex{border:1px solid var(--border-light);background:var(--card-bg);color:var(--primary);border-radius:999px;padding:1px 12px;font-size:19px;line-height:1.7;cursor:pointer}
+.rs-ex.bn{font-size:13px;padding:3px 12px;line-height:1.5}
+.rs-tp{display:flex;align-items:center;justify-content:space-between;width:100%;margin:12px 0 0;padding:12px 16px;border:1px solid var(--border);background:linear-gradient(180deg,var(--primary-light),color-mix(in srgb,var(--primary-light) 60%,var(--card-bg)));color:var(--primary);border-radius:16px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:transform .1s,box-shadow .15s}
+.rs-tp i{font-style:normal;font-size:24px;line-height:1;color:var(--accent)}
+.rs-tp:active{transform:scale(.99)}
+.rs-info{color:var(--text-muted);font-size:12.5px;margin:12px 2px}
+.rs-info:empty{display:none}
+.rs-wb{margin-top:6px;border:1px solid var(--border);background:var(--card-bg);color:var(--primary);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s}
+.rs-wb:active{background:var(--primary-light)}
+.rs-wb:disabled{opacity:.7}
+.rs-more{display:block;margin:10px auto 0;border:1px solid var(--border);background:var(--card-bg);color:var(--primary);border-radius:12px;padding:8px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.rs-wc{border:1px solid var(--border-light);border-radius:12px;padding:5px 8px;text-align:center;background:var(--card-bg)}
+.rs-wc.hl{border-color:var(--primary);background:var(--primary);color:#fff}
+/* তালিকা (সার্চের সাজেশন) */
+.rs-rs{display:none;margin-top:12px;border:1px solid var(--border-light);border-radius:16px;background:var(--card-bg);max-height:56vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.rs-rs.on{display:block}
+.rs-rs[data-k=topics]{max-height:none;border:0;background:none;overflow:visible}
+/* ফলাফল: আয়াতের কার্ড */
+.rs-v{padding:0;margin:6px 0 16px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--card-bg);box-shadow:0 8px 22px -14px rgba(7,59,46,.35)}
+.rs-vi{padding:0;border-top:1px dashed var(--border)}
+.rs-v>.rs-vi:first-child{border-top:0}
+.rs-vt{font-size:var(--ar-size);line-height:2.2;text-align:center;padding:16px 14px 4px;font-weight:400}
+.rs-vt mark{background:none;color:#c0171b;border-radius:0;padding:0}
+.rs-vf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:9px 14px;background:var(--primary-light);font-size:12.5px;border-top:1px solid var(--border-light)}
+.rs-ar{unicode-bidi:isolate;font-family:var(--font-ar);direction:rtl}
+#rsQ{flex:1;box-sizing:border-box;border:0;outline:0;background:transparent;color:inherit;padding:10px 6px;font-size:22px;text-align:center;min-width:0;-webkit-appearance:none;appearance:none;font-family:var(--font-ar),var(--font-main),sans-serif;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#rsQ::placeholder{text-align:center;opacity:.55}
+#rsQ::placeholder{opacity:.45;font-size:17px}
+#rsQ::-webkit-search-cancel-button,#rsQ::-webkit-search-decoration{-webkit-appearance:none;display:none}
+#rsX{background:transparent;color:var(--text-muted);font-size:16px}
+.rs-tr{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;align-items:center}
+.rs-tr button{border:1px solid var(--border-light);background:var(--card-bg);color:var(--primary);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:12.5px}
+.rs-tr button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.rs-tr small{flex-basis:100%;color:var(--text-muted);font-size:11.5px;line-height:1.5}
+.rs-pad{display:none;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px;direction:rtl}
+.rs-pad.on{display:grid}
+.rs-pad.bn{direction:ltr}
+.rs-pad.bn button{font-family:inherit!important;font-size:17px;font-weight:600;line-height:1.6}
+.rs-pad .rs-lg{grid-column:1/-1;display:flex;gap:6px;direction:ltr}
+.rs-pad .rs-lg button{flex:1;font-family:inherit!important;font-size:14px;padding:6px 0}
+.rs-pad .rs-lg button.on{background:var(--primary);color:#fff}
+.rs-rs.bn .rs-ri{direction:ltr}
+.rs-rs.bn .rs-ri b{font-family:inherit;font-size:16px;font-weight:600;letter-spacing:0}
+.rs-pad button{border:1px solid var(--border-light);background:var(--card-bg);color:inherit;border-radius:7px;padding:7px 0;font-size:21px;cursor:pointer;font-family:var(--font-ar)!important;font-weight:700;line-height:1.5}
+.rs-pad button:active{background:var(--primary);color:#fff}
+.rs-info:empty{display:none}
+.rs-root{border:0;border-top:1px solid var(--border-light);border-radius:0;margin-top:6px;overflow:visible}
+.rs-rh{display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer}
+.rs-rl{font-size:28px;color:var(--primary);font-weight:700;min-width:84px;text-align:center;display:flex;justify-content:center;gap:9px;direction:rtl}
+.rs-rl span{display:inline-block;direction:rtl}
+.rs-rm{flex:1;font-size:12.5px;color:var(--text-muted);line-height:1.5}
+.rs-rm b{color:inherit}
+.rs-ch{color:var(--text-muted);font-size:13px}
+.rs-forms{display:none;border-top:0;padding:0 0 8px}
+.rs-root.open .rs-forms{display:block}
+.rs-f{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 4px;border-bottom:1px dashed var(--border-light);cursor:pointer}
+.rs-fw{font-size:22px;direction:rtl}
+.rs-fl{font-size:12px;color:var(--text-muted)}
+.rs-fc{font-size:12px;color:#fff;background:var(--primary);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.rs-f.open+.rs-v{display:block}
+.rs-vr{font-size:11.5px;color:var(--text-muted);margin-bottom:3px}
+.rs-wq{font-size:.62em;color:var(--primary);margin:0 .1em;user-select:none}
+.rs-fm{font-size:14px;color:var(--primary);font-weight:600;margin-top:1px}
+.rs-vb mark{background:var(--primary);color:#fff;border-radius:5px;padding:0 3px}
+.rs-vb{font-size:14.5px;line-height:1.7;margin-top:4px;color:inherit}
+.rs-ww{display:none;flex-wrap:wrap;flex-direction:row-reverse;gap:6px;margin-top:8px;direction:rtl}
+.rs-ww.on{display:flex}
+.rs-wa{font-size:20px;line-height:1.7}
+.rs-wm{font-size:11.5px;direction:ltr;opacity:.85}
+.rs-rs.on{display:block}
+.rs-rs .rs-rh2{position:sticky;top:0;background:var(--card-bg);font-size:12.5px;color:var(--text-muted);padding:8px 12px;border-bottom:1px solid var(--border-light)}
+.rs-rs .rs-ri{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px solid var(--border-light);cursor:pointer;direction:rtl}
+.rs-rs .rs-ri:active{background:var(--primary);color:#fff}
+.rs-rs .rs-ri b{font-size:22px;font-weight:400;letter-spacing:.35em;font-family:var(--font-ar)}
+.rs-rs .rs-ri span{font-size:12px;opacity:.75;direction:ltr;white-space:nowrap}
+/* বিষয়ের তালিকা: নাম ওপরে এক লাইনে, বিবরণ নিচে (লম্বা হলে ভেঙে যাবে) */
+.rs-rs .rs-tr{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;direction:ltr;text-align:left;padding:10px 14px}
+.rs-rs .rs-tr b{font-family:inherit;font-size:16px;font-weight:700;letter-spacing:0;white-space:normal;line-height:1.4}
+.rs-rs .rs-tr span{white-space:normal;font-size:12px;line-height:1.5;opacity:.75}
+
+.rs-sum{font-size:14px;margin:4px 0 8px}
+.rs-sum .rs-ar{font-size:19px;color:var(--primary);unicode-bidi:isolate}
+.rs-f{justify-content:flex-start;flex-wrap:wrap;gap:4px 8px;padding:10px 2px;border-bottom:1px solid var(--border-light)}
+.rs-fa{color:var(--primary);font-size:15px;line-height:1;transition:transform .2s}
+.rs-f:not(.open) .rs-fa{transform:rotate(-90deg)}
+.rs-fc{background:none;color:var(--text-main);border-radius:0;padding:0;font-size:13.5px;font-weight:700}
+.rs-fd{color:var(--text-muted)}
+.rs-fw{font-size:22px;color:var(--primary)}
+.rs-fm{font-size:13px;color:var(--text-muted);font-weight:600;margin:0}
+.rs-vb{padding:0 14px 10px}
+.rs-vf .rs-vr{margin:0;font-size:12.5px;color:var(--text-main);font-weight:700}
+.rs-vw{font-size:19px;color:var(--primary);direction:rtl}
+.rs-vm{font-weight:600;color:var(--text-main)}
+.rs-va{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 10px 10px}
+.rs-va .rs-wb{margin:0}.rs-va1{flex-wrap:nowrap;gap:5px;padding:6px 8px 10px}.rs-va1 .rs-wb{padding:5px 9px;font-size:12px;white-space:nowrap;flex:0 0 auto}.rs-va label{margin:0!important}
+.rs-ww{margin:0 10px 10px}
+/* ---------- বিষয়ের তালিকা ---------- */
+.dr-sec{display:flex;align-items:center;gap:10px;margin:18px 4px 8px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.dr-sec:first-child{margin-top:4px}
+.dr-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.dr-row{display:flex;align-items:center;gap:13px;padding:13px 14px;margin:0 0 9px;border:1px solid var(--border-light);border-radius:16px;background:var(--card-bg);box-shadow:0 6px 18px -14px rgba(7,59,46,.5);cursor:pointer;transition:transform .1s,border-color .15s,background .15s;text-align:left;direction:ltr}
+
+.dr-row:active{transform:scale(.99);background:var(--primary-light)}
+.dr-ic{flex:none;width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:var(--primary);background:radial-gradient(circle at 30% 25%,var(--card-bg),var(--primary-light));border:1.5px solid var(--accent)}
+.dr-tx{flex:1;min-width:0}
+.dr-tx b{display:block;font-size:15.5px;line-height:1.4;color:var(--text-main);font-weight:700}
+.dr-tx span{display:block;margin-top:3px;font-size:12px;line-height:1.55;color:var(--text-muted)}
+.dr-end{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.dr-cnt{font-size:11.5px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--border-light);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.dr-cnt:empty{display:none}
+.dr-go{font-size:22px;line-height:1;color:var(--accent)}
+.dr-row.hero{border-color:var(--accent);background:linear-gradient(135deg,var(--card-bg),var(--accent-light))}
+.rs-rs .rs-rh2{position:sticky;top:0;background:var(--card-bg);font-size:12.5px;color:var(--text-muted);padding:9px 14px;border-bottom:1px solid var(--border-light);z-index:1}
+.dr-bak{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:10px 12px;border:1px dashed var(--border);border-radius:14px}
+/* ---------- কুরআন রিডার ---------- */
+.dr-reader{padding:0 0 22px;overflow:clip}
+.dr-rtop{position:sticky;top:calc(var(--bar-h) + env(safe-area-inset-top));z-index:20;padding:10px 12px 10px;background:color-mix(in srgb,var(--card-bg) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-light);border-radius:22px 22px 0 0}
+.dr-seg{display:flex;gap:4px;padding:4px;background:var(--primary-light);border:1px solid var(--border-light);border-radius:14px}
+.dr-seg button{flex:1;min-width:0;border:0;background:none;color:var(--text-sub);padding:8px 2px;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.25;transition:background .15s,color .15s}
+.dr-seg button.on{background:var(--primary);color:#fff;box-shadow:0 4px 12px -4px rgba(7,59,46,.6)}
+.dr-nv{display:flex;align-items:center;gap:6px;margin-top:9px}
+.dr-nv select{flex:1;min-width:0;height:42px;padding:0 10px;border:1px solid var(--border);border-radius:12px;background:var(--card-bg);color:var(--text-main);font-size:14px;font-weight:600}
+.dr-nv button{flex:none;width:42px;height:42px;border:1px solid var(--border);border-radius:12px;background:var(--card-bg);color:var(--primary);font-size:20px;font-weight:700;cursor:pointer}
+.dr-nv button:disabled{opacity:.35}
+.dr-nv button:active{background:var(--primary-light)}
+.dr-nv .fs{width:auto;padding:0 10px;font-size:14px;letter-spacing:-.5px}
+.dr-rbody{padding:14px 12px 0}
+.dr-find{width:100%;height:46px;margin:0 0 12px;padding:0 14px;border:1.5px solid var(--border);border-radius:14px;background:var(--card-bg);color:var(--text-main);font-size:15px;outline:0}
+.dr-find:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+.dr-sl{display:flex;align-items:center;gap:12px;padding:11px 12px;margin:0 0 8px;border:1px solid var(--border-light);border-radius:16px;background:var(--card-bg);cursor:pointer;transition:border-color .15s,background .15s}
+
+.dr-sl:active{background:var(--primary-light)}
+.dr-no{flex:none;position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;color:var(--primary)}
+.dr-no::before{content:"";position:absolute;inset:5px;border:1.5px solid var(--accent);border-radius:7px;transform:rotate(45deg);background:var(--primary-light)}
+.dr-no span{position:relative}
+.dr-sn{flex:1;min-width:0}
+.dr-sn b{display:block;font-size:15.5px;color:var(--text-main)}
+.dr-sn small{display:block;margin-top:2px;font-size:12px;color:var(--text-muted)}
+.dr-sa{flex:none;font-family:var(--font-ar);font-size:24px;color:var(--primary);direction:rtl}
+.dr-hero{margin:2px 0 14px;padding:20px 14px 16px;text-align:center;color:#fff;border-radius:20px;background:linear-gradient(135deg,#052e24,#0a5240 60%,#0d6650);box-shadow:inset 0 0 0 1px rgba(216,178,90,.55),0 14px 30px -16px rgba(5,46,36,.8)}
+.dr-hero .ar{display:block;font-family:var(--font-ar);font-size:38px;line-height:1.5;color:#f6e9c4;direction:rtl}
+.dr-hero b{display:block;margin-top:2px;font-size:17px;letter-spacing:.02em}
+.dr-hero small{display:block;margin-top:4px;font-size:12.5px;opacity:.82}
+.dr-bis{margin:14px 0 4px;text-align:center;font-family:var(--font-ar);font-size:calc(var(--ar-size) + 2px);line-height:2;color:var(--primary);direction:rtl}
+.dr-ay{position:relative;margin:0 0 12px;padding:0;border:1px solid var(--border-light);border-radius:18px;background:var(--card-bg);box-shadow:0 8px 22px -16px rgba(7,59,46,.55);overflow:hidden}
+.dr-ah{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--primary-light);border-bottom:1px solid var(--border-light);font-size:12.5px;color:var(--text-sub)}
+.dr-an{flex:none;min-width:30px;height:30px;padding:0 6px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid var(--accent);background:var(--card-bg);color:var(--primary);font-size:13px;font-weight:800}
+.dr-ah em{font-style:normal;flex:1;min-width:0;font-weight:600}
+.dr-ay .rs-vt{padding:12px 14px 4px;text-align:right;line-height:2.05}
+.dr-ay .rs-vb{padding:6px 16px 14px;font-size:15px;line-height:1.85;color:var(--text-main)}
+.dr-ay.bnonly .rs-vb{padding-top:14px;font-size:16px}
+.dr-ay .rs-ww{margin:4px 12px 12px}
+.dr-ay .rs-va{padding:2px 12px 12px;border-top:0}
+.dr-ay.wordm .rs-ww{display:flex;margin:12px 12px 6px}
+.dr-ay.wordm .rs-wc{padding:6px 9px}
+.dr-ay.wordm .rs-wa{font-size:calc(var(--ar-size) - 3px);line-height:1.9}
+.dr-ay.wordm .rs-wm{font-size:12.5px;line-height:1.45;max-width:110px;margin-top:2px}
+.dr-ay.wordm .rs-vb{border-top:1px dashed var(--border);margin:6px 12px 0;padding:10px 4px 12px;color:var(--text-sub)}
+.dr-audio{margin:0 0 14px;border:1px solid var(--border-light);border-radius:16px;background:var(--card-bg)}
+.dr-audio>summary{list-style:none;cursor:pointer;padding:12px 14px;font-size:14px;font-weight:700;color:var(--primary);display:flex;align-items:center;justify-content:space-between}
+.dr-audio>summary::-webkit-details-marker{display:none}
+.dr-audio>summary::after{content:"›";font-size:22px;line-height:1;color:var(--accent);transition:transform .2s}
+.dr-audio[open]>summary::after{transform:rotate(90deg)}
+.dr-audio>div{padding:0 12px 12px}
+.dr-end-nav{display:flex;gap:8px;margin-top:6px}
+.dr-end-nav button{flex:1;height:46px;border:1px solid var(--border);border-radius:14px;background:var(--primary-light);color:var(--primary);font-size:14px;font-weight:700;cursor:pointer}
+.dr-end-nav button:disabled{display:none}
+@media (min-width:700px){.dr-main{padding-top:22px}.dr-ay .rs-vt{padding:18px 22px 6px}}
+
+
+/* ---------- অ্যাপ আপডেট ---------- */
+
+/* ---------- হাদিস (সার্চের ওপরের অপশন: শুধু কুরআন / হাদিস / কুরআন ও হাদিস) ---------- */
+.hd-scope{display:flex;gap:6px;margin:14px 0 0}
+.hd-scope button{flex:1 1 auto;white-space:nowrap;border:1.5px solid var(--border);background:var(--card-bg);color:var(--text-sub);border-radius:999px;padding:8px 6px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s,color .15s,border-color .15s}
+.hd-scope button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.hd-scope button.on::before{content:"✓ ";font-weight:700}
+.hd-jump{display:block;width:100%;margin:12px 0 0;border:1.5px solid var(--accent);background:var(--accent-light);color:var(--primary);border-radius:14px;padding:9px 12px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center}
+.hd-jump[hidden]{display:none}
+#hdBox{display:none;scroll-margin-top:72px}
+#hdBox.on{display:block}
+#hdBox.b{margin-top:20px;padding-top:6px;border-top:2px solid var(--border-light)}
+.hd-sec{display:none;font-size:16px;font-weight:700;color:var(--primary);margin:10px 2px 2px}
+#hdBox.b .hd-sec{display:block}
+.hd-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+.hd-chips button{border:1px solid var(--border-light);background:var(--card-bg);color:var(--primary);border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.hd-chips button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.hd-chips button:disabled{opacity:.4;cursor:default}
+.hd-info{color:var(--text-muted);font-size:12.5px;margin:10px 2px;line-height:1.7}
+.hd-info:empty{display:none}
+.hd-ex{display:inline-block;border:1px solid var(--border-light);background:var(--card-bg);color:var(--primary);border-radius:999px;padding:3px 12px;margin:4px 4px 0 0;font-size:13px;cursor:pointer;font-family:inherit}
+.hd-card{padding:12px 0;border-top:1px dashed var(--border)}
+.hd-hd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--text-muted);margin-bottom:6px}
+.hd-hd b{color:var(--primary);font-size:13px}
+.hd-gr{background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary);border-radius:999px;padding:1px 9px;font-size:11.5px}
+.hd-ar{font-family:var(--font-ar);font-size:calc(var(--ar-size,26px) - 3px);line-height:2.1;direction:rtl;text-align:right;unicode-bidi:isolate;white-space:pre-line}
+.hd-ar mark,.hd-bn mark{background:var(--accent);color:#fff;border-radius:5px;padding:0 3px}
+.hd-bn{font-size:14.5px;line-height:1.8;margin-top:6px;color:inherit;white-space:pre-line}
+.hd-no{font-size:12.5px;color:var(--text-muted);margin-top:6px}
+.hd-src{font-size:11px;color:var(--text-muted);margin-top:6px}
+.hd-clamp{max-height:9.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.hd-bn.hd-clamp{max-height:8em}
+.hd-more{display:block;margin:12px auto 0;border:1.5px solid var(--primary);background:var(--card-bg);color:var(--primary);border-radius:999px;padding:8px 24px;font-size:14px;cursor:pointer;font-family:inherit}
+.hd-tg{margin:4px 6px 0 0}
+
+/* টাইম উইজেট বোতাম + রুকইয়াহ অডিও অ্যালার্ম */
+.dr-wbar{padding:6px 12px 0;text-align:center}
+.dr-wbar button{border:1px solid var(--border);background:var(--card-bg);color:var(--primary);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.dr-wbar button:active{background:var(--primary-light)}
+#drAlarm .al-note{color:var(--text-muted);font-size:12.5px;line-height:1.7;margin:14px 4px 0}
+#drAlarm .al-warn{display:block;width:100%;margin:12px 0 0;padding:10px 14px;border:1px solid var(--accent);background:var(--accent-light);color:var(--text-main);border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;text-align:left}
+#drAlarm .al-top{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#drAlarm .al-add,#drAlarm .al-save{border:0;background:var(--primary);color:#fff;border-radius:12px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+#drAlarm .al-stop{border:1px solid var(--danger);background:var(--danger-light);color:var(--danger);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+#drAlarm .al-form{margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:16px;background:var(--card-bg)}
+#drAlarm .al-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#drAlarm .al-row label{flex:none;width:64px;font-size:13px;color:var(--text-muted)}
+#drAlarm .al-row input,#drAlarm .al-row select{flex:1;min-width:0;padding:9px 10px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:inherit;font-size:15px;font-family:inherit}
+#drAlarm .al-days{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0 12px}
+#drAlarm .al-days button{border:1px solid var(--border);background:var(--card-bg);color:var(--text-muted);border-radius:999px;padding:6px 10px;font-size:12.5px;cursor:pointer;font-family:inherit}
+#drAlarm .al-days button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+#drAlarm .al-msg{color:var(--danger);font-size:12.5px;margin-bottom:8px}
+#drAlarm .al-save{width:100%}
+#drAlarm .al-card{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:12px 14px;border:1px solid var(--border);border-radius:16px;background:var(--card-bg);box-shadow:0 8px 22px -16px rgba(7,59,46,.35)}
+#drAlarm .al-card.off{opacity:.55}
+#drAlarm .al-time{font-size:22px;font-weight:700;color:var(--primary)}
+#drAlarm .al-t{font-size:13px;margin-top:2px;line-height:1.5}
+#drAlarm .al-d{font-size:12px;color:var(--text-muted);margin-top:2px}
+#drAlarm .al-r{display:flex;align-items:center;gap:6px;flex:none}
+#drAlarm .al-i{border:1px solid var(--border);background:var(--card-bg);border-radius:10px;width:36px;height:36px;font-size:15px;cursor:pointer;color:var(--primary)}
+#drAlarm .al-sw{position:relative;display:inline-block;width:46px;height:26px}
+#drAlarm .al-sw input{opacity:0;width:0;height:0}
+#drAlarm .al-sw i{position:absolute;inset:0;background:var(--border);border-radius:26px;transition:.2s}
+#drAlarm .al-sw i::before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+#drAlarm .al-sw input:checked+i{background:var(--primary)}
+#drAlarm .al-sw input:checked+i::before{transform:translateX(20px)}
+
+.hd-books{margin:10px 0 2px}
+.hd-bt{font-size:13px;color:var(--text-muted);margin:6px 2px}
+.hd-bk{display:inline-block;border:1px solid var(--border-light);background:var(--card-bg);color:var(--primary);border-radius:12px;padding:7px 12px;margin:4px 6px 0 0;font-size:14px;cursor:pointer;font-family:inherit}
+.hd-bk:active{background:var(--primary);color:#fff}
+.hd-back{border-color:var(--primary)}
+.dr-side{display:flex;flex-direction:column}
+.dr-side>*{flex:none}
+.dr-vbar{position:sticky;bottom:0;margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card-bg);border-top:1px solid var(--border-light);border-radius:0 0 22px 0}
+.dr-vbar b{flex:1;min-width:0;margin-left:6px;font-size:15px;font-weight:800;color:var(--text-main);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-share{flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);border-radius:50%;padding:0;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.dr-ufl{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.dr-ufl[hidden]{display:none}
+.dr-ubtn{pointer-events:auto;position:relative;width:160px;height:48px;border:0;border-radius:26px;background:var(--accent);color:#06201c;font:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px -6px rgba(5,46,36,.55);overflow:hidden}
+.dr-ubtn .ph,.dr-ubtn .pt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.dr-ubtn .pt{display:none;font-variant-numeric:tabular-nums}
+.dr-ubtn.busy{background:linear-gradient(90deg,var(--accent) var(--p,0%),#134a44 var(--p,0%));color:#fff}
+.dr-ubtn.busy .ph{opacity:.45;color:#fff}
+.dr-ubtn.busy .pt{display:flex;font-size:17px;text-shadow:0 0 4px rgba(0,0,0,.7)}
+.hd-dd{display:flex;align-items:center;justify-content:space-between;width:100%;margin:2px 0 0;padding:12px 16px;border:1px solid var(--border);background:linear-gradient(180deg,var(--primary-light),color-mix(in srgb,var(--primary-light) 60%,var(--card-bg)));color:var(--primary);border-radius:16px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.hd-dd i{font-style:normal;font-size:18px;color:var(--accent)}
+.hd-ov{position:fixed;inset:0;z-index:70;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);padding:0 14px calc(24px + env(safe-area-inset-bottom))}
+.hd-ovh{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:0 -14px 12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:linear-gradient(135deg,#052e24 0%,#0a5240 60%,#0d6650 100%);color:#fff;box-shadow:0 1px 0 rgba(216,178,90,.55)}
+.hd-ovh b{font-size:17px}
+.hd-ovx{border:0;background:rgba(255,255,255,.14);color:#fff;width:36px;height:36px;border-radius:50%;font-size:17px;cursor:pointer}
+.hd-ovg{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:660px;margin:0 auto}
+.hd-ovb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;padding:10px 8px;border:1px solid var(--border-light);border-radius:14px;background:var(--card-bg);color:var(--primary);font:inherit;font-size:15px;font-weight:700;text-align:center;line-height:1.35;cursor:pointer;box-shadow:var(--shadow-card)}
+.hd-ovb small{font-size:12px;font-weight:500;color:var(--text-muted)}
+.hd-ovb:active{background:var(--primary);color:#fff}
+.hd-ovb:active small{color:#e4efe9}
+
+/* একটাই কার্ড: ব্যাকগ্রাউন্ডের উপর বাইরের বাক্সটি স্বচ্ছ, ভেতরের সার্চ-বার ও ফলাফল-কার্ডই কার্ড */
+.rs-box{background:transparent!important;border:0!important;box-shadow:none!important;padding:6px 0 20px!important}
+
+/* আপডেট বোতাম: "Update" লেখা বড় ও পেছনে স্পষ্ট; পার্সেন্ট/ইনস্টল ডানে আলাদা */
+.dr-ubtn .ph{font-size:22px;font-weight:800;letter-spacing:.01em}
+.dr-ubtn.busy .ph{opacity:.45}
+.dr-ubtn.busy .pt{justify-content:center;font-size:17px;font-weight:800}
+
+/* ১৫ লাইনের মুসহাফ-পাঠ: নীল-কালি ও জাফরান থিম, পাতা-ওল্টানো বই */
+.mf-top{padding:12px 14px 4px;text-align:center;font-size:17px;color:var(--mf-ink)}
+.mf-jr{display:flex;gap:8px;padding:4px 12px 8px}
+.mf-sel{flex:1;min-width:0;height:42px;padding:0 10px;border:1.5px solid var(--mf-line);border-radius:12px;background:var(--card-bg);color:inherit;font:inherit;font-size:14px}
+.mf-in{width:84px;height:42px;padding:0 8px;border:1.5px solid var(--mf-line);border-radius:12px;background:var(--card-bg);color:inherit;font:inherit;font-size:15px;text-align:center}
+.mf-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px 84px}
+.mf-btn{flex:none;border:1.5px solid var(--mf-ink);background:var(--card-bg);color:var(--mf-ink);border-radius:999px;padding:8px 20px;font:inherit;font-size:14px;cursor:pointer}
+.mf-btn:disabled{opacity:.35}
+.mf-btn:active:not(:disabled){background:var(--mf-ink);color:var(--mf-paper)}
+.mf-no{font-size:13px;color:var(--text-muted)}
+.mf-wrap{display:flex;justify-content:center;padding:6px 0 2px;position:relative;min-height:120px;color:var(--text-muted);font-size:14px;text-align:center}
+.mf-book{margin:0 auto;position:relative;touch-action:none;filter:drop-shadow(0 10px 18px rgba(30,36,72,.28))}
+.mf-measure{position:absolute;left:-9999px;top:0;visibility:hidden;direction:rtl;font-family:var(--mf-font);white-space:nowrap}
+.mf-pg{background:var(--mf-paper);background-image:linear-gradient(90deg,rgba(45,58,107,.07),transparent 9%,transparent 94%,rgba(45,58,107,.05));overflow:hidden;direction:rtl;color:var(--mf-ink);border:1px solid var(--mf-line);border-radius:6px;position:relative}
+.mf-pg::before{content:"";position:absolute;inset:6px;border:1.5px solid var(--mf-line);border-radius:4px;pointer-events:none}
+.mf-pt{position:absolute;top:9px;left:16px;right:16px;display:flex;justify-content:flex-start;font-family:var(--mf-font);font-size:13px;color:var(--mf-accent);line-height:1.2}
+.mf-pf{position:absolute;bottom:7px;left:0;right:0;display:flex;justify-content:center}
+.mf-pn{min-width:30px;padding:1px 10px;border-radius:999px;background:var(--mf-ink);color:var(--mf-paper);font-family:var(--font-main);font-size:12px;text-align:center;line-height:1.7}
+.mf-lines{position:absolute;top:34px;left:14px;right:14px;font-family:var(--mf-font);display:flex;flex-direction:column;justify-content:center}
+.mf-l{display:flex;justify-content:space-between;align-items:center;white-space:nowrap;flex:none}
+.mf-l.mf-c{justify-content:center;gap:.5em}
+/* ১৫ লাইন: প্রতিটি লাইনের নিচে হালকা দাগ (উচ্চতা না বদলিয়ে), সূরার শিরোনাম-লাইনে নয় */
+.mf-lines .mf-l:not(.mf-t0){background-image:linear-gradient(color-mix(in srgb,var(--mf-line) 70%,transparent),color-mix(in srgb,var(--mf-line) 70%,transparent));background-size:100% 1px;background-repeat:no-repeat;background-position:left bottom}
+.mf-lines .mf-l:last-child{background-image:none}
+.mf-t0{justify-content:center;border:1.2px solid var(--mf-accent);border-radius:8px;background:var(--mf-head);margin:1px 0}
+.mf-sh{color:var(--mf-ink);font-weight:700}
+.mf-n{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;padding:0 .25em;border:1.3px solid var(--mf-accent);border-radius:50%;color:var(--mf-accent);font-size:.62em;line-height:1;font-weight:700}
+@media (prefers-color-scheme:dark){
+ :root{--mf-paper:#171c33;--mf-ink:#dfe4fa;--mf-accent:#e6a25c;--mf-line:#3a4472;--mf-head:#222a4d}
+}
+
+/* নিচের নেভিগেশন বার (স্ক্রলে সরে না) */
+.dr-sbtn{text-decoration:none}
+.dr-bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--card-bg);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.dr-bn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 7px;color:var(--text-muted);text-decoration:none;font-size:11.5px;font-weight:700;-webkit-tap-highlight-color:transparent}
+.dr-bn i{font-style:normal;font-size:21px;line-height:1}
+.dr-bn.on{color:var(--primary)}
+.dr-bn.on i{transform:scale(1.12)}
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+.dr-ufl{bottom:calc(82px + env(safe-area-inset-bottom))!important}
+
+/* Symptom Diagnosis টুল */
+#drSym{padding:6px 0 20px!important}
+#za{max-width:100%;font-family:inherit;color:#222;background:#fff;border:1px solid #bbb;border-radius:6px;padding:6px}
+#za table{width:100%;table-layout:fixed;border-collapse:collapse}
+#za td,#za th{border:1px solid #bbb;padding:2px;vertical-align:top}
+#za th{font-size:11px;background:#444;color:#fff}
+#za h2,#za h3{text-align:center;margin:6px 0}
+#zd div{font-size:12px;padding:2px 0}
+.zo{display:block;font-size:10px;text-align:center;padding:3px 0;background:#f5f5f5;color:#222;margin:1px;border-radius:3px;cursor:pointer;letter-spacing:-.3px}
+.zo.zc{background:#2e7d32;color:#fff}
+.zo.zn{outline:2px solid #1565c0}
+.zg{margin-top:4px;display:none;box-sizing:border-box;width:100%;background:#fbfbfb;border:1px solid #bbb;border-radius:5px;padding:6px}
+.zr{font-size:11px;line-height:1.35;padding:4px 6px;border-left:5px solid;margin:2px 0;background:#fafafa;color:#222;border-radius:2px}
+.zp{cursor:pointer}
+.zr.zh{background:#dff0d8;outline:2px solid #2e7d32;font-weight:700}
+.ze{color:#999;font-style:italic}
+.zl{font-size:9px;opacity:.6;padding:2px 6px}
+.zm{background:#fff3cd;color:#664d03;border:1px solid #ffe69c;border-radius:6px;padding:8px;font-size:12px;margin:8px 0;line-height:1.5}
+.zf{background:#eef6ee;color:#1b3a1b;border:1px dashed #2e7d32;border-radius:4px;padding:6px;font-size:11px;margin-top:4px}
+#za textarea{width:95%;font-size:11px;font-family:inherit;margin-top:3px}
+.zx{font-size:11px;line-height:1.5;background:#eef2f7;color:#1a2a3a;border-left:5px solid #37474f;border-radius:2px;padding:5px 7px;margin-top:3px}
+.zx b{display:block;font-size:10px;color:#37474f;margin-bottom:3px}
+.zx ul{margin:3px 0;padding-left:16px}.zx li{margin:2px 0}
+.zk{font-size:10px;color:#777}
+
+/* ---------- সার্চ ফলাফলের অপশন প্যানেল: গ্রুপ করা কার্ড, সমান মাপের বোতাম ---------- */
+.rs-info{font-size:13px;line-height:1.6;color:var(--text-sub)}
+.rs-seg{display:flex;gap:4px;margin-top:12px;padding:4px;border-radius:15px;background:var(--primary-light);border:1px solid var(--border-light)}
+.rs-seg-b{flex:1;min-height:42px;border:0;border-radius:11px;padding:6px 8px;background:transparent;color:var(--primary);font-size:13px;font-weight:700;line-height:1.3;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.rs-seg-b.on{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;box-shadow:0 4px 12px -4px rgba(7,59,46,.55)}
+.rs-panel{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.rs-grp{padding:10px 12px 12px;border:1px solid var(--border-light);border-radius:16px;background:var(--card-bg);box-shadow:var(--shadow-card)}
+.rs-gh{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+.rs-gh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.rs-gr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rs-gr.one{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:6px}.rs-gr.one .rs-rep{display:contents}
+.rs-gr.one>:last-child:nth-child(odd){grid-column:auto}
+.rs-gr.one .rs-sel{min-height:40px;padding:0 16px 0 7px;font-size:12px;background-position:right 5px center;background-size:11px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.rs-gr>:last-child:nth-child(odd){grid-column:1/-1}
+.rs-act{display:flex;align-items:center;justify-content:center;min-height:46px;margin:0!important;padding:8px 10px;border:1px solid transparent;border-radius:13px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:700;line-height:1.35;text-align:center}
+.rs-act.pri{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;box-shadow:0 6px 14px -6px rgba(7,59,46,.6)}
+.rs-act:active{transform:scale(.98)}
+.rs-sel{width:100%;min-height:44px;padding:0 36px 0 14px;border:1px solid var(--border);border-radius:13px;background:var(--card-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 13px center;color:var(--text-main);font-size:13.5px;-webkit-appearance:none;appearance:none}
+.rs-sel:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+
+/* সাইডবারে অফলাইন অডিওর অগ্রগতি */
+.dr-off{margin:12px 14px 0;padding:10px 12px;border:1px solid var(--border-light);border-radius:14px;background:var(--primary-light)}
+.off-t{font-size:12.5px;font-weight:600;line-height:1.5;color:var(--primary)}
+.off-b{height:6px;margin-top:8px;border-radius:99px;background:color-mix(in srgb,var(--primary) 16%,transparent);overflow:hidden}
+.off-f{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--primary-dark),var(--primary));transition:width .4s}
+
+.rs-hint{grid-column:1/-1;margin-top:8px;font-size:11.5px;line-height:1.5;color:var(--text-sub)}
+
+/* দুই রঙের মার্ক: মূল শব্দ (লাল/সবুজ) + সংশ্লিষ্ট অংশ (সোনালি পটভূমি) */
+.rs-gold{display:inline;background:rgba(216,178,90,.30);border-radius:6px;padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rs-vb .rs-gold mark{box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.rs-lg-k{display:inline-block;padding:0 8px;border-radius:6px;background:var(--primary);color:#fff;font-weight:700}
+.rs-lg-p{display:inline-block;padding:0 8px;border-radius:6px;background:rgba(216,178,90,.30)}
+@media (prefers-color-scheme:dark){.rs-gold{background:rgba(216,178,90,.26)}}
+
+/* পুনরাবৃত্তির সংখ্যা-বক্স */
+.rs-rep{grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:6px}
+.rs-rb{flex:1 1 150px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:13px;background:var(--card-bg);font-size:13px}
+.rs-rt{flex:1}
+.rs-rep .rs-rb{flex:1 1 0;min-width:0;display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;justify-items:center;gap:3px 5px;padding:6px 6px;font-size:12px}
+.rs-rep .rs-rt{grid-column:1/-1;text-align:center;font-size:12px;white-space:nowrap}
+.rs-rep .rs-num{width:100%;min-width:0;max-width:56px}
+.rs-num{width:62px;min-height:34px;padding:0 4px;border:1px solid var(--border);border-radius:9px;background:transparent;color:inherit;text-align:center;font:inherit;font-size:14px;font-weight:700;-moz-appearance:textfield;appearance:textfield}
+.rs-num::-webkit-outer-spin-button,.rs-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.rs-num:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.rs-num-s{width:46px;min-height:26px;font-size:12px;border-radius:7px;margin-left:6px}
+
+html.kb .dr-bnav,html.kb .dr-ufl{display:none!important}html.kb body{padding-bottom:0}
+
+
+/* রোগ নির্ণয়: "প্রতিটি আয়াত / পুরো সেট / সব রোগের অডিও" এক লাইনে, ছোট ঘর */
+.rs-top{display:flex;flex-wrap:nowrap;align-items:stretch;gap:6px;margin:0 0 8px}
+.rs-top .rs-rb{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;align-items:center;flex:0 0 auto;width:auto;min-height:0;padding:5px 8px;gap:3px 5px;font-size:12px;border-radius:12px}
+.rs-top .rs-rt{grid-column:1/-1;text-align:center;font-size:12px;line-height:1.25;white-space:nowrap}
+.rs-top .rs-num{width:38px;max-width:38px;min-height:28px;font-size:13px;border-radius:8px}
+.rs-top .rs-mb{flex:1 1 0;min-width:0;margin:0!important;padding:5px 6px;font-size:11.5px;font-weight:600;line-height:1.3;border-radius:12px;text-align:center}
+
+/* ───── হোম: ব্লগের কার্ড-ডিজাইন (dailyruqyah.blogspot.com/p/home) ───── */
+.drq-cards{max-width:1000px;margin:0 auto;padding:2px 3px 24px}
+.drq-cards[hidden]{display:none}
+.drq-grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:640px){.drq-grid{grid-template-columns:1fr 1fr}}
+.drq-card{background:var(--card-bg);border:1px solid var(--border-light);border-top:4px solid var(--primary);border-radius:14px;padding:18px 20px 20px;box-shadow:var(--shadow-card)}
+.drq-card h3{margin:0 0 14px;color:var(--primary);font-size:19px;font-weight:700;display:flex;align-items:center;gap:8px}
+.drq-card h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.drq-opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.drq-opts a,.drq-soon{display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;color:var(--primary);background:var(--primary-light);border-radius:9px;padding:10px 14px;font-size:14px;font-weight:600;transition:background .15s,color .15s}
+.drq-opts a::after{content:"\2192";font-weight:700;opacity:.6}
+.drq-opts a:active{background:var(--primary);color:#fff}
+.drq-soon{opacity:.6;cursor:default}
+.drq-soon small{font-size:11px;font-weight:600;color:var(--text-muted)}
+
+/* রেসপন্স ডায়াগনোসিস: হোমের কার্ড থেকে এলে শুধু ওই ভাগ (বদনজর/জাদু/জিন) */
+#drHome[data-f="বদনজর"] [data-cat]:not([data-cat="বদনজর"]),
+#drHome[data-f="জাদু"] [data-cat]:not([data-cat="জাদু"]),
+#drHome[data-f="জিন"] [data-cat]:not([data-cat="জিন"]),
+#drHome[data-f] [data-all]{display:none}
+.zs[hidden]{display:none}
+/* বদনজরের ট্রিটমেন্ট: শুধু আয়াত দেখানো, সার্চ বক্স/কীবোর্ড/বিষয়-বোতাম লুকানো */
+#rsBox.dr-tonly .rs-bar,#rsBox.dr-tonly #rsTp,#rsBox.dr-tonly .rs-pad,#rsBox.dr-tonly .rs-rs,#rsBox.dr-tonly .hd-scope,#rsBox.dr-tonly .hd-jump,#rsBox.dr-tonly #hdBox{display:none!important}
+
+.dr-backrow{padding:8px 12px 0;display:flex;justify-content:flex-start}
+.dr-backrow[hidden]{display:none}
+.rs-box>.dr-backrow{padding:0;margin:0 0 6px;text-align:left}
+.rs-box>.dr-backrow .dr-backbtn{width:34px;height:34px;box-shadow:none}
+.rs-box>.dr-backrow .dr-backbtn svg{width:18px;height:18px}
+.dr-backbtn{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--border);background:var(--card-bg);color:var(--primary);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08);-webkit-tap-highlight-color:transparent}
+.dr-backbtn:active{background:color-mix(in srgb,var(--primary) 14%,var(--card-bg))}
+
+.dr-bn{background:none;border:0;font-family:inherit;cursor:pointer}
+.dr-bn i{display:flex;align-items:center;justify-content:center;height:21px}
+.dr-bn svg{display:block}
+
+/* হোম কার্ডের ভেতরের ভাঁজ (শারীরিক/মানসিক → দুই অপশন) */
+.drq-tg{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;cursor:pointer;font:inherit;color:var(--primary);background:var(--primary-light);border-radius:9px;padding:10px 14px;font-size:14px;font-weight:600;text-align:left;transition:background .15s,color .15s}
+.drq-tg::after{content:"\25BE";font-weight:700;opacity:.6;transition:transform .2s}
+.drq-tg.on{background:var(--primary);color:#fff}
+.drq-tg.on::after{transform:rotate(180deg)}
+.drq-sub{list-style:none;margin:8px 0 2px;padding:0 0 0 14px;border-left:2px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.drq-sub[hidden]{display:none}
+
+
+.dr-vbar .dr-x{background:var(--primary-light);color:var(--primary)}
+
+.drq-pin{display:block;width:100%;margin:14px 0 6px;padding:13px 14px;border:1.5px solid var(--accent);border-radius:16px;background:var(--accent-light);color:var(--primary);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.drq-pin:active{opacity:.8}
+
+/* বদনজর · জাদু · জিন · সব — এক কার্ডে চার ট্যাব: লাইন সমান চার ভাগ; বাছাইটার বামে ফোঁটা ও গাঢ় রঙ */
+.drq-tabs{display:grid!important;grid-template-columns:1fr 1fr 1fr 1.55fr;gap:0!important;margin-bottom:14px}
+.drq-tabs::before{display:none!important}
+.drq-tab{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;border:0;background:none;padding:6px 0;font:inherit;font-size:17px;font-weight:700;white-space:nowrap;color:var(--text-muted);opacity:.75;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .15s,opacity .15s}
+.drq-tab::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:transparent}
+.drq-tab.on{color:var(--primary);opacity:1}
+.drq-tab.on::before{background:var(--accent)}
+.drq-opts[hidden]{display:none}
+
+
+.drq-tab-all{font-size:14px;gap:4px}
+.drq-tab-all svg{flex:none;opacity:.8}
+.drq-tab-all span{line-height:1.2;text-align:left}
+
+/* হেডিং/ট্যাব/কার্ড-শিরোনামও একই বাংলা ফন্টে (অ্যাপে আলাদা কোনো হেডিং-ফন্ট নেই) */
+.rs-box h2,.rs-box h3,#za h2,#za h3,.drq-card h3,.drq-tab,.dr-side-sec,.drq-pin,.dr-hello{font-family:var(--font-head)}
+#za h2{letter-spacing:.005em;line-height:1.35}
+.drq-card h3,.drq-tab{letter-spacing:.01em}
+.drq-opts a,.drq-tg{letter-spacing:.005em}
+/* "৩টি একসাথে": অন্য ট্যাব-হেডিংয়ের (১৭px) চেয়ে একটু বড় */
+.drq-tabs{grid-template-columns:1fr .85fr .75fr 2.15fr}
+.drq-tab-all{font-size:18.5px;gap:4px}
+.drq-tab-all span{line-height:1.15}
+@media (max-width:340px){.drq-tab{font-size:15px}.drq-tab-all{font-size:16px}}
+/* উইজেটের মাপ আগের ফন্টেই মাপা, তাই ওটা আগের ফন্টে থাকল (লেখা ঠাসাঠাসি না হওয়ার জন্য) */
+#drWidget{font-family:var(--font-main)}
+/* প্রতিটি পাতাই এখন একটা সাদা কার্ড; ফেরার তীর (←) সেই কার্ডের ভেতরে উপরের বাম কোনায় বসে (আগে স্বচ্ছ বাক্স ছিল বলে তীর পটভূমিতে পড়ত) */
+.dr-main>.rs-box{background:var(--card-bg)!important;border:1px solid var(--border-light)!important;border-radius:22px!important;box-shadow:var(--shadow-card)!important;padding:12px 10px 20px!important}
+.dr-main>.rs-box>.dr-backrow{margin:0 0 8px 2px}
+#drSym #za{border:0;border-radius:0;padding:0;background:transparent}
+
+/* হোম ছাড়া অন্য কোনো পাতায় উইজেট ও "Daily Ruqyah" হেডিং দেখা যায় না */
+body:not(.is-home) #drHero{display:none!important}
+body:not(.is-home) .dr-main{padding-top:calc(env(safe-area-inset-top) + 14px)}
+body:not(.is-home) .dr-rtop{top:env(safe-area-inset-top)}
+html:has(body:not(.is-home)){scroll-padding-top:calc(env(safe-area-inset-top) + 12px)}
+
+/* হোমের নিচের দুই লাইনের অটোমেটিক এলার্ম কার্ড */
+.drq-card.drq-sys{padding:4px 16px}
+.drq-sys .dsy-row{display:flex;align-items:center;gap:12px;padding:11px 0}
+.drq-sys .dsy-row+.dsy-row{border-top:1px solid var(--border-light)}
+.drq-sys .dsy-t{flex:1;min-width:0}
+.drq-sys .dsy-t b{display:block;font-size:14.5px;font-weight:700;color:var(--primary);line-height:1.35}
+.drq-sys .dsy-s{display:block;margin-top:2px;font-size:12px;color:var(--text-muted)}
+.drq-sys .dsy-t{cursor:pointer}
+.drq-sys .dsy-row.play .dsy-s{color:var(--success);font-weight:700}
+.drq-sys .dsy-row.off .dsy-t b{opacity:.55}
+.dsy-sw{position:relative;display:inline-block;width:36px;height:20px;flex:none}
+.dsy-sw input{position:absolute;opacity:0;width:0;height:0}
+.dsy-sw i{position:absolute;inset:0;background:var(--border);border-radius:20px;transition:.2s}
+.dsy-sw i::before{content:"";position:absolute;width:14px;height:14px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.dsy-sw input:checked+i{background:var(--primary)}
+.dsy-sw input:checked+i::before{transform:translateX(16px)}
+
+/* ---------- সাইডবার: প্রিমিয়াম সাজ ---------- */
+.dr-side-sec{margin:22px 20px 8px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:none}
+.dr-side-sec::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.dr-nav{margin:4px 12px;padding:11px 12px;border:1px solid var(--border-light);background:var(--card-bg);border-radius:16px;box-shadow:0 1px 2px rgba(5,46,36,.05);gap:14px}
+.dr-nav i{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,var(--primary-light),var(--accent-light));border:1px solid var(--border)}
+.dr-nav .nv{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dr-nav .nv b{font-size:15.5px;font-weight:700;line-height:1.35;color:var(--text-main)}
+.dr-nav .nv small{font-size:12.5px;font-weight:500;line-height:1.4;color:var(--text-muted,#6b7a75)}
+.dr-nav u{flex:none;text-decoration:none;font-size:24px;line-height:1;color:var(--accent);opacity:.85}
+.dr-nav:active{border-color:var(--accent);background:var(--primary-light)}
+.dr-nav.on{border-color:var(--accent);background:linear-gradient(90deg,var(--accent-light),var(--card-bg))}
+.dr-nav.on::before{display:none}
+.dr-nav.on .nv b{color:var(--primary)}
+.dr-nav.on i{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* ---------- হোম: এক স্ক্রিনে (ব্যানার অপরিবর্তিত; কার্ড প্রায় আগের মাপে, শুধু মাঝের ফাঁকা কম) ---------- */
+.dr-main{padding-top:6px}
+.drq-cards{padding:0 3px 6px}
+.drq-grid{gap:8px}
+.drq-card{padding:13px 20px 14px}
+.drq-card h3{margin:0 0 10px}
+.drq-opts a,.drq-soon,.drq-tg{padding:9px 14px}
+.drq-tabs{margin-bottom:10px}
+.drq-card.drq-sys{padding:2px 16px}
+.drq-sys .dsy-row{padding:8px 0}
+
+/* হোম: শারীরিক/মানসিক এক লাইনে দুই ভাগে */
+.drq-opts.drq-two{flex-direction:row;gap:8px}
+.drq-opts.drq-two li{flex:1;min-width:0}
+.drq-opts.drq-two a{padding:10px 12px}
+/* হোম: ব্যানারের নিচে হাদিয়া/সাপোর্টের স্লাইডার (ডান থেকে বামে) */
+.drq-support{margin:0 0 8px}
+.drq-tk{position:relative;height:36px;overflow:hidden;direction:ltr;border-radius:12px;background:var(--accent-light);border:1px solid var(--border-light);box-shadow:var(--shadow-card)}
+.drq-tk span{position:absolute;left:0;top:0;line-height:36px;white-space:nowrap;font-size:15.5px;font-weight:700;color:var(--primary);font-family:var(--font-head);will-change:transform}
+.rs-pair{display:flex;flex-wrap:nowrap;gap:6px;margin-top:8px;align-items:stretch}
+.rs-pair>button{flex:1 1 0;min-width:0;margin:0;padding:6px 6px;white-space:nowrap;overflow:hidden;text-align:center}
+.drq-tk span{font-family:inherit;color:#1E7F58}
+@media (prefers-color-scheme:dark){.drq-tk span{color:#7FD3AE}}
+.dsy-fit{white-space:nowrap;overflow:hidden}
+.drq-st{display:block;height:36px;line-height:36px;text-align:center;margin:0 0 6px;padding:0 8px;border-radius:12px;background:var(--accent-light);border:1px solid var(--border-light);box-shadow:var(--shadow-card);font-size:15.5px;font-weight:700;color:#1E7F58}
+.drq-st:empty{display:none}
+@media (prefers-color-scheme:dark){.drq-st{color:#7FD3AE}}
+.drq-sys .dsy-h{display:block;padding:9px 0 0;font-size:14.5px;font-weight:700;color:var(--primary);line-height:1.35}
+.drq-sys .dsy-two{display:flex;gap:18px;align-items:flex-start}
+.drq-sys .dsy-two .dsy-row{flex:1 1 0;min-width:0;gap:8px;padding:6px 0 8px;border-top:0}
+.drq-sys .dsy-two .dsy-t b{font-size:13.5px}
+.drq-sys .dsy-two .dsy-s{font-size:11px}
+.drq-st{display:flex;align-items:center}
+.drq-st[hidden]{display:none}
+.drq-st-t{flex:none;margin-left:auto}
+.drq-wa{flex:none;display:inline-flex;margin:0 auto 0 8px;line-height:0}
+
+/* অটোমেটিক এলার্মের সময় এডিটর */
+.drq-sys .dsy-ed{flex:none;width:26px;height:26px;border:1px solid var(--border-light);border-radius:8px;background:var(--card-bg);color:var(--primary);font-size:14px;line-height:1;padding:0;cursor:pointer}
+.drq-sys .dsy-edit{border-top:1px solid var(--border-light);padding:8px 0 10px}
+.drq-sys .dsy-edit[hidden]{display:none}
+.drq-sys .dsy-eh{display:block;font-size:13.5px;color:var(--primary);margin:0 0 6px}
+.drq-sys .dsy-ef{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0;font-size:12.5px;color:var(--text-muted)}
+.drq-sys .dsy-ef span{flex:1;min-width:0}
+.drq-sys .dsy-ef input{flex:none;width:112px;font:inherit;font-size:14px;padding:5px 6px;border:1px solid var(--border-light);border-radius:8px;background:var(--card-bg);color:inherit}
+.drq-sys .dsy-eb{display:flex;gap:6px;margin-top:8px}
+.drq-sys .dsy-eb button{flex:1 1 0;min-width:0;padding:7px 4px;border-radius:10px;border:1px solid var(--border-light);background:var(--card-bg);color:var(--primary);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.drq-sys .dsy-eb .dsy-ok{background:var(--primary);color:#fff;border-color:var(--primary)}
+.drq-sys .dsy-em{display:block;margin-top:4px;font-size:12px;color:var(--success)}
+
+/* হোম: তীর চিহ্ন সরানো; তীরের জায়গায় লাইনের ডানে [PDF] [অডিও] বোতাম — লাইনের মাপ আগের মতোই; কার্ড কখনো পর্দার বাইরে যায় না */
+@media (max-width:639px){.drq-grid{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:640px){.drq-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.drq-grid>*,.drq-card{min-width:0;max-width:100%}
+.drq-opts a::after{display:none!important;content:none!important}
+.drq-opts li.drq-ai{display:block}
+.drq-air{position:relative}
+.drq-air>a{width:100%;box-sizing:border-box}
+.drq-bt{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;gap:4px}
+.drq-bt button{border:0;border-radius:8px;padding:5px 7px;background:var(--primary);color:#fff;font:inherit;font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer;line-height:1.25}
+.drq-aup{margin:4px 0 2px}
+.drq-aup[hidden]{display:none}
+
+/* এলার্ম এডিটর: নিচে নয়, উপরের দিকে খোলে (ড্রপ-আপ) — স্ক্রল লাগে না; হাতে টাইপ করা সময় */
+.drq-card.drq-sys{position:relative}
+.drq-sys .dsy-edit{position:absolute;left:0;right:0;bottom:calc(100% + 8px);z-index:30;background:var(--card-bg);border:1px solid var(--border-light);border-top:4px solid var(--primary);border-radius:14px;padding:10px 14px 12px;box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+.drq-sys .dsy-tm{flex:none;display:inline-flex;align-items:center;gap:3px}
+.drq-sys .dsy-tm input{width:38px;text-align:center;padding:5px 2px}
+.drq-sys .dsy-tm b{color:var(--primary)}
+.drq-sys .dsy-ap{border:1px solid var(--border-light);border-radius:8px;background:var(--primary-light);color:var(--primary);font:inherit;font-size:12.5px;font-weight:700;padding:5px 7px;margin-left:3px;cursor:pointer}
+.drq-sys .dsy-ef input.dsy-n,.drq-sys .dsy-ef>input{width:60px;text-align:center}
+
+/* হোমের ২-কলাম সারি (শারীরিক/মানসিক): নাম + ছোট PDF/অডিও বোতাম এক লাইনে; খোলা প্যানেল পুরো প্রস্থে নিচে */
+.drq-opts.drq-two{flex-wrap:wrap}
+.drq-opts.drq-two li.drq-ai{display:contents}
+.drq-opts.drq-two .drq-air{order:1;flex:1 1 calc(50% - 4px);min-width:0;display:flex;align-items:center;gap:4px;background:var(--primary-light);border-radius:9px;padding-right:4px}
+.drq-opts.drq-two .drq-air>a{flex:1;width:auto;min-width:0;background:transparent;padding:10px 6px 10px 12px}
+.drq-opts.drq-two .drq-bt{position:static;transform:none;gap:3px;flex:none}
+.drq-opts.drq-two .drq-bt button{padding:5px 5px;font-size:10px}
+.drq-opts.drq-two .drq-pd .drq-bi{font-size:10px}
+.drq-opts.drq-two .drq-air>a{padding:10px 4px 10px 10px}
+.drq-opts.drq-two .drq-aup{order:2;flex:1 1 100%}
+
+/* ---------- হোম: কার্ডের তিনটি গোছা নিচে বসে ----------
+   নিচের নেভিগেশন বার থেকে শেষ কার্ডের দূরত্ব = কার্ডগুলোর মাঝের ফাঁকা (৮px)।
+   স্লাইডিং লাইন কার্ডগুলোর সাথে নিচে নামে; স্ক্রিনে বাড়তি জায়গা থাকলে সেটা স্লাইডিং লাইনের ওপরে (উইজেটের নিচে) ফাঁকা হয়ে যায়; কার্ডের মাঝের ফাঁকা বাড়ে না।
+   জায়গা না থাকলে (বা "৩টি একসাথে" খুললে) margin-top:auto শূন্য হয়, আগের মতোই স্ক্রল চলে। */
+.dr-bnav{height:calc(60px + env(safe-area-inset-bottom));box-sizing:border-box}
+.dr-bn{justify-content:center}
+body.is-home{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+body.is-home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body.is-home .dr-main{flex:1 1 auto;display:flex;flex-direction:column}
+body.is-home #drLanding:not([hidden]){flex:1 1 auto;display:flex;flex-direction:column}
+body.is-home .drq-support{margin-top:auto}
+body.is-home .drq-cards{padding-bottom:2px}
+body.is-home #drLanding .drq-grid{gap:4px}
+
+/* নিচের (শেষ) কার্ড: মাথার সরু সবুজ দাগ ওপরে না থেকে নিচের প্রান্তে বসে (উচ্চতা একই, কারণ দাগের পুরুত্ব একই) */
+.drq-grid>.drq-card:last-child{border-top:1px solid var(--border-light);border-bottom:4px solid var(--primary)}
+
+/* বদনজর/জাদু/জিন কার্ড: মাথার সরু সবুজ দাগ নেই (উচ্চতা একই থাকে) */
+.drq-grid>.drq-tabcard{border-top:4px solid transparent}
+/* বদনজর/জাদু/জিন কার্ড: ওপরের কার্ডের মতো মাথায় এবং শেষ কার্ডের মতো নিচে সরু (৪px) সবুজ দাগ; নিচের দাগ ১px→৪px হওয়ায় নিচের প্যাডিং ৩px কমানো, যাতে কার্ডের উচ্চতা আগের মতোই থাকে */
+.drq-grid>.drq-tabcard{border-top:4px solid var(--primary);border-bottom:4px solid var(--primary);padding-bottom:11px}
+
+/* ===== সব পাতায় পাশের ফাঁকা খুব কম (৬px) ===== */
+.dr-main{padding-left:6px;padding-right:6px}
+#drWidget{padding:0 6px}
+.dr-brand{width:calc(100% - 12px)}
+.dr-backrow{padding-left:8px;padding-right:8px}
+
+/* ===== হোম: কার্ড বলতে শুধু হেডিং; হেডিংয়ের নিচের অংশ (বাটন/সারি) কার্ডের ওপর নয়, ব্যাকগ্রাউন্ডের ওপর ভাসে ===== */
+#drLanding .drq-grid>.drq-card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
+#drLanding .drq-grid>.drq-card>h3,#drLanding .drq-grid>.drq-card>.dsy-h{box-sizing:border-box;background:var(--card-bg);border:1px solid var(--border-light);border-top:4px solid var(--primary);border-radius:14px;box-shadow:var(--shadow-card);padding:9px 16px;margin:0 0 8px}
+#drLanding .drq-grid>.drq-card>.dsy-h{display:block;line-height:1.35}
+#drLanding .drq-grid>.drq-card>.drq-tabs{padding:4px 12px}
+#drLanding .drq-sys .dsy-two{padding:0 6px}
+
+/* ===== সব পাতা: বড় সাদা কার্ড নেই; কার্ড বলতে শুধু হেডিং (সবুজ মাথার দাগসহ), হেডিংয়ের নিচের অংশ ব্যাকগ্রাউন্ডের ওপর ভাসে ===== */
+.dr-main>.rs-box{background:transparent!important;border:0!important;box-shadow:none!important;padding:6px 0 20px!important}
+.dr-main>.rs-box>.dr-backrow{margin:0 0 8px 0}
+.dr-main>.rs-box h2,.dr-main>.rs-box>h3,#drSym #za>h2,#drSym .zs>h3,.ax-root .zs>h3,.dr-main .am-h,.dr-main .am-sh,.dr-reader>h2,.dr-reader>h3{box-sizing:border-box;background:var(--card-bg);border:1px solid var(--border-light);border-top:4px solid var(--primary);border-radius:14px;box-shadow:var(--shadow-card);padding:9px 16px;margin:0 0 8px;line-height:1.35}
+#drSym #za h2,#drSym .zs>h3,.ax-root .zs>h3{text-align:center}
+.dr-main .am-h i{font-style:normal}
+
+/* ===== পুরো প্রস্থ: flex-কলামে margin:auto থাকায় পাত্রটা লেখার মাপে সরু হয়ে যেত; এখন সবসময় পুরো প্রস্থ, পাশে শুধু ৬px ===== */
+body.is-home #drLanding:not([hidden]){width:100%;align-self:stretch;box-sizing:border-box;padding-left:0;padding-right:0}
+#drLanding .drq-grid,#drLanding .drq-support{width:100%;box-sizing:border-box}
+
+/* ===== হেডিং ও তার নিচের আইটেম লাগানো: মাঝে ফাঁক নেই, হেডিংয়ের নিচের কোণ সোজা ===== */
+#drLanding .drq-grid>.drq-card>h3,#drLanding .drq-grid>.drq-card>.dsy-h{margin:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+#drLanding .drq-grid>.drq-card>.drq-tabs{margin-bottom:0}
+#drLanding .drq-grid>.drq-card>.drq-opts{margin-top:0}
+#drLanding .drq-grid>.drq-card>.drq-opts>li:first-child>a,#drLanding .drq-grid>.drq-card>.drq-opts>li:first-child,#drLanding .drq-grid>.drq-card>.drq-opts>li:first-child .drq-air{border-top-left-radius:0;border-top-right-radius:0}
+#drLanding .drq-sys .dsy-two{padding:0}
+#drLanding .drq-sys .dsy-row{padding-left:0;padding-right:0}
+.dr-main>.rs-box h2,.dr-main>.rs-box>h3,#drSym #za>h2,#drSym .zs>h3,.ax-root .zs>h3,.dr-main .am-h,.dr-main .am-sh,.dr-reader>h2,.dr-reader>h3{margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+
+/* ===== হোম: প্রতিটি কার্ডে হেডিং + আইটেম দুটোর পেছনেই সাদা কার্ড (আগের মতো); পাশের ফাঁকা ৬px ও পুরো প্রস্থ আগের মতোই ===== */
+#drLanding .drq-grid>.drq-card{background:var(--card-bg);border:1px solid var(--border-light);border-top:4px solid var(--primary);border-radius:14px;box-shadow:var(--shadow-card);padding:0 6px 8px}
+#drLanding .drq-grid>.drq-card>h3,#drLanding .drq-grid>.drq-card>.dsy-h{background:transparent;border:0;box-shadow:none;border-radius:0;padding:9px 10px;margin:0}
+#drLanding .drq-grid>.drq-card>.drq-tabs{padding:4px 4px}
+#drLanding .drq-grid>.drq-tabcard{border-top:4px solid var(--primary);border-bottom:4px solid var(--primary);padding-bottom:8px}
+/* একেবারে নিচের কার্ড: সবুজ দাগ ওপরে নয়, নিচে */
+#drLanding .drq-grid>.drq-card:last-child{border-top:1px solid var(--border-light);border-bottom:4px solid var(--primary)}
+#drLanding .drq-grid>.drq-card>.drq-opts>li:first-child>a,#drLanding .drq-grid>.drq-card>.drq-opts>li:first-child,#drLanding .drq-grid>.drq-card>.drq-opts>li:first-child .drq-air{border-top-left-radius:9px;border-top-right-radius:9px}
+
+/* ===== বদনজর/জাদু/জিন/সব কার্ড: সিমটম · রেসপন্স · ট্রিটমেন্ট এক লাইনে ৩ ঘরে; প্রতিটির নিচে PDF ও অডিও বাটন ===== */
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three{gap:6px;flex-wrap:wrap}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-air{order:1;flex:1 1 calc(33.333% - 4px);min-width:0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;padding:8px 4px 8px;border-radius:9px;text-align:center}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-air>a{flex:none;width:auto;padding:2px 2px;font-size:13px;line-height:1.3;justify-content:center;text-align:center;background:transparent}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-bt{display:flex;justify-content:center;gap:4px;margin-top:auto}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-bt button{padding:5px 6px;font-size:10px}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-aup{order:2;flex:1 1 100%}
+
+/* সিমটম/রেসপন্স/ট্রিটমেন্ট: লেখাটা বোতামের মতো বোঝা যায় (পেছনের রঙ একই; বর্ডার + নিচে ছায়া + চাপলে একটু বসে যায়) */
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-air>a{border:1.5px solid color-mix(in srgb,var(--primary) 38%,transparent);border-radius:10px;box-shadow:0 2px 0 color-mix(in srgb,var(--primary) 30%,transparent);padding:8px 4px;margin:0 2px;min-height:44px;display:flex;align-items:center;justify-content:center;transition:transform .08s,box-shadow .08s}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-air>a:active{transform:translateY(2px);box-shadow:0 0 0 transparent}
+
+/* ===== একই বোতাম-ধরন সব জায়গায়: হালকা সবুজ পেছনে + সরু সবুজ বর্ডার + নিচে ছায়া + চাপলে বসে যায় ===== */
+.dr-btn,.rs-tp,.am-cond{box-sizing:border-box;background:var(--primary-light);border:1.5px solid color-mix(in srgb,var(--primary) 38%,transparent);border-radius:12px;box-shadow:0 2px 0 color-mix(in srgb,var(--primary) 30%,transparent);color:var(--primary);font:inherit;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .08s,box-shadow .08s}
+.dr-btn:active,.rs-tp:active,.am-cond:active{transform:translateY(2px);box-shadow:0 0 0 transparent}
+.dr-btn{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-width:0;width:100%;min-height:48px;padding:9px 8px;text-align:center;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.dr-btn small{font-size:11px;font-weight:400;color:var(--text-muted)}
+.dr-btn-row{flex-direction:row;justify-content:space-between;text-align:left;padding:12px 14px}
+
+/* ===== হোম: তিন বোতাম এক লাইনে (লেখা ভাঙে না, তিনটারই মাপ সমান); PDF/অডিও বোতাম আরও বড়, নিচের পুরো জায়গা জুড়ে ===== */
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-air>a{white-space:nowrap;font-size:clamp(9.5px,3.15vw,13px);padding:9px 1px;margin:0;letter-spacing:0;overflow:hidden;min-height:46px}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-air{padding:8px 5px}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-bt{display:flex;width:100%;gap:5px;margin-top:2px}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-bt button{flex:1 1 0;min-width:0;justify-content:center;padding:11px 2px;font-size:12px;border-radius:10px}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-bt .drq-bi{font-size:12px}
+
+/* শারীরিক/মানসিক সারি: এক লাইনেই; নামটা বোতামের মতো */
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-air>a{border:1.5px solid color-mix(in srgb,var(--primary) 38%,transparent);border-radius:10px;box-shadow:0 2px 0 color-mix(in srgb,var(--primary) 30%,transparent);padding:10px 8px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-air>a:active{transform:translateY(2px);box-shadow:none}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-bt button{font-size:11px;padding:11px 1px;white-space:nowrap}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-bt .drq-bl{margin-left:0}
+
+/* v212: ট্যাব ৪টি সমান ভাগ; শারীরিক/মানসিকের PDF+অডিও বড়; বোতামের লেখা বড় */
+.drq-tabs,#drLanding .drq-grid>.drq-card>.drq-tabs{grid-template-columns:repeat(4,1fr)!important}
+.drq-tab{gap:3px;font-size:clamp(14px,4.6vw,18px);white-space:nowrap;min-width:0;padding:6px 0}
+.drq-tab::before{width:6px;height:6px}
+.drq-tab-all,.drq-tab-all span{font-size:clamp(11px,3.6vw,15px);gap:2px;white-space:nowrap}
+.drq-tab-all svg{width:10px;height:10px}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-air{flex-direction:column;align-items:stretch;gap:6px;padding:8px 5px}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-air>a{flex:none;width:auto;margin:0 2px;font-size:clamp(15px,4.6vw,18px);padding:10px 4px;min-height:48px}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-bt{display:flex;width:100%;gap:5px}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-bt button{flex:1 1 0;min-width:0;padding:11px 2px;font-size:12px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-pd .drq-bi{font-size:12px}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-air>a{font-size:clamp(10px,3.5vw,14px)}
+
+/* v213: শারীরিক/মানসিক আবার এক লাইনে (নাম + PDF + অডিও), PDF/অডিও উঁচু ও বড়; ৩টি একসাথে বোতাম; ৪ কলামের তালিকা */
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-air{flex-direction:row;align-items:stretch;gap:4px;padding:5px}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-air>a{flex:1 1 auto;width:auto;min-width:0;margin:0;white-space:nowrap;overflow:hidden;font-size:clamp(12px,4vw,16px);padding:6px 2px;min-height:62px}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-bt{display:flex;width:auto;flex:none;gap:4px;align-items:stretch}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-bt button{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 6px;min-width:0;min-height:62px;font-size:11.5px;border-radius:10px;white-space:nowrap}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-bt .drq-bi{font-size:18px;line-height:1}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-bt .drq-bl{margin:0;font-size:11.5px}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-bt button{font-size:18px}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-bt button .drq-bl{font-size:11.5px}
+.drq-tab-all{border:1.5px solid color-mix(in srgb,var(--primary) 38%,transparent)!important;border-radius:10px;box-shadow:0 2px 0 color-mix(in srgb,var(--primary) 30%,transparent);background:var(--primary-light)!important;color:var(--primary)!important;opacity:1!important;font-weight:800;padding:8px 2px!important;overflow:hidden;font-size:clamp(13px,4.3vw,16px)!important;transition:transform .08s,box-shadow .08s}
+.drq-tab-all span{font-size:inherit!important;line-height:1.2}
+.drq-tab-all svg{display:none}
+.drq-tab-all::before{display:none!important}
+.drq-tab-all:active{transform:translateY(2px);box-shadow:0 0 0 transparent}
+.drq-tab-all.on{background:var(--primary)!important;color:#fff!important}
+.dr-btn4{font-size:12.5px;padding:8px 3px;min-height:54px;gap:2px;border-radius:10px;line-height:1.3}
+.dr-btn4 small{font-size:10px}
+
+/* তিন বোতাম: লেখা বদলেছে (দুই লাইন/এক লাইন), বোতামের মাপ আগের মতোই; লেখা বড় ও বোল্ড */
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-air>a{height:46px;min-height:46px;padding:2px 1px;line-height:1.15;font-weight:800;font-size:clamp(10px,3.6vw,14.5px)}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-air>a>span{display:block;text-align:center;white-space:nowrap}
+
+/* v217: অঙ্গ/রোগ বাটন ৫ কলাম — মাপ স্থির, লেখা বড় ও বোল্ড, লম্বা নাম দুই লাইনে */
+.dr-btn5{height:58px;min-height:58px;box-sizing:border-box;padding:2px 2px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(11px,3.3vw,13.5px);font-weight:800;line-height:1.2;overflow:hidden;letter-spacing:0}
+.dr-btn5 span{display:block;max-width:100%;overflow-wrap:anywhere}
+/* v217: নিচের কার্ড (লক্ষণ/প্রতিক্রিয়া/চিকিৎসা) — PDF ও অডিও বাটনের মাপ হুবহু সমান */
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-bt{align-items:stretch}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-bt button{box-sizing:border-box;height:34px;min-height:34px;padding:0 2px;display:inline-flex;align-items:center;justify-content:center;line-height:1;font-size:11px;flex:1 1 0}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-bt button .drq-bi,:is(#drLanding,.dr-physhost) .drq-opts.drq-three .drq-bt button .drq-bl{font-size:11px;line-height:1}
+/* v219: দৈনন্দিন রুকইয়াহ কার্ড — PDF/অডিও বাটন হুবহু নিচের কার্ডের বাটনের মতো (একই মাপ, আইকন+লেখা এক লাইনে), পাশাপাশি */
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-bt{display:flex;flex-direction:row;width:auto;flex:none;gap:4px;align-items:stretch}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-bt button{box-sizing:border-box;flex:none;display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:0;width:clamp(44px,13.2vw,56px);height:34px;min-height:34px;padding:0 2px;font-size:11px;line-height:1;border-radius:10px;white-space:nowrap}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-bt button .drq-bi,:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-bt button .drq-bl{font-size:11px;line-height:1;margin:0}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-air>a{min-height:34px;padding:6px 2px}
+/* v220: দৈনন্দিন রুকইয়াহ কার্ড — PDF/অডিও বাটন দাঁড়ানো (সরু ও লম্বা: আগের মাপ উল্টে), পাশাপাশি; আইকন উপরে, লেখা নিচে */
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-bt button{flex-direction:column;gap:2px;width:34px;height:clamp(44px,13.2vw,56px);min-height:0;padding:0}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-bt button .drq-bi{font-size:12px;line-height:1}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-bt button .drq-bl{font-size:9px;line-height:1}
+
+/* v221: অঙ্গ/রোগ গ্রিড — ৬ কলাম, বড় বোল্ড নাম, সর্বোচ্চ দুই লাইন; অতিরিক্ত ব্র্যাকেটের লেখা বাদ */
+.dr-btn5{height:64px;min-height:64px;padding:1px;font-size:clamp(12.5px,3.7vw,15px);font-weight:800;line-height:1.2}
+.dr-btn5 span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:break-word}
+.dr-btn5.dr-sm6{font-size:clamp(10.5px,3vw,12.5px)}
+
+/* v222: চিকিৎসা পাতা — সার্চ/সারাংশ নেই, ব্যাক বাটন প্রথম হেডিংয়ের বাম পাশে */
+#rsBox.dr-tonly.dr-topic #rsInfo{display:none!important}
+#rsBox.dr-topic{position:relative}
+#rsBox.dr-topic>.dr-backrow{position:absolute;top:13px;left:26px;margin:0;padding:0;width:auto;z-index:3}
+#rsBox.dr-topic .rs-grp:first-child .rs-gh{padding-left:44px;min-height:34px;display:flex;align-items:center}
+/* v222: হোমের ছবির ব্যানার (দুই লাইন লেখা + হোয়াটসঅ্যাপ + ফোন) */
+body.is-home .drq-support.drq-hero,.drq-support.drq-hero{position:relative;overflow:hidden;border-radius:16px;margin:10px 0 8px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow-card);isolation:isolate}
+.drq-hero-bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.drq-hero-tx{padding:46px 10px 6px;background:linear-gradient(to top,rgba(4,26,24,.72),rgba(4,26,24,0))}
+.drq-hero .drq-st{display:flex;justify-content:center;height:auto;line-height:1.4;margin:0 0 4px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#fff;font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.drq-hero .drq-st[hidden]{display:none}
+.drq-hero .drq-st-t{margin:0 auto}
+.drq-hero .drq-tk{height:26px;border:0;border-radius:0;background:none;box-shadow:none}
+.drq-hero .drq-tk span{line-height:26px;color:#ffe9a8!important;font-size:15px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.drq-hero-act{position:absolute;top:10px;left:10px;display:flex;gap:8px}
+.drq-hero-act a{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin:0;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.25);text-decoration:none}
+.drq-hero-act .drq-call{background:#1E7F58}
+/* v222: "৩টি একসাথে" — বাটন নয়, অন্য ট্যাবের মতো লেখা, ফন্ট বড় */
+.drq-tabs,#drLanding .drq-grid>.drq-card>.drq-tabs{grid-template-columns:1fr .9fr .8fr 1.5fr!important}
+.drq-tab-all{border:0!important;box-shadow:none!important;background:none!important;border-radius:0;padding:6px 0!important;overflow:visible;font-weight:700;color:var(--text-muted)!important;opacity:.75!important;font-size:clamp(15px,4.8vw,19px)!important}
+.drq-tab-all span{font-size:inherit!important}
+.drq-tab-all::before{display:inline-block!important;content:"";width:7px;height:7px;border-radius:50%;background:transparent;flex:none}
+.drq-tab-all.on{background:none!important;color:var(--primary)!important;opacity:1!important}
+.drq-tab-all.on::before{background:var(--accent)}
+.drq-tab-all:active{transform:none;box-shadow:none}
+
+/* v223: হোম ব্যানার — উচ্চতা বাকি জায়গা অনুযায়ী (সব কার্ড স্ক্রিনে, নেভিগেশন বারের সামান্য ওপরে); হাদিয়ার লেখা দুই লাইন, বড়, বোল্ড; আইকন দুই পাশে */
+body.is-home .drq-support.drq-hero,.drq-support.drq-hero{margin:auto 0 3px;flex:1 1 0;height:auto;min-height:74px;max-height:134px;justify-content:center}
+.drq-hero-bg{height:100%;width:100%}
+.drq-hero-tx{padding:3px 50px 2px;background:radial-gradient(ellipse at 50% 55%,rgba(3,16,22,.62),rgba(3,16,22,0) 78%);text-align:center}
+.drq-hero .drq-st{display:block;height:auto;line-height:1.25;margin:0 0 2px;padding:0;white-space:normal;overflow:visible;font-size:clamp(15.5px,4.9vw,19.5px);font-weight:800;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.75)}
+.drq-hero .drq-st-t{display:block;margin:0 auto;flex:none}
+.drq-hero .drq-st-t>span{display:block;white-space:nowrap}
+.drq-hero .drq-tk{height:18px}
+.drq-hero .drq-tk span{line-height:18px;font-size:13px;font-weight:700}
+.drq-hero-act{inset:0;top:0;left:0;right:0;display:block;pointer-events:none}
+.drq-hero-act a{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;pointer-events:auto}
+.drq-hero-act .drq-wa{left:8px}
+.drq-hero-act .drq-call{right:8px}
+
+/* v224: হাদিয়া লেখা — প্রিমিয়াম সোনালি ফলক (ডাবল বর্ডার, সোনালি গ্রেডিয়েন্ট লেখা, দুই পাশে হীরা); স্লাইডিং লাইন বড় ও স্পষ্ট */
+.drq-hero-tx{padding:3px 8px 2px;background:linear-gradient(to top,rgba(3,16,22,.28),rgba(3,16,22,0) 70%)}
+.drq-hero .drq-st{position:relative;display:table;margin:0 auto 4px;padding:3px 20px 4px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(6,30,44,.6),rgba(10,70,74,.46));
+  border:1px solid rgba(242,210,138,.85);
+  box-shadow:inset 0 0 0 2px rgba(3,16,22,.55),inset 0 0 0 3px rgba(242,210,138,.35),0 3px 12px rgba(0,0,0,.45),0 0 14px rgba(242,210,138,.18);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);text-shadow:none;line-height:1.22;font-family:var(--font-head,inherit);letter-spacing:.2px}
+.drq-hero .drq-st::before,.drq-hero .drq-st::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;transform:rotate(45deg);background:linear-gradient(135deg,#fff3c4,#d9a441);border:1px solid #7a5a16;box-shadow:0 0 6px rgba(242,210,138,.7)}
+.drq-hero .drq-st::before{left:-5px}
+.drq-hero .drq-st::after{right:-5px}
+.drq-hero .drq-st-t>span{background:linear-gradient(180deg,#fffbe8 0%,#f9dd8f 48%,#d49a35 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.85));font-weight:800}
+/* v101: স্লাইডিং লেখা ব্যানারের বাইরে, নিচে আলাদা সরু স্ট্রিপে */
+.drq-tk.drq-tkbar{height:26px;margin:0;border-radius:10px;background:var(--accent-light);border:1px solid var(--border-light);box-shadow:none}
+.drq-tk.drq-tkbar span{line-height:24px;font-size:15px;font-weight:800;text-shadow:none}
+
+/* হোয়াটসঅ্যাপ: ওপরে বাম কোনা · কল: নিচে ডান কোনা */
+.drq-hero-act a{transform:none;width:36px;height:36px}
+.drq-hero-act .drq-wa{top:6px;left:6px;bottom:auto;right:auto}
+.drq-hero-act .drq-call{bottom:6px;right:6px;top:auto;left:auto}
+
+/* দৈনন্দিন রুকইয়াহ: শুধু শারীরিক-এর PDF ও অডিও বাটন নামের বাটনের বাম পাশে; মানসিক আগের মতো ডানে */
+#drLanding .drq-opts.drq-two:not(.drq-three)>li.drq-ai:first-child .drq-air>.drq-bt{order:-1}
+
+/* অটোমেটিক এলার্ম: টগল দাঁড়ানো (ওপরে = চালু); জাদু-র টগল লেখার বামে; দুই পাশে ছোট অডিও-বন্ধ বাটন */
+.dsy-sw{width:20px;height:36px}
+.dsy-sw i::before{top:19px;transition:.2s}
+.dsy-sw input:checked+i::before{transform:translateY(-16px)}
+.drq-sys .dsy-row[data-g="jadu"] .dsy-t{text-align:left}
+.dsy-stop{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--primary) 38%,transparent);background:var(--primary-light);color:var(--primary);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dsy-stop:active{background:var(--primary);color:#fff}
+
+/* অডিও অন/অফ বাটন: অডিও প্লেয়ারের মতো গাঢ় সবুজ গোল বাটন, সাদা ▶ / ⏹ */
+.dsy-stop{width:34px;height:34px;background:var(--primary);color:#fff;border:0;box-shadow:0 2px 0 color-mix(in srgb,var(--primary) 55%,#000)}
+.dsy-stop:active{background:var(--primary-dark,var(--primary));color:#fff;transform:translateY(2px);box-shadow:none}
+.dsy-stop[data-on="1"]{background:#b3261e;box-shadow:0 2px 0 #7d1a15}
+
+/* v230: হোমের সব কার্ডের হেডিং একই ছাঁচে — ফোঁটা সবার একই মাপ (৮px) ও একই বাম-দূরত্বে, লেখাও একই জায়গা থেকে শুরু।
+   দৈনন্দিন রুকইয়াহ কার্ড মাপকাঠি: কার্ডের ৬px ভেতরে + হেডিংয়ের ১০px ভেতরে ফোঁটা, তারপর ৮px ফাঁক, তারপর লেখা */
+#drLanding .drq-grid>.drq-card>.dsy-h{display:flex;align-items:center;gap:8px}
+#drLanding .drq-grid>.drq-card>.dsy-h::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+#drLanding .drq-grid>.drq-card>.drq-tabs{padding:4px 4px 4px 4px}
+#drLanding .drq-grid>.drq-card>.drq-tabs .drq-tab{gap:8px;width:auto;justify-self:stretch}
+#drLanding .drq-grid>.drq-card>.drq-tabs .drq-tab::before,#drLanding .drq-grid>.drq-card>.drq-tabs .drq-tab-all::before{width:8px;height:8px}
+#drLanding .drq-grid>.drq-card>.drq-tabs .drq-tab[data-t="0"]{justify-content:flex-start;padding-left:6px}
+
+/* v231: শারীরিক/মানসিক পাতা — ব্যাক বাটন "অঙ্গভিত্তিক" হেডিংয়ের একেবারে বাম পাশে (ওপরের আলাদা বাটন লুকানো), ৭ কলামের গ্রিড, শব্দ না ভেঙে বড় লেখা (মাপ জেএস মেলায়) */
+#rsBox:has(.dr-combo-h)>.dr-backrow{display:none}
+.dr-combo-back{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;box-shadow:none;flex:none}
+.dr-combo-back svg{width:18px;height:18px}
+.dr-combo-grid .dr-btn5{height:60px;min-height:60px;padding:0 1px}
+.dr-combo-grid .dr-btn5 span{overflow-wrap:normal;word-break:keep-all;hyphens:none;font-size:14px;line-height:1.15}
+
+.dr-physhost .drq-opts{margin:0 0 4px}
+.dr-physhost .drq-opts.drq-two{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
+
+/* অঙ্গভিত্তিক/রোগভিত্তিক তালিকা: হোমের শারীরিক-মানসিকের মতো — বাম কলামে PDF ও অডিও নামের বাম পাশে, ডান কলামে ডান পাশে */
+.dr-physhost .drq-opts.drq-two>li.drq-ai:nth-child(odd) .drq-air>.drq-bt{order:-1}
+
+/* গবেষণার মৌলিক নীতিমালা: শুধু সার্চ পাতায় সার্চ বারের ওপরে; তালিকা/বিষয়ের পাতায় নয় */
+#rsBox.dr-tonly #drPrin,#rsBox.dr-topic #drPrin{display:none!important}
+
+
+/* স্পর্শে আটকে-থাকা :hover বন্ধ — শুধু মাউস/ট্র্যাকপ্যাডে (ফোনে ছুঁয়ে হাত সরালে বোতাম আর বদলে থাকবে না) */
+@media (hover:hover) and (pointer:fine){
+.dr-nav:hover{background:var(--primary-light)}
+.rs-ib:hover{background:color-mix(in srgb,var(--primary) 16%,transparent)}
+.rs-wb:hover{background:var(--primary-light)}
+.rs-rs .rs-ri:hover{background:var(--primary);color:#fff}
+.dr-row:hover{border-color:var(--accent)}
+.dr-sl:hover{border-color:var(--accent)}
+.drq-opts a:hover{background:var(--primary);color:#fff}
+.dr-nav:hover{border-color:var(--accent);background:var(--primary-light)}
+}
+
+/* বোতামে ছুঁয়ে ধরে রাখলে লেখা-নির্বাচন/মেনু যেন না আসে; চাপা অবস্থায় লেখা যেন সাদা হয়ে মিশে না যায় */
+.drq-opts a,.drq-opts button,.drq-bt button,.dr-nav,.dr-bn,.rs-wb,.rs-ib{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+:is(#drLanding,.dr-physhost) .drq-opts .drq-air>a:active{background:transparent;color:var(--primary)}
+
+/* বাটনের নিচের হালকা সবুজ প্যানেল (PDF/অডিও/লেখার বাটন যে ব্যাকগ্রাউন্ডে বসে) সরানো: বাটন ও তার দাগ আগের মতোই, কার্ডের সাদা জমিন থাকে */
+#drLanding .drq-air,.dr-physhost .drq-air,.drq-air{background:transparent!important}
+
+body.is-home .drq-tk.drq-tkbar{margin:0 0 3px}
+
+/* সাতটি অক্ষের চার্ট (#axes, axes.js) — চার্টে চাপলে নিচে মৌলিক আয়াত (মৌলিক অংশ সোনালি) + বাকি আয়াত */
+#drAxes{padding:6px 0 20px!important}
+.ax-root .ax-t{text-align:center;margin:0}
+.ax-root .ax-intro,#drAxes .ax-info{box-sizing:border-box;padding:8px 14px 10px;font-size:13.5px;line-height:1.7;color:var(--text-sub);text-align:center;background:var(--card-bg);border:1px solid var(--border-light);border-top:0;border-radius:0 0 14px 14px;margin:0 0 14px}
+.ax-root .ax-g{margin:0 0 16px}
+.ax-root .ax-g[hidden]{display:none}
+.ax-root .ax-p{margin:10px 0 0;padding:8px 6px 12px;border:1.5px solid var(--primary);border-radius:16px;background:var(--card-bg)}
+.ax-root .ax-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 6px 4px;font-weight:800;font-size:15px;color:var(--primary)}
+.ax-root .ax-x{flex:none;border:0;background:transparent;color:var(--text-muted);font-size:18px;line-height:1;padding:4px 6px;cursor:pointer}
+.ax-root .ax-lg{padding:0 6px 8px;font-size:12.5px;color:var(--text-muted)}
+.ax-root .ax-sh{margin:14px 6px 6px;font-weight:800;font-size:14px;color:var(--accent)}
+.ax-og{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;padding:0 4px}
+.ax-ob{border:1.5px solid var(--primary);border-radius:10px;padding:8px 4px;background:var(--card-bg);color:var(--primary);font:inherit;font-size:13.5px;font-weight:700;line-height:1.35;cursor:pointer}
+.ax-ob.on{background:var(--primary);color:#fff}
+.ax-root .ax-n{padding:8px 8px;font-size:13px;color:var(--text-muted)}
+.ax-root .ax-bd{display:inline-block;margin:10px 14px 0;padding:1px 11px;border-radius:10px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700}
+.ax-root .ax-base{background:var(--accent-light)}
+.ax-root .ax-base .rs-vf{background:transparent}
+.ax-root .rs-v{margin:4px 0 8px}
+
+/* v102: ব্যানার আরেকটু ছোট (গম্বুজের পর্দা সরানো হয়েছে); স্লাইডিং লেখার স্ট্রিপ উঁচু ও লেখা বড় */
+body.is-home .drq-support.drq-hero,.drq-support.drq-hero{max-height:90px;min-height:72px}
+.drq-tk.drq-tkbar{height:38px}
+.drq-tk.drq-tkbar span{line-height:36px;font-size:19px}
+
+/* হোম: প্রতিটি ট্যাবে (বদনজর/জাদু/জিন/৩টি একসাথে) আগের অপশনের নিচে ওই বিষয়ের চার্ট */
+/* রেসপন্স ডায়াগনোসিস পাতার চার্ট: লক্ষণ ভিত্তিক পাতার (#za) একই ছক */
+.ax-root table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--card-bg)}
+.ax-root td,.ax-root th{border:1px solid #bbb;padding:2px;vertical-align:top}
+.ax-root th{font-size:11px;background:#444;color:#fff}
+.ax-root .zo.on{background:#2e7d32;color:#fff}
+.ax-root .zs{margin:0 0 16px}
+
+/* ব্যানার ওপরে লেগে থাকে; বাকি ফাঁকা জায়গা নিচে (নেভিগেশন বারের ওপরে) যায় */
+body.is-home .drq-support.drq-hero,.drq-support.drq-hero{margin:6px 0 3px}
+#drLanding .drq-grid{margin-bottom:auto}
+
+/* v105: ব্যানারের নিচের দিকের গাঢ় ছায়া-পর্দা (লেখার ব্যাকগ্রাউন্ড গ্রেডিয়েন্ট) সরানো; মসজিদ আগের মতো */
+.drq-hero-tx{background:none!important}
+
+/* v109: লক্ষণ ভিত্তিক / প্রতিক্রিয়া ভিত্তিক / চিকিৎসা পাতা — হেডিংয়ের মাথার সরু দাগ ও ব্যাকগ্রাউন্ড নেই, হেডিং একটু উপরে */
+#drSym #za>h2,#drSym #za .zs>h3,#drAxes .ax-t,#drAxes .zs>h3{background:transparent;border:0;border-top:0;border-radius:0;box-shadow:none;padding:0 10px 6px;margin:-8px 0 0}
+#drSym #za{padding-top:0}
+
+/* v110: মসজিদ ব্যানারের লেখার বক্সের ঝাপসা/গাঢ় ব্যাকগ্রাউন্ড সরানো; সোনালি বর্ডার ও লেখা থাকল */
+.drq-hero .drq-st{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:inset 0 0 0 3px rgba(242,210,138,.35)!important}
+
+/* v111: চার্ট — সাতটি অক্ষ বাঁ পাশে একটার নিচে আরেকটা (এক লাইনে), ডানে অপশন-বাটন (হোমের বাটন-স্টাইল); ফন্ট যতটা আঁটে ততটা বড়, শব্দ ভাঙে না, স্ক্রিনের বাইরে যায় না */
+.ax-tb{margin:6px 0 0}
+.ax-r{display:flex;align-items:stretch;gap:6px;margin:0 0 8px}
+.ax-rh{flex:none;width:24%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 2px;background:#444;color:#fff;font-weight:800;border-radius:9px;white-space:nowrap;overflow:hidden}
+.ax-ro{flex:1;min-width:0;display:flex;gap:6px}
+#za .ax-c,.ax-root .ax-c{flex:1 1 0;min-width:0;box-sizing:border-box;min-height:50px;padding:6px 2px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;letter-spacing:0;font-family:inherit;font-weight:700;color:var(--primary);background:var(--primary-light);border:1.5px solid color-mix(in srgb,var(--primary) 38%,transparent);border-radius:10px;box-shadow:0 2px 0 color-mix(in srgb,var(--primary) 30%,transparent);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .08s,box-shadow .08s}
+#za .ax-c:active,.ax-root .ax-c:active{transform:translateY(2px);box-shadow:0 0 0 transparent}
+#za .ax-c.zc,.ax-root .ax-c.on{background:#2e7d32;color:#fff}
+.ax-act{display:flex;gap:6px;margin:0 6px 8px}
+.ax-ab{flex:1 1 0;border:0;border-radius:10px;padding:11px 4px;background:var(--primary);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ax-hp{margin:0 6px 8px}
+
+/* হেডিংয়ের পাশে অডিও বাটন + বাজার সময় ঘরে জ্বলজ্বলে ফোঁটা */
+.ax-root .zs>h3.ax-h3{display:flex;align-items:center;justify-content:center;gap:10px}
+.ax-ga{flex:none;border:1.5px solid color-mix(in srgb,var(--primary) 38%,transparent);background:var(--primary-light);color:var(--primary);border-radius:999px;min-width:34px;height:30px;padding:0 10px;font-size:15px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ax-ga.on{background:var(--primary);color:#fff}
+.ax-root .ax-c{position:relative}
+.ax-root .ax-c.ax-now{background:var(--accent-light);border-color:var(--accent)}
+.ax-root .ax-c.ax-now::before{content:"";position:absolute;left:4px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--accent);box-shadow:0 0 7px 2px var(--accent);animation:axDot 1s ease-in-out infinite}
+@keyframes axDot{0%,100%{opacity:.4;transform:scale(.75)}50%{opacity:1;transform:scale(1.25)}}
+.ax-live{margin:2px 6px 10px;padding:8px 10px;border:1px solid var(--border-light);border-radius:12px;background:var(--card-bg)}
+.ax-live .ax-lt{font-size:13px;font-weight:700;color:var(--primary);margin-bottom:4px}
+.ax-live audio{width:100%}
+.ax-live .ax-ln{font-size:12.5px;color:var(--text-muted);margin:2px 0}
+
+/* প্রতিটি ঘর/সারি/হেডিংয়ের নিজস্ব অডিও ও PDF বাটন (হোমের মতো) */
+.ax-root .ax-ro>.ax-cw{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ax-root .ax-cw .ax-c{flex:1 1 auto;width:100%}
+.ax-cb{display:flex;gap:4px}
+.ax-mb{flex:1 1 0;min-width:0;height:28px;padding:0;border:1.5px solid color-mix(in srgb,var(--primary) 38%,transparent);background:var(--primary-light);color:var(--primary);border-radius:8px;font-size:13px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ax-mb.on{background:var(--primary);color:#fff}
+.ax-root .ax-rh{flex-direction:column;gap:6px}
+.ax-rb{display:flex;gap:4px}
+.ax-rb .ax-mb{flex:none;width:28px}
+.ax-pp{margin:2px 6px 10px}
+.ax-pp[hidden]{display:none}
+
+/* v117: চার্ট পুরোটা এক স্ক্রিনে। দুই ঘরের সারি: মূল বাটনের পাশে সরু লম্বা সবুজ বাটন (দৈনন্দিন কার্ডের মতো); তিন ঘরের সারি: হোমের বদনজর কার্ডের মতো মূল বাটনের নিচে PDF/অডিও */
+.ax-root .ax-g{margin:0 0 4px}
+.ax-root .ax-r{gap:4px;margin:0 0 5px}
+.ax-root .ax-rh{width:21%;padding:3px 1px;gap:4px}
+.ax-root .ax-ro{gap:4px}
+.ax-root .ax-ro>.ax-cw{flex:1 1 0;min-width:0;display:flex;flex-direction:row;align-items:stretch;gap:3px}
+.ax-root .ax-cw .ax-c{flex:1 1 0;width:auto;min-width:0;min-height:44px;padding:2px 1px}
+.ax-root .ax-cb,.ax-root .ax-rb{display:flex;flex-direction:row;gap:3px;flex:none;width:auto;margin:0}
+.ax-root .ax-mb,.ax-root .ax-ga{flex:none;box-sizing:border-box;width:28px;height:auto;min-height:44px;padding:1px 0;border:0;border-radius:10px;background:var(--primary);color:#fff;font:inherit;font-size:8.5px;font-weight:700;line-height:1.2;white-space:pre-line;text-align:center;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ax-root .ax-mb::first-line,.ax-root .ax-ga::first-line{font-size:14px}
+.ax-root .ax-mb.on,.ax-root .ax-ga.on{background:#2e7d32}
+.ax-root .ax-rh{flex-direction:column}
+.ax-root .ax-rb{align-self:center}
+.ax-root .ax-rb .ax-mb{width:27px;min-height:38px;border:1px solid rgba(255,255,255,.5)}
+.ax-root .ax-ro.ax-3>.ax-cw{flex-direction:column;gap:2px}
+.ax-root .ax-ro.ax-3 .ax-cb{width:100%}
+.ax-root .ax-ro.ax-3 .ax-cb .ax-mb{flex:1 1 0;width:auto;min-height:24px;height:24px;flex-direction:row;gap:2px;font-size:9px;white-space:nowrap;border-radius:8px}
+.ax-root .ax-ro.ax-3 .ax-cb .ax-mb::first-line{font-size:9px}
+.ax-root .zs>h3.ax-h3{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 10px;margin:0}
+.ax-root .ax-h3 .ax-ga{width:44px;min-height:38px;font-size:9.5px}
+.ax-root .ax-t{margin:0;padding:4px 0;font-size:18px}
+.ax-root .ax-rh{padding:2px 1px;gap:2px;font-size:14px}
+.ax-root .ax-rb .ax-mb{width:26px;min-height:31px;border-radius:8px;font-size:8px}
+.ax-root .ax-rb .ax-mb::first-line{font-size:12px}
+.ax-root .ax-cw .ax-c{min-height:42px}
+.ax-root .ax-mb,.ax-root .ax-ga{min-height:42px}
+.ax-root .ax-ro:has(>.ax-cw:nth-child(3))>.ax-cw{flex-direction:column;gap:2px}
+.ax-root .ax-ro:has(>.ax-cw:nth-child(3)) .ax-cb{width:100%}
+.ax-root .ax-ro:has(>.ax-cw:nth-child(3)) .ax-cb .ax-mb{flex:1 1 0;width:auto;min-height:24px;height:24px;flex-direction:row;gap:2px;font-size:9px;white-space:nowrap;border-radius:8px}
+.ax-root .ax-ro:has(>.ax-cw:nth-child(3)) .ax-cb .ax-mb::first-line{font-size:9px}
+/* v119: দুই ঘরের সারি — হুবহু দৈনন্দিন রুকইয়াহ কার্ডের মতো: [PDF][অডিও][নাম১]  [নাম২][PDF][অডিও] */
+.ax-root .ax-ro:not(.ax-3)>.ax-cw:first-child .ax-cb{order:-1}
+.ax-root .ax-ro:has(>.ax-cw:nth-child(3))>.ax-cw:first-child .ax-cb{order:0}
+
+/* v120: সার্চ-ফল পাতার প্যানেল কম জায়গায় — "বাছাই করা আয়াত" বাঁয়ে, "সব আয়াত" ডানে এক লাইনে; প্রতিটির নিচে বাটন একটার নিচে একটা। অডিও সেটিং ছোট */
+.rs-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.rs-panel>.rs-grp{padding:7px 8px 8px;border-radius:14px;min-width:0}
+.rs-panel>.rs-grp:nth-child(1){grid-column:2;grid-row:1}
+.rs-panel>.rs-grp:nth-child(2){grid-column:1;grid-row:1}
+.rs-panel>.rs-grp:nth-child(3){grid-column:1/-1;grid-row:2}
+.rs-panel>.rs-outs{grid-column:1/-1;grid-row:3;min-width:0}
+.rs-panel>.rs-outs:empty{display:none}
+.rs-panel .rs-gh{margin-bottom:5px;font-size:12px;letter-spacing:0}
+.rs-panel>.rs-grp:nth-child(-n+2) .rs-gr{grid-template-columns:minmax(0,1fr);gap:5px}
+.rs-panel>.rs-grp:nth-child(-n+2) .rs-wb{margin:0;width:100%;box-sizing:border-box;padding:6px 6px;font-size:11.5px;line-height:1.25;border-radius:12px;text-align:center}
+/* অডিও সেটিং: কারীর নাম ও পুনরাবৃত্তির বাক্স ছোট উচ্চতা ও চওড়া */
+.rs-panel>.rs-grp:nth-child(3){padding:5px 8px 7px}
+.rs-gr.one{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:5px}
+.rs-sel{min-height:30px;height:30px;padding:0 20px 0 8px;font-size:12px;border-radius:9px;background-position:right 6px center}
+.rs-gr.one .rs-sel{min-height:30px;height:30px;align-self:end}
+.rs-rep .rs-rb{padding:2px 4px;gap:1px 4px;font-size:11px;border-radius:9px}
+.rs-rep .rs-rt{font-size:10.5px;line-height:1.15}
+.rs-rep .rs-num,.rs-num{min-height:24px;height:24px;font-size:13px;border-radius:7px;max-width:44px}
+.rs-gr.one .rs-rb{min-height:0}
+
+/* v121: ব্যানার (স্লাইডিং লাইনসহ) আরেকটু ওপরে; বাকি ফাঁকা জায়গা ব্যানার ও কার্ডের মাঝে। দৈনন্দিন · বদনজর/জাদু/জিন · এলার্ম তিনটি কার্ড (মাঝের ফাঁক আগের মতোই) একসাথে নিচে, নেভিগেশন বারের সাথে লাগানো */
+body.is-home .dr-main{padding-top:0}
+body.is-home .drq-support.drq-hero{margin:2px 0 3px}
+body.is-home #drLanding .drq-grid{margin-top:auto;margin-bottom:0}
+body.is-home .drq-cards{padding-bottom:0}
+body.is-home{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+
+/* v122: অ্যালার্ম কার্ডের দুই পাশে ব্রাউজারের নিজস্ব অডিও প্লেয়ারের প্লে/পজ অংশ। ক্রোমের প্লেয়ার খুব সরু হলে প্লে বাটনই লুকায়, তাই প্লেয়ার স্বাভাবিক চওড়ায় থাকে আর ছোট জানালায় শুধু বাম প্রান্তের প্লে/পজ অংশ দেখা যায় */
+.drq-sys .dsy-aw{flex:none;position:relative;width:40px;height:36px;overflow:hidden;border-radius:18px;display:block}
+.drq-sys .dsy-aw .dsy-au{position:absolute;left:-7px;top:0;width:112px;min-width:112px;max-width:none;height:36px;margin:0;padding:0;border:0;display:block}
+
+/* v124: শুধু ওয়েব ব্রাউজারে (অ্যাপে নয়) প্লে/পজ — নিজস্ব গোল বাটন */
+.drq-sys .dsy-aw.dsy-web{width:44px;height:44px;overflow:visible;border-radius:0;display:flex;align-items:center;justify-content:center}
+.drq-sys .dsy-aw.dsy-web .dsy-au{display:none}
+.drq-sys .dsy-pp{width:44px;height:44px;border-radius:50%;border:0;background:var(--primary-light);color:var(--primary);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.drq-sys .dsy-pp svg{width:18px;height:18px}
+.drq-sys .dsy-pp:active{background:var(--primary);color:#fff}
+
+/* v125: সার্চ-ফল প্যানেল — দুই পাশে দুই বক্স (বাছাই বাঁয়ে, সব ডানে), প্রতিটিতে হেডিং + এক সারিতে তিন বাটন (হোমের PDF/অডিও বাটনের মতো সবুজ) */
+.rs-panel .rs-wb{white-space:pre-line}
+.rs-panel>.rs-grp:nth-child(-n+2) .rs-gr{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.rs-panel>.rs-grp:nth-child(-n+2) .rs-wb{min-height:0;height:auto;padding:8px 1px;font-size:11px;font-weight:700;line-height:1.3;border:0;border-radius:10px;background:var(--primary);color:#fff;box-shadow:none;background-image:none}
+.rs-panel>.rs-grp:nth-child(-n+2) .rs-wb:active{background:var(--primary-dark,var(--primary))}
+.rs-panel>.rs-grp:nth-child(-n+2) .rs-gr>:last-child:nth-child(odd){grid-column:auto}
+
+/* সাতটি অক্ষ: "শরীরে" ঘরের অডিও চলার সময় একেবারে নিচে অঙ্গের তালিকা — আটটি কলাম, যত সারি লাগে; যে অঙ্গের আয়াত চলছে সেটি জ্বলে */
+.ax-root .ax-orgs{margin:8px 4px 6px;padding:8px 6px;border:1px solid var(--border-light);border-radius:12px;background:var(--card-bg)}
+.ax-root .ax-oh{font-size:12.5px;font-weight:700;color:var(--primary);text-align:center;margin:0 0 6px}
+.ax-root .ax-og{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.ax-root .ax-ob{position:relative;box-sizing:border-box;height:34px;padding:2px 1px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9.5px;font-weight:700;line-height:1.15;overflow:hidden;overflow-wrap:normal;word-break:normal;color:#fff;background:var(--primary);border:1.5px solid transparent;border-radius:8px}
+.ax-root .ax-ob.ax-now{background:var(--accent-light);color:var(--text-main);border-color:var(--accent)}
+.ax-root .ax-ob.ax-now::before{content:"";position:absolute;left:2px;top:2px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px 2px var(--accent);animation:axDot 1s ease-in-out infinite}
+
+/* দৈনন্দিন রুকইয়াহ কার্ড: "● দৈনন্দিন রুকইয়াহ  শারীরিক  মানসিক" এক লাইনে; ট্যাবে শুধু ভেতরের তথ্য বদলায় (বদনজর·জাদু·জিন কার্ডের মতো) */
+#drLanding .drq-grid>.drq-card>.drq-tabs.drq-dtabs{grid-template-columns:1fr 1fr 1.5fr!important}
+/* দৈনন্দিন রুকইয়াহ কার্ডের নিচের রেখা নেই */
+#drLanding .drq-grid>.drq-card.drq-daily{border-bottom:0!important}
+/* "সব একসাথে" সারি: পুরো প্রস্থে, PDF/অডিও বাম পাশে */
+#drLanding .drq-opts.drq-two>li.drq-whole .drq-air{flex:1 1 100%}
+#drLanding .drq-opts.drq-two>li.drq-whole .drq-air>.drq-bt{order:-1}
+/* লাইভ প্যানেল: অঙ্গ/রোগের নাম, চলমানটি জ্বলে */
+.drq-live{margin:8px 2px 2px;padding:8px 6px;border:1px solid var(--border-light);border-radius:12px;background:var(--card-bg)}
+.drq-live[hidden]{display:none}
+.drq-lt{font-size:13px;font-weight:700;color:var(--primary);margin:0 4px 4px}
+.drq-ln{font-size:12.5px;color:var(--text-muted);margin:2px 4px}
+.drq-lp audio{width:100%}
+.drq-lg{display:grid;gap:3px;margin-top:8px}
+.drq-lg8{grid-template-columns:repeat(8,minmax(0,1fr))}
+.drq-lg4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.drq-lb{position:relative;box-sizing:border-box;height:34px;padding:2px 1px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9.5px;font-weight:700;line-height:1.15;overflow:hidden;overflow-wrap:normal;word-break:normal;color:#fff;background:var(--primary);border:1.5px solid transparent;border-radius:8px}
+.drq-lg4 .drq-lb{font-size:11.5px;height:38px;padding:2px 3px}
+.drq-lb.now{background:var(--accent-light);color:var(--text-main);border-color:var(--accent)}
+.drq-lb.now::before{content:"";position:absolute;left:2px;top:2px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px 2px var(--accent);animation:axDot 1s ease-in-out infinite}
+
+/* ───── অটোমেটিক এলার্ম কার্ড: ট্যাব (অটোমেটিক এলার্ম | কিবলা | আজান) ───── */
+.drq-sys [data-pane][hidden]{display:none!important}
+#drLanding .drq-grid>.drq-card.drq-sys>.drq-tabs.dsy-tabs,.drq-sys .dsy-tabs{display:grid!important;grid-template-columns:1.7fr 1fr 1fr!important;gap:2px!important;align-items:center;padding:4px 6px!important;margin-bottom:6px}
+.drq-sys .dsy-tabs .drq-tab{width:100%;justify-content:center;gap:5px;font-size:clamp(13px,4.2vw,17px);padding:6px 0;white-space:nowrap;min-width:0;box-shadow:none}
+.drq-sys .dsy-tabs .drq-tab::before{display:inline-block!important;width:7px;height:7px}
+.dsy-kb{display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:22px;padding:0 8px;height:58px;box-sizing:border-box;text-align:left}
+.dsy-kx{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;flex:none;width:172px;min-width:0;height:58px;overflow:visible}
+.dsy-cmp{flex:none;width:84px;height:84px;display:block;margin:-15px 0 -11px;position:relative;z-index:1}
+.dsy-ring{fill:var(--primary-light,#e6efe9);stroke:var(--primary);stroke-width:3}
+.dsy-tk{stroke:var(--text-muted);stroke-width:1.5;opacity:.7}
+.dsy-dn{font-size:34px;font-weight:800;fill:#c0392b;font-family:var(--font-head)}
+.dsy-dc{font-size:28px;font-weight:700;fill:var(--primary);font-family:var(--font-head)}
+.dsy-ql{stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+.dsy-qk{font-size:22px}
+.dsy-fix{fill:var(--primary)}
+.dsy-hub{fill:var(--primary)}
+.dsy-kb.ok .dsy-ring{stroke:#1f9d55;fill:#dff3e6}
+.dsy-kb.ok .dsy-fix{fill:#1f9d55}
+.dsy-kt{font-weight:700;color:var(--primary);font-size:13px;line-height:1.2}
+.dsy-kb.ok .dsy-kt{color:#1f7a45}
+.dsy-ks{color:var(--text-muted);font-size:10.5px;line-height:1.15}
+.dsy-ks:empty{display:none}
+.dsy-kbtn{border:1.5px solid var(--primary);background:var(--primary-light,#e6efe9);color:var(--primary);border-radius:9px;padding:1px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.dsy-az{display:flex;flex-direction:row;gap:8px;padding:2px 0 8px}
+.dsy-azr{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border:1.5px solid var(--border-light);border-radius:14px;background:var(--card-bg)}
+.dsy-azr.on{border-color:var(--accent);background:var(--primary-light,#e6efe9)}
+.dsy-azt{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}
+.dsy-azt b{color:var(--primary);font-size:clamp(12px,3.8vw,15px);font-family:var(--font-head);white-space:nowrap}
+.dsy-azt small{color:var(--text-muted);font-size:12.5px;line-height:1.35}
+.dsy-azb{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.dsy-azb svg{width:17px;height:17px}
+
+/* লাইভ: শারীরিক/মানসিক তালিকার পাতায় যে অঙ্গ/রোগের অডিও চলছে সেটি জ্বলে */
+.dr-physhost .drq-air.live-now{position:relative;background:var(--accent-light)!important;box-shadow:inset 0 0 0 2px var(--accent)}
+.dr-physhost .drq-air.live-now::before{content:"";position:absolute;left:5px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px 2px var(--accent);animation:axDot 1s ease-in-out infinite;z-index:2}
+.dr-combo-h .drq-bt{display:inline-flex;gap:4px;margin:0 0 0 8px;flex:none;position:static;transform:none}
+.dr-combo-h .drq-bt button{padding:4px 8px;font-size:11px;border-radius:10px;display:inline-flex;align-items:center;gap:3px}
+.dr-lvp{margin:0 2px 10px;padding:8px 8px;border:1px solid var(--border-light);border-radius:12px;background:var(--card-bg)}
+.dr-lvt{font-size:13px;font-weight:700;color:var(--primary);margin:0 2px 6px}
+.dr-lvn{font-size:12.5px;color:var(--text-muted);margin:2px}
+.dr-lvp audio{width:100%}
+
+/* শারীরিক/মানসিক তালিকা: বাটনের মাপ স্থির (৪৮px); লম্বা নাম দুই লাইনে ভেঙে বাটনের ভেতরেই বসে */
+#rsOut .dr-physhost .drq-opts.drq-two:not(.drq-three) .drq-air>a{white-space:normal!important;overflow:hidden!important;height:48px!important;min-height:48px!important;max-height:48px;box-sizing:border-box;padding:2px 4px!important;line-height:1.2!important;overflow-wrap:normal;word-break:normal;text-align:center}
+
+/* বাধা দূর করার রুকইয়াহ (badha.js) */
+#drBadha{padding:4px 2px 24px}
+/* লকের ভেতরের অপশন: data-lock দেওয়া যেকোনো উপাদান লগইন ছাড়া দেখা যায় না */
+body:not(.dr-unlocked) [data-lock],body:not(.dr-unlocked) #drLogout{display:none!important}
+.dr-logout{width:calc(100% - 24px);font-family:inherit;cursor:pointer;text-align:left}
+.dr-lg{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:20px}
+.dr-lgb{width:100%;max-width:340px;background:var(--card-bg,#fff);color:var(--text-main,#111);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.dr-lgb b{font-size:18px}
+.dr-lgb input{font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--border-light,#ccc);background:transparent;color:inherit}
+.dr-lge{min-height:18px;font-size:13.5px;color:#c0392b}
+.dr-lgr{display:flex;gap:10px;justify-content:flex-end}
+.dr-lgr button{font:inherit;font-weight:700;padding:10px 18px;border-radius:12px;border:0;cursor:pointer;background:var(--primary-light,#e6f2ee);color:var(--primary,#0a6b52)}
+.dr-lgr button[type=submit]{background:var(--primary,#0a6b52);color:#fff}
+.bd-h{font-size:19px;color:var(--primary);margin:6px 2px 12px;display:flex;align-items:center;gap:8px}
+.bd-l{display:flex;flex-direction:column;gap:8px}
+.bd-b{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border-light);border-radius:14px;background:var(--card-bg);color:var(--text-main);text-decoration:none}
+.bd-b i{font-style:normal;font-size:22px}.bd-b span{flex:1}.bd-b b{display:block;font-size:15.5px;color:var(--primary)}.bd-b small{color:var(--text-muted,#667)}
+.bd-back{display:inline-block;margin:2px 0 6px;color:var(--accent);font-weight:700;text-decoration:none}
+.bd-c{margin:0 0 10px;padding:11px 13px;border:1px solid var(--border-light);border-radius:14px;background:var(--card-bg);line-height:1.8;font-size:15.5px}
+.bd-c h3{margin:0 0 4px;font-size:16.5px;color:var(--primary);display:flex;align-items:center;gap:8px}
+.bd-c h4{margin:8px 0 2px;font-size:15px;color:var(--accent)}
+.bd-c p{margin:4px 0}.bd-c ul{margin:2px 0 4px;padding-inline-start:20px}
+.bd-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--primary-light);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.bd-ar{direction:rtl;text-align:center;font-family:var(--font-ar);font-size:24px;line-height:2.1;margin:8px 0;padding:8px;border-radius:12px;background:var(--primary-light)}
+.bd-tr{color:var(--text-main);opacity:.9}.bd-m{padding:6px 10px;border-inline-start:4px solid var(--accent);background:var(--accent-light);border-radius:8px}
+.bd-when{background:var(--primary-light);text-align:center;color:var(--primary)}
+.bd-g2{margin:18px 4px 6px;font-size:1.05rem;color:var(--primary);font-weight:700}
+.bd-note{margin:6px 2px;padding:10px 12px;border-radius:12px;background:var(--accent-light);font-size:14.5px;line-height:1.7}
+.dr-lgp{position:relative;display:flex}.dr-lgp input{flex:1;min-width:0;width:100%;padding-right:48px}.dr-lgp button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:inherit;opacity:.7;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.dr-lgp button:active{opacity:1;background:rgba(0,0,0,.06)}
+
+/* বাধা দূর করার রুকইয়াহ: শারীরিক পাতার মতো বাটন-গ্রিড; প্রতিটি বাটনের নিচে কপি · PDF · অডিও */
+.bd-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.bd-cell{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--border-light);border-radius:14px;background:var(--card-bg)}
+.bd-bt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;padding:8px 6px;border-radius:12px;background:var(--primary-light);color:var(--primary);text-decoration:none;text-align:center}
+.bd-bt i{font-style:normal;font-size:24px}.bd-bt b{font-size:14.5px;line-height:1.45}
+.bd-acts{display:flex;gap:6px}
+.bd-a{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border:0;border-radius:10px;background:var(--primary);color:#fff;font-family:inherit;cursor:pointer}
+.bd-a small{font-size:11.5px;font-weight:700;white-space:nowrap}
+.bd-top{margin:0 0 10px}.bd-top .bd-acts{max-width:360px}
+
+/* বাধা রুকইয়াহ: ধাপ অনুযায়ী সারি (নাম + PDF + অডিও) */
+.bd-pr{display:flex;align-items:center;gap:8px;margin:7px 0;padding:6px 6px 6px 10px;border:1px solid var(--border-light);border-radius:12px;background:var(--primary-light)}
+.bd-pl{flex:1;min-width:0;display:flex;align-items:center;gap:8px;color:var(--primary);font-weight:800;line-height:1.35}
+.bd-pl b{flex:none;min-width:28px;height:28px;padding:0 7px;border-radius:14px;background:var(--card-bg);display:inline-flex;align-items:center;justify-content:center;font-size:13px;box-sizing:border-box}
+.bd-pl span{display:flex;flex-direction:column;font-size:15.5px}
+.bd-pl small{font-weight:500;font-size:11.5px;opacity:.8;line-height:1.35}
+.bd-pb{display:flex;gap:6px;flex:none}
+.bd-pb .bd-a{flex:none;width:54px;padding:7px 2px}
+.bd-top .bd-acts{max-width:none}
+.bd-top .bd-a small{white-space:normal;text-align:center;line-height:1.25}
+
+/* হেডিং-বাটন: বদনজর/জাদু/জিন — বাঁয়ে PDF, মাঝে হেডিং, ডানে অডিও; তিনটির মাপ সমান */
+.ax-root .ax-h3 .ax-ga,.ax-root .ax-h3 .ax-hb{flex:none;box-sizing:border-box;width:54px;min-height:46px;height:auto}
+.ax-root .ax-h3 .ax-hb{padding:2px;border:1.5px solid color-mix(in srgb,var(--primary) 55%,transparent);border-radius:10px;background:var(--primary-light);color:var(--primary);font:inherit;font-size:13px;font-weight:800;line-height:1.15;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.ax-root .ax-h3 .ax-hb.on{background:var(--primary);color:#fff}
+
+/* শারীরিক/মানসিক পাতার হেডিং-বাটন (অঙ্গভিত্তিক/রোগভিত্তিক): বাঁয়ে PDF, মাঝে হেডিং, ডানে অডিও — তিনটির মাপ সমান; চাপলে সব আয়াত লিখিতভাবে */
+.dr-combo-h:has(.dr-hb){background:none;border:0;padding:4px 0;justify-content:center}
+.dr-combo-h .drq-bt:has(.dr-hb){display:flex;align-items:stretch;justify-content:center;gap:6px;margin:0}
+.dr-combo-h .drq-bt:has(.dr-hb) .drq-pd,.dr-combo-h .drq-bt:has(.dr-hb) .drq-au,.dr-combo-h .drq-bt .dr-hb{box-sizing:border-box;width:74px;height:52px;padding:0 3px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:10px;line-height:1.15}
+.dr-combo-h .drq-bt .dr-hb{border:1.5px solid color-mix(in srgb,var(--primary) 55%,transparent);background:var(--primary-light);color:var(--primary);font:inherit;font-size:12.5px;font-weight:800;white-space:pre-line;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dr-combo-h .drq-bt .dr-hb.on{background:var(--primary);color:#fff}
+.dr-hpn{margin:6px 2px 12px;padding:8px 8px 10px;border:1.5px solid color-mix(in srgb,var(--primary) 40%,transparent);border-radius:14px}
+.dr-hph{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;color:var(--primary);padding:2px 4px 6px}
+.dr-hpx{border:0;border-radius:8px;padding:3px 10px;background:var(--primary);color:#fff;font:inherit;cursor:pointer}
+
+/* সারির মাঝে ফাঁকা বাড়ানো (ঘন লাগছিল); এক হেডিংয়ের শেষ সারি আর পরের হেডিং লেগে যেত — এখন আলাদা ফাঁকা; হেডিংয়ের তিন বাটনের উচ্চতা সমান */
+.ax-root .ax-r{margin:0 0 14px}
+.ax-root .ax-tb{margin:12px 0 0}
+.ax-root .ax-g{margin:0 0 6px}
+.ax-root .ax-g+.ax-g:not([hidden]){margin-top:30px;padding-top:22px;border-top:1px dashed color-mix(in srgb,var(--primary) 35%,transparent)}
+.ax-root .zs>h3.ax-h3{align-items:stretch}
+.ax-root .ax-h3 .ax-ga,.ax-root .ax-h3 .ax-hb{height:50px;min-height:50px}
+.ax-root .ax-h3 .ax-hb{font-size:14.5px}
+/* ধরন সারির মৌলিক বাটনে ছোট তারা (শুধু চিহ্ন, আর কিছু বদলায় না) */
+.ax-root .ax-c .ax-st{position:absolute;top:2px;right:5px;font-size:11px;line-height:1;color:#c9a227;pointer-events:none}
+/* বাটনের পাশে সবসময় অডিও: বাম পাশের জোড়া [PDF][অডিও][নাম], ডান পাশের ও নিচের জোড়া [নাম][অডিও][PDF] — চার্ট (সব পাতা ও হোমের ট্যাব) ও হোমের তালিকা সবখানে */
+.ax-root .ax-cw .ax-cb{flex-direction:row-reverse}
+.ax-root .ax-ro:not(.ax-3)>.ax-cw:first-child .ax-cb{flex-direction:row}
+.ax-root .ax-ro:not(.ax-3):not(:has(>.ax-cw:nth-child(3)))>.ax-cw:first-child .ax-cb{flex-direction:row}
+.drq-opts .drq-bt{flex-direction:row-reverse!important}
+#drLanding .drq-opts.drq-two:not(.drq-three)>li.drq-ai:first-child .drq-air>.drq-bt,
+.dr-physhost .drq-opts.drq-two>li.drq-ai:nth-child(odd) .drq-air>.drq-bt,
+#drLanding .drq-opts.drq-two>li.drq-whole .drq-air>.drq-bt{flex-direction:row!important}
+
+/* v386: বদনজর কার্ডের মাপ সব জায়গায় — নামের বাটন উচ্চতা ৪৬ (প্রস্থ সর্বোচ্চ ৯৭, জায়গা কম হলে যতটা আঁটে); PDF/অডিও বাটন ৪৬×৩৪ শোয়ানো, খাড়া হলে ৩৪×৪৬ (শুধু ঘুরানো)। চার্ট (হেডিং, সারির নাম, সব সারি) ও হোমের শারীরিক/তালিকা সবখানে */
+.ax-root .ax-mb,.ax-root .ax-ga,.ax-root .ax-rb .ax-mb,.ax-root .ax-h3 .ax-ga{box-sizing:border-box!important;width:34px!important;min-width:34px!important;height:46px!important;min-height:46px!important;padding:1px 0!important;border-radius:8px!important;flex:none!important;font-size:8.5px!important}
+.ax-root .ax-mb::first-line,.ax-root .ax-ga::first-line{font-size:12px!important}
+.ax-root .ax-ro.ax-3 .ax-cb .ax-mb{width:46px!important;min-width:46px!important;height:34px!important;min-height:34px!important;font-size:9px!important}
+.ax-root .ax-ro.ax-3 .ax-cb .ax-mb::first-line{font-size:9px!important}
+.ax-root .ax-ro.ax-3 .ax-cb{justify-content:space-between}
+.ax-root .ax-ro:not(.ax-3) .ax-cw .ax-cb{align-self:center!important;width:71px!important}
+.ax-root .ax-ro:not(.ax-3)>.ax-cw{align-items:center}
+.ax-root .ax-cw .ax-c{height:46px!important;min-height:46px!important;max-width:97px}
+.ax-root .ax-rb{align-self:center}
+.ax-root .ax-h3 .ax-hb{width:97px!important;height:46px!important;min-height:46px!important}
+.ax-root .ax-h3 .ax-ga{align-self:center}
+/* হোম: শারীরিক/মানসিক/তালিকার PDF-অডিও খাড়া ৩৪×৪৬, নামের বাটন উচ্চতা ৪৬ */
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-air>.drq-bt :is(.drq-pd,.drq-au){box-sizing:border-box!important;width:34px!important;min-width:34px!important;height:46px!important;min-height:46px!important}
+:is(#drLanding,.dr-physhost) .drq-opts.drq-two:not(.drq-three) .drq-air>a{height:46px!important;min-height:46px!important;max-width:97px}
+/* ক্ষেত্র/সময় (তিন ঘর): ঘর মাত্র ~৮৮ চওড়া, দুই বাটন ৪৬+৪৬ আঁটে না — উচ্চতা ৩৪ ঠিক থাকে, প্রস্থ ঘরের অর্ধেক */
+.ax-root .ax-ro.ax-3 .ax-cb .ax-mb{flex:1 1 0!important;width:auto!important;min-width:0!important}
+
+/* v388: চার্টের পাতা এক স্ক্রিনে — শিরোনাম (এক লাইনে) একেবারে ওপরে, পেছন-বাটনের সারিতে; মাঝের ড্যাশ দাগ ও বাড়তি ফাঁকা সরানো; তারপর অল্প ফাঁক রেখে পুরো চার্ট */
+#drAxes .ax-root .ax-t{margin:-42px 0 0!important;height:34px;padding:0 44px!important;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1.1;position:relative}
+.ax-root .ax-g+.ax-g:not([hidden]){margin-top:0!important;padding-top:0!important;border-top:0!important}
+#drAxes .ax-root .ax-g{margin:8px 0 0!important}
+#drAxes .ax-root .ax-tb{margin:6px 0 0!important}
+#drAxes .ax-root .ax-r{margin:0 0 3px!important}
+
+/* সব পাতার বাছাই বক্স: জায়গা কম হলে পরের লাইনে নামে */
+.rs-va1{flex-wrap:wrap}
+.rs-va .gsel{flex:none}
+
+/* হোম: হাদিয়া কার্ড — সাদা, পরিচ্ছন্ন, হালকা নকশা (মালিকের নির্দেশ ২০২৬-১২-১০; আগের মসজিদ-আকাশের ব্যানার বাদ) */
+.drq-hero-bg{display:none!important}
+body.is-home .drq-support.drq-hero,.drq-support.drq-hero{
+  background-color:#fff;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cpath d='M23 9l3.2 9.8L36 23l-9.8 3.2L23 37l-3.2-9.8L10 23l9.8-3.2z' fill='none' stroke='%231E7F58' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E");
+  background-size:46px 46px;
+  border:1px solid #dfe9e2;border-radius:16px;
+  box-shadow:0 1px 6px rgba(20,60,45,.07)}
+body.is-home .drq-support.drq-hero::before,.drq-support.drq-hero::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,rgba(201,162,74,0),#c9a24a 30%,#c9a24a 70%,rgba(201,162,74,0))}
+.drq-hero-tx,.drq-hero-tx{background:none!important}
+.drq-hero .drq-st{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0 6px!important;border-radius:0!important;color:#0f5a43;text-shadow:none!important}
+.drq-hero .drq-st::before{display:none!important}
+.drq-hero .drq-st::after{content:"";display:block!important;position:static!important;transform:none!important;width:34px;height:2px;margin:5px auto 0!important;border:0!important;border-radius:2px;background:#c9a24a!important;box-shadow:none!important}
+.drq-hero .drq-st-t>span{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#0f5a43!important;-webkit-text-fill-color:#0f5a43!important;filter:none!important;font-weight:800}
+.drq-hero .drq-st-t>span+span{color:#3b7a64!important;-webkit-text-fill-color:#3b7a64!important;font-weight:700}
+.drq-hero-act a{box-shadow:none!important;border:1px solid #cfe3d7;background:#f4faf6!important}
+.drq-hero-act .drq-call{background:#1E7F58!important;border-color:#1E7F58}
+@media (prefers-color-scheme:dark){
+  body.is-home .drq-support.drq-hero,.drq-support.drq-hero{background-color:#14231e;border-color:#27413a}
+  .drq-hero .drq-st-t>span{color:#bfe8d4!important;-webkit-text-fill-color:#bfe8d4!important}
+  .drq-hero .drq-st-t>span+span{color:#8fc9b0!important;-webkit-text-fill-color:#8fc9b0!important}
+  .drq-hero-act a{background:#1c332b!important;border-color:#2f5246}
+  .drq-hero-act .drq-call{background:#1E7F58!important}
+}
+
+/* বদনজর · জাদু · জিন: ভাগগুলোর মাঝে ফাঁকা ও হালকা বিভাজক; ওপরে "একসাথে সব আয়াত" বাটন (মালিকের নির্দেশ ২০২৬-১২-১০) */
+#drAxes .ax-root .ax-g+.ax-g:not([hidden]){margin-top:34px!important;padding-top:22px!important;border-top:1px dashed color-mix(in srgb,var(--primary) 40%,transparent)!important}
+#drAxes .ax-root .ax-g.ax-all+.ax-g:not([hidden]){margin-top:26px!important}
+#drAxes .ax-root .ax-all .ax-h3{display:block;padding:0 10px}
+#drAxes .ax-root .ax-h3 .ax-hb.ax-hball{width:100%!important;height:auto!important;min-height:52px!important;padding:8px 12px;font-size:16px;border-width:2px;background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(20,60,45,.18)}
+#drAxes .ax-root .ax-h3 .ax-hb.ax-hball.on{background:var(--primary-light);color:var(--primary)}
+.ax-sh.ax-sh-big{margin-top:18px;font-size:1.08em;font-weight:800;color:var(--primary);border-bottom:2px solid color-mix(in srgb,var(--primary) 45%,transparent);padding-bottom:4px}
+
+/* ওপরের ব্যাক বাটন সরানো: ফিরতে ফোনের নিজের ব্যাক বাটন (মালিকের নির্দেশ ২০২৬-১২-১০) */
+#drBackRow,.dr-backrow{display:none!important}
+
+/* শব্দে শব্দে: বাংলা অর্থের নিচে ইংরেজি */
+.rs-we{font-size:11px;direction:ltr;opacity:.72;font-style:italic;line-height:1.35;margin-top:1px}
+.dr-ay.wordm .rs-we{font-size:11.5px;max-width:110px}
+.rs-wc.hl .rs-we{opacity:.9}
+
+/* শব্দে শব্দে ঘর: ডেইলি শিক্ষার মতো — আরবি, বাংলা অর্থ, ইংরেজি, উচ্চারণ */
+.rs-wc{display:flex;flex-direction:column;gap:1px;direction:ltr;border-bottom:4px solid var(--border);border-radius:14px;padding:8px 6px 9px;min-width:104px}
+.rs-wc .rs-wa{font-size:28px;line-height:2;display:block}
+.rs-wc .rs-wm{font-weight:600;font-size:14px;line-height:1.35;opacity:1}
+.rs-we{font-style:normal;color:var(--text-muted);font-size:12.5px;line-height:1.3;opacity:1}
+.rs-wp{color:var(--info);font-size:12.5px;line-height:1.3;margin-top:2px;padding-top:3px;border-top:1px dashed var(--border)}
+.dr-ay.wordm .rs-wc{max-width:none;padding:8px 6px 9px}
+.dr-ay.wordm .rs-wa{font-size:calc(var(--ar-size) + 2px);line-height:2}
+.dr-ay.wordm .rs-wm{font-size:14px;max-width:none}
+.dr-ay.wordm .rs-we{font-size:12.5px;max-width:none}
+.rs-wc.hl .rs-we,.rs-wc.hl .rs-wp{color:#fff}

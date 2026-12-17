@@ -1,0 +1,100 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md", "CLAUDE.md", "*.md", "tools/handoff/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+      KS_PASS: ${{ secrets.KS_PASS }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASS: ${{ secrets.KEY_PASS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      # Gradle-এর ডাউনলোড জমিয়ে রাখা (বিল্ডের সবচেয়ে বড় সময় এখানেই যায়)
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-v1-${{ hashFiles('.github/workflows/build-apk.yml') }}
+          restore-keys: |
+            gradle-v1-
+      - name: Prepare web files
+        run: |
+          mkdir www
+          cp -r index.html app.js note.js note.css pdfocr.js pdfocr.css boot.js style.css sw.js manifest.webmanifest icons fonts data www/
+          # প্রতিটি বিল্ডের নম্বর অ্যাপে বসে (অ্যাপের আপডেট-যাচাইয়ের সাথে মেলাতে)
+          sed -i "s/__BUILD_ID__/${{ github.run_number }}/" www/app.js
+      - name: Minify web files
+        run: |
+          # শুধু APK-র কপি ছোট হয়; রিপোর মূল সোর্স পড়ার মতোই থাকে
+          npm i --prefix /tmp/mt terser esbuild >/dev/null 2>&1
+          cd www
+          for f in app.js boot.js sw.js; do
+            /tmp/mt/node_modules/.bin/terser "$f" -c -m --comments false --ecma 2020 -o "$f" || exit 1
+          done
+          /tmp/mt/node_modules/.bin/esbuild style.css --minify --outfile=style.css --allow-overwrite || exit 1
+      - name: Create Android project
+        run: |
+          npm init -y >/dev/null
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap add android
+          npx cap sync android
+      - name: Add updater, fixed signing key and version
+        run: |
+          # স্থির সাইনিং কী: একই কী দিয়ে সই, তাই নতুন সংস্করণ আগেরটার ওপরেই ইনস্টল হয়
+          test -n "$KEYSTORE_B64" || { echo "KEYSTORE_B64 secret missing"; exit 1; }
+          echo "$KEYSTORE_B64" | base64 -d > android/app/dr.keystore
+          D=android/app/src/main/java/com/dailyruqyah/pdfocr
+          cp native/*.java $D/
+          # অ্যাপ আইকন: ক্যাপাসিটরের ডিফল্ট আইকন (adaptive সহ) সরিয়ে আমাদের লোগো
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          cp -r native/launcher/. android/app/src/main/res/
+          sed -i "s/minSdkVersion = 22/minSdkVersion = 26/" android/variables.gradle
+          python3 - <<'PY'
+          import re
+          g=open('android/app/build.gradle').read()
+          g=re.sub(r'versionCode \d+','versionCode '+str(100+${{ github.run_number }}),g,1)
+          g=re.sub(r'versionName "[^"]*"','versionName "1.0.${{ github.run_number }}"',g,1)
+          g=g.replace('android {','android {\n    signingConfigs {\n        fixed {\n            storeFile file("dr.keystore")\n            storePassword System.getenv("KS_PASS")\n            keyAlias System.getenv("KEY_ALIAS")\n            keyPassword System.getenv("KEY_PASS")\n        }\n    }',1)
+          g=g.replace('buildTypes {','buildTypes {\n        debug {\n            signingConfig signingConfigs.fixed\n        }\n        release {\n            signingConfig signingConfigs.fixed\n            minifyEnabled false\n            shrinkResources false\n        }',1)
+          g=g.replace('android {','android {\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }',1)
+          g=g.replace('android {','android {\n    compileOptions {\n        sourceCompatibility JavaVersion.VERSION_17\n        targetCompatibility JavaVersion.VERSION_17\n    }',1)
+          open('android/app/build.gradle','w').write(g)
+          m=open('android/app/src/main/AndroidManifest.xml').read()
+          perms=''.join('    <uses-permission android:name="android.permission.%s" />\n'%x for x in ['REQUEST_INSTALL_PACKAGES','UPDATE_PACKAGES_WITHOUT_USER_ACTION','WAKE_LOCK','FOREGROUND_SERVICE','FOREGROUND_SERVICE_DATA_SYNC','POST_NOTIFICATIONS'])
+          m=m.replace('    <application',perms+'    <application',1)
+          comp='''    <receiver android:name=".UpdateResultReceiver" android:exported="false" />
+              <receiver android:name=".BgUpdater$UpdateTickReceiver" android:exported="false" />
+              <service android:name=".UpdateService" android:exported="false" android:foregroundServiceType="dataSync" />
+              <service android:name=".UpdateJobService" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+              <service android:name=".PrebuildService" android:exported="false" android:foregroundServiceType="dataSync" />
+              <provider android:name=".ApkShareProvider" android:authorities="com.dailyruqyah.pdfocr.apkshare" android:exported="false" android:grantUriPermissions="true" />
+              <provider android:name=".AudioShareProvider" android:authorities="com.dailyruqyah.pdfocr.audioshare" android:exported="false" android:grantUriPermissions="true" />
+          </application>'''
+          m=m.replace('</application>',comp,1)
+          open('android/app/src/main/AndroidManifest.xml','w').write(m)
+          PY
+          grep -n "versionCode\|versionName\|signingConfig" android/app/build.gradle
+      - name: Build release APK (same fixed key, no code shrinking)
+        run: |
+          cd android && chmod +x gradlew
+          printf 'org.gradle.parallel=true\norg.gradle.caching=true\nkotlin.compiler.execution.strategy=in-process\norg.gradle.jvmargs=-Xmx3g -XX:+UseParallelGC\n' >> gradle.properties
+          ./gradlew assembleRelease --no-daemon --build-cache
+      - name: Publish APK to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk PDF-to-OCR.apk
+          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create "v1.0.${{ github.run_number }}" PDF-to-OCR.apk --title "PDF to OCR v1.0.${{ github.run_number }}" --notes "ডাউনলোড করে ফোনে ইনস্টল করুন। অ্যাপের ভেতর থেকেও নিজে আপডেট হয়।" --latest
