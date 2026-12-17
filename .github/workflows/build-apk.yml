@@ -33,7 +33,7 @@ jobs:
       - name: Prepare web files
         run: |
           mkdir www
-          cp -r index.html app.js note.js note.css pdfocr.js pdfocr.css boot.js style.css sw.js manifest.webmanifest icons fonts data www/
+          cp -r index.html app.js note.js note.css pdfocr.js pdfocr.css ads.js boot.js style.css sw.js manifest.webmanifest icons fonts data www/
           # প্রতিটি বিল্ডের নম্বর অ্যাপে বসে (অ্যাপের আপডেট-যাচাইয়ের সাথে মেলাতে)
           sed -i "s/__BUILD_ID__/${{ github.run_number }}/" www/app.js
       - name: Minify web files
@@ -48,7 +48,7 @@ jobs:
       - name: Create Android project
         run: |
           npm init -y >/dev/null
-          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-community/admob@6
           npx cap add android
           npx cap sync android
       - name: Add updater, fixed signing key and version
@@ -78,7 +78,7 @@ jobs:
           g=g.replace('android {','android {\n    compileOptions {\n        sourceCompatibility JavaVersion.VERSION_17\n        targetCompatibility JavaVersion.VERSION_17\n    }',1)
           open('android/app/build.gradle','w').write(g)
           m=open('android/app/src/main/AndroidManifest.xml').read()
-          perms=''.join('    <uses-permission android:name="android.permission.%s" />\n'%x for x in ['REQUEST_INSTALL_PACKAGES','UPDATE_PACKAGES_WITHOUT_USER_ACTION','WAKE_LOCK','FOREGROUND_SERVICE','FOREGROUND_SERVICE_DATA_SYNC','POST_NOTIFICATIONS'])
+          perms=''.join('    <uses-permission android:name="android.permission.%s" />\n'%x for x in ['REQUEST_INSTALL_PACKAGES','UPDATE_PACKAGES_WITHOUT_USER_ACTION','WAKE_LOCK','FOREGROUND_SERVICE','FOREGROUND_SERVICE_DATA_SYNC','POST_NOTIFICATIONS'])+'    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />\n'
           m=m.replace('    <application',perms+'    <application',1)
           comp='''    <receiver android:name=".UpdateResultReceiver" android:exported="false" />
               <receiver android:name=".BgUpdater$UpdateTickReceiver" android:exported="false" />
@@ -87,6 +87,7 @@ jobs:
               <service android:name=".PrebuildService" android:exported="false" android:foregroundServiceType="dataSync" />
               <provider android:name=".ApkShareProvider" android:authorities="com.dailyruqyah.pdfocr.apkshare" android:exported="false" android:grantUriPermissions="true" />
               <provider android:name=".AudioShareProvider" android:authorities="com.dailyruqyah.pdfocr.audioshare" android:exported="false" android:grantUriPermissions="true" />
+              <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-4534254536882174~3275074488" />
           </application>'''
           m=m.replace('</application>',comp,1)
           open('android/app/src/main/AndroidManifest.xml','w').write(m)
