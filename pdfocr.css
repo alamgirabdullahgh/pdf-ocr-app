@@ -185,4 +185,14 @@ html:has(#drPdfOcr:not([hidden])) body{overflow:hidden}
 .po-card .po-meth .po-mb:disabled:not(.run){background:var(--bg);color:var(--text-sub);border-color:var(--border);opacity:.5}
 .po-card .po-meth .po-mb.run:disabled{opacity:1}
 
-#drPdfOcr .po-head{border-radius:18px;margin:0 0 10px;padding:12px 14px}
+
+/* হেডিং: ব্যাকগ্রাউন্ড ছাড়া, বড় ও স্টাইলিশ */
+#drPdfOcr .po-head{background:none;box-shadow:none;border-radius:0;margin:0 0 6px;padding:4px 6px 2px;gap:14px;justify-content:center}
+#drPdfOcr .po-head div{flex:0 1 auto}
+#drPdfOcr .po-head img{width:60px;height:60px;border-radius:17px;box-shadow:0 0 0 2px rgba(216,178,90,.85),0 6px 14px rgba(5,46,36,.28)}
+#drPdfOcr .po-head b{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:.07em;background:linear-gradient(135deg,#052e24 0%,#0a5240 55%,#b8923a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#drPdfOcr .po-head b::after{content:"";display:block;height:3px;width:64px;margin-top:5px;border-radius:3px;background:linear-gradient(90deg,#d8b25a,rgba(216,178,90,0))}
+/* Page ঘর: ফিল্ড পুরো উচ্চতায় সাদা, মাঝে ফাঁকা নেই */
+.po-card .po-sc .po-rdlist{padding:0;gap:0;overflow:hidden;align-items:stretch}
+.po-card .po-sc .po-rdlist .po-pt{flex:1 1 0;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.po-card .po-sc input.po-pl{align-self:stretch;height:auto;margin:0;padding:0 8px;border:0;border-radius:0;background:var(--card-bg,#fff)}

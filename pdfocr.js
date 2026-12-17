@@ -614,7 +614,7 @@
   function build() {
     if (box) return;
     box = document.getElementById("drPdfOcr"); if (!box) return;
-    box.innerHTML = '<div class="dr-side-head po-head"><img src="icons/icon-192.png" alt=""><div><b>PDF to OCR</b><small>PDF/ছবি থেকে লেখা · Daily Note</small></div></div>' +
+    box.innerHTML = '<div class="dr-side-head po-head"><img src="icons/icon-192.png" alt=""><div><b>PDF to OCR</b></div></div>' +
       '<div class="po-card">' +
       '<div class="po-vwrap"><div class="po-view"></div><div class="po-pc" hidden></div></div>' +
       '<div class="po-dock"><div class="po-row"><input class="po-file" type="file" accept="application/pdf,.pdf,image/*" multiple hidden></div><div class="po-fn"></div>' +
