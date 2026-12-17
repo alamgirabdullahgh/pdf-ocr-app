@@ -1,6 +1,6 @@
-const V="dr-shell-v1";
+const V="dr-shell-v2";
 // PDF to OCR — অফলাইনে অ্যাপ খোলার জন্য
-const SHELL=["./","index.html","style.css?v=1","note.css?v=1","pdfocr.css?v=1","note.js?v=1","pdfocr.js?v=1","app.js?v=1","boot.js?v=1","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","data/lib/pdf.min.js?v=1","data/lib/pdf.worker.min.js?v=1","data/lib/pdf-lib.min.js?v=1","fonts/noto-sans-bengali-bengali-wght.woff2","fonts/noto-sans-bengali-latin-wght.woff2","fonts/indopak-waqf-lazim.woff2"];
+const SHELL=["./","index.html","style.css?v=168","note.css?v=7","pdfocr.css?v=22","note.js?v=10","pdfocr.js?v=49","app.js?v=195","account.js?v=3","boot.js?v=10","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","data/lib/pdf.min.js?v=1","data/lib/pdf.worker.min.js?v=1","data/lib/pdf-lib.min.js?v=1","fonts/noto-sans-bengali-bengali-wght.woff2","fonts/noto-sans-bengali-latin-wght.woff2","fonts/indopak-waqf-lazim.woff2"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("dr-shell-")&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{

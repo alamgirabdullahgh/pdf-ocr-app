@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PDF to OCR</title>
-<meta name="description" content="PDF to OCR — PDF/ছবি থেকে লেখা বের করে Daily Note-এ জমা">
+<meta name="description" content="Daily Ruqyah — কুরআনের আয়াত খোঁজা, রোগ অনুযায়ী আয়াত, সম্পূর্ণ কুরআন পাঠ, হাদিস সার্চ, অডিও ও কপি">
 <meta name="theme-color" content="#fffdf9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101b16" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,10 +12,12 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PDF to OCR">
-<link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="note.css?v=1">
-<link rel="stylesheet" href="pdfocr.css?v=1">
+<meta name="apple-mobile-web-app-title" content="Daily Ruqyah">
+<style>html.dr-boot body{visibility:hidden}</style>
+<script>document.documentElement.classList.add("dr-boot");setTimeout(function(){document.documentElement.classList.remove("dr-boot")},3500)</script>
+<link rel="stylesheet" href="style.css?v=168">
+<link rel="stylesheet" href="note.css?v=7">
+<link rel="stylesheet" href="pdfocr.css?v=22">
 </head>
 <body class="is-home dr-cust">
 <header class="dr-top" id="drHero">
@@ -36,12 +38,24 @@
 <nav class="dr-bnav" aria-label="নেভিগেশন"><a class="dr-bn" href="#pdfocr" data-nav="pdfocr"><i>🏠</i><span>হোম</span></a><button class="dr-bn" id="drMenu" type="button" aria-label="মেনু খুলুন" aria-controls="drSide" aria-expanded="false"><i><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span>মেনু</span></button></nav>
 <div class="dr-ufl" id="drUfl" hidden><button class="dr-ubtn" id="drUbtn" type="button"><span class="ph" id="drUph">Update</span><span class="pt" id="drUpt"></span></button></div>
 <main class="dr-main">
+<div class="rs-box" id="rsBox" hidden>
+ <div class="dr-prin" id="drPrin" style="margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--primary-light,#e6efe9);border-right:5px solid var(--accent);border-left:5px solid var(--accent);text-align:center"><div style="font-weight:800;font-size:17px;color:var(--accent);margin-bottom:6px">গবেষণার মৌলিক নীতিমালা</div><div style="font-size:15px;line-height:1.8;color:var(--text-main);text-align:left"><b style="color:var(--primary)">মৌলিক নীতি ১:</b> সমস্যা সম্পর্কিত সবগুলো আয়াত বের করা → সেখান থেকে মৌলিক আয়াত বের করা → সেটা থেকে মৌলিক অংশ বের করা।<br><b style="color:var(--primary)">মৌলিক নীতি ২:</b> আয়াতগুলো সাতটি অক্ষে ভাগ করা থাকবে।</div></div>
+ <div class="dr-inst" id="drInst"></div>
+ <div class="rs-bar"><button class="rs-ib" id="rsKb" type="button" title="আরবি কীবোর্ড">⌨</button><input id="rsQ" type="text" dir="auto" enterkeyhint="search" style="text-align:center" placeholder="সার্চ করুন" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="rs-ib" id="rsX" type="button" title="মুছুন">✕</button><button class="rs-ib" id="rsGo" type="button" title="সার্চ">🔍</button></div>
+  <div class="rs-pad" id="rsPad"></div>
+ <div class="rs-info" id="rsInfo"></div>
+ <div id="rsOut"></div>
+</div>
+<div class="rs-box dr-reader" id="drReader" hidden></div>
 <div class="rs-box" id="drNote" hidden></div>
 <div class="rs-box" id="drPdfOcr" hidden></div>
 </main>
-<script defer src="note.js?v=1"></script>
-<script defer src="pdfocr.js?v=1"></script>
-<script defer src="app.js?v=1"></script>
-<script defer src="boot.js?v=1"></script>
+<script>(function(){var h=location.hash;if(!h||h==="#"||h==="#home"||h==="#/home"){location.replace("#pdfocr")}})();</script>
+<script>try{window.__drLanding&&window.__drLanding()}catch(e){}document.documentElement.classList.remove("dr-boot")</script>
+<script defer src="app.js?v=195"></script>
+<script defer src="note.js?v=10"></script>
+<script defer src="pdfocr.js?v=49"></script>
+<script defer src="account.js?v=3"></script>
+<script defer src="boot.js?v=10"></script>
 </body>
 </html>
