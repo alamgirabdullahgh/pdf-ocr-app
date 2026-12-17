@@ -10,7 +10,7 @@
  }
  /* ওয়েবসাইট (ব্লগের iframe) ও অ্যাপ নিজে নিজেই সর্বশেষ সংস্করণে আসে — সার্ভিস ওয়ার্কার/ব্রাউজার ক্যাশ যা-ই থাকুক: খোলার সময়, ট্যাবে ফিরলে ও প্রতি ৬০ সেকেন্ডে index.html নেট থেকে (ক্যাশ ছাড়া) এনে ফাইল-সংস্করণ (?v=) মেলায়; না মিললে পুরনো ক্যাশ মুছে পাতা রিলোড করে। অডিও বাজার সময় অপেক্ষা করে, শেষ হলে রিলোড */
  (function(){
-  var tok=function(d){return Array.prototype.map.call(d.querySelectorAll("script[src],link[rel=stylesheet][href]"),function(e){return e.getAttribute("src")||e.getAttribute("href")}).filter(function(u){return /[?&]v=\d/.test(u)}).join("|")};
+  var tok=function(d){return Array.prototype.map.call(d.querySelectorAll("script[src],link[rel=stylesheet][href]"),function(e){return e.getAttribute("src")||e.getAttribute("href")}).filter(function(u){return /[?&]v=\d/.test(u)&&u.indexOf("data/lib/")<0}).join("|")};
   var cur=tok(document),busy=false,miss=0,lastT=Date.now();["touchstart","touchmove","pointerdown","keydown","wheel"].forEach(function(ev){addEventListener(ev,function(){lastT=Date.now()},{passive:true,capture:true})});
   if(!cur||!window.fetch)return;
   var playing=function(){return Array.prototype.some.call(document.querySelectorAll("audio,video"),function(a){return !a.paused&&!a.ended})||!!window.__drPlaying};
