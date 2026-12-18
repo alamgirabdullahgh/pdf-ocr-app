@@ -105,7 +105,20 @@ html.kb .nt-root{bottom:0}
 .nt-agb.u{align-self:flex-end;background:#0f5a3f;color:#fff}.nt-agb.a{align-self:flex-start;background:#fff;border:1px solid #e3ddcc}.nt-agb.sys{align-self:center;background:transparent;color:#6b7a72;font-size:13px;text-align:center}.nt-agb.err{align-self:flex-start;background:#fdecea;color:#b3261e;border:1px solid #f3c6c2}
 .nt-agf{padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid #e3ddcc;background:#fff}
 .nt-agbox{border:1px solid #e3ddcc;border-radius:24px;background:#f6f3ea;padding:10px 10px 8px 14px;display:flex;flex-direction:column;gap:6px}
-.nt-agbox textarea{width:100%;box-sizing:border-box;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:16px;line-height:1.5;min-height:72px;max-height:40vh;resize:none;padding:0}
+.nt-agbox textarea{width:100%;box-sizing:border-box;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:16px;line-height:1.5;min-height:84px;max-height:45vh;resize:none;padding:0}
 .nt-agtl{display:flex;align-items:center;gap:8px}.nt-agtl .sp{flex:1}.nt-agtl button#agUn{border:1px solid #e3ddcc;background:transparent;border-radius:16px;padding:6px 12px;font-size:13px;color:#b3261e}
 .nt-agsend{width:42px;height:42px;border-radius:50%;border:0;background:#0f5a3f;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
 @media(prefers-color-scheme:dark){.nt-ag{background:#121a16;color:#e8efe9}.nt-agh,.nt-agset,.nt-agf{border-color:#2c3a33}.nt-agset,.nt-agf{background:#1b2620}.nt-agh b{color:#59c796}.nt-agh button{background:#1b2620;border-color:#2c3a33;color:#e8efe9}.nt-agb.a{background:#1b2620;border-color:#2c3a33}.nt-agb.u{background:#1f6f4f}.nt-agbox{background:#121a16;border-color:#2c3a33}.nt-agset input{background:#121a16;color:#e8efe9;border-color:#2c3a33}}
+
+.nt-ag{font:15px/1.5 system-ui,"Noto Sans Bengali",sans-serif}
+.nt-agh b{font-weight:700}.nt-agh #agClr{color:#b3261e;font-size:12px;font-weight:600;background:transparent}
+.nt-agic{width:42px;height:42px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;border:1.5px solid #e3ddcc;background:transparent;color:inherit;font-size:26px;line-height:1;font-weight:300;cursor:pointer}
+.nt-agselw{position:relative}
+#agSelb{font:inherit;font-size:14px;font-weight:600;color:inherit;background:transparent;border:1.5px solid #e3ddcc;border-radius:21px;height:42px;padding:0 14px;cursor:pointer;max-width:56vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt-agselm{display:none;position:absolute;bottom:50px;left:0;min-width:200px;max-width:80vw;background:#fff;border:1px solid #e3ddcc;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:4px;z-index:9}
+.nt-agselm.open{display:block}
+.nt-aggrp{padding:8px 12px 2px;font-size:12px;font-weight:700;color:#6b7a72}
+.nt-agopt{padding:11px 12px;border-radius:10px;cursor:pointer;font-size:15px}.nt-agopt.on{background:#f6f3ea;font-weight:700}.nt-agopt .v{color:#6b7a72;font-weight:400}
+.nt-agchips{display:flex;gap:8px;flex-wrap:wrap}.nt-agchips:empty{display:none}
+.nt-agchip{display:flex;align-items:center;gap:6px;max-width:100%;background:#f6f3ea;border:1px solid #e3ddcc;border-radius:12px;padding:4px 8px;font-size:13px}.nt-agchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}.nt-agchip b{cursor:pointer;color:#6b7a72;padding:0 4px;font-size:16px}
+@media(prefers-color-scheme:dark){.nt-agic,#agSelb{border-color:#2c3a33}.nt-agselm{background:#1b2620;border-color:#2c3a33}.nt-agopt.on{background:#121a16}.nt-agchip{background:#121a16;border-color:#2c3a33}.nt-agh #agClr{color:#f08a82}}

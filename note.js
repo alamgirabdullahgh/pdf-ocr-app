@@ -638,10 +638,10 @@
   function agPanel() {
     closePop(); var old = host.querySelector(".nt-ag"); if (old) old.remove();
     var d = document.createElement("div"); d.className = "nt-ag";
-    d.innerHTML = '<div class="nt-agh"><b id="agT">AI Agent</b><button type="button" id="agKey">API key</button><button type="button" id="agClr">Clear</button><button type="button" id="agX">\u2715</button></div>' +
+    d.innerHTML = '<div class="nt-agh"><b id="agT">\uD83E\uDDED Daily Agent</b><button type="button" id="agClr">\uD83D\uDDD1 \u099A\u09CD\u09AF\u09BE\u099F \u09B8\u09BE\u09AB</button><button type="button" id="agX">\u2715</button></div>' +
       '<div id="agSet" class="nt-agset" hidden><input id="agK" type="password" autocomplete="off" spellcheck="false" placeholder="Paste API key here"><button type="button" id="agSave" class="nt-aib">Save</button><div id="agKs" class="nt-ain">AI \u0995\u09C0 \u09A5\u09C7\u0995\u09C7 \u09A8\u09BF\u099C\u09C7 \u099A\u09BF\u09A8\u09C7 \u09A8\u09C7\u09DF\u0964 \u0995\u09C0 \u09B6\u09C1\u09A7\u09C1 \u098F\u0987 \u09AB\u09CB\u09A8\u09C7 \u09A5\u09BE\u0995\u09C7\u0964</div></div>' +
       '<div id="agMsgs" class="nt-agm"></div>' +
-      '<div class="nt-agf"><div class="nt-agbox"><textarea id="agIn" dir="auto" rows="3" placeholder="Give instructions"></textarea><div class="nt-agtl"><button type="button" id="agUn" hidden>Undo edit</button><span class="sp"></span><button type="button" id="agSend" class="nt-agsend" aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></div></div>';
+      '<div class="nt-agf"><div class="nt-agbox"><div id="agChips" class="nt-agchips"></div><textarea id="agIn" dir="auto" rows="3" placeholder="Give instructions"></textarea><div class="nt-agtl"><button type="button" class="nt-agic" id="agPlus" aria-label="\u09AB\u09BE\u0987\u09B2 \u09AF\u09CB\u0997 \u0995\u09B0\u09C1\u09A8">+</button><input id="agFi" type="file" multiple hidden><div class="nt-agselw"><button type="button" id="agSelb"></button><div id="agSelm" class="nt-agselm"></div></div><button type="button" id="agUn" hidden>Undo edit</button><span class="sp"></span><button type="button" id="agSend" class="nt-agsend" aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></div></div>';
     root().appendChild(d);
     var g = function (i) { return d.querySelector("#" + i); }, c = aiCfg(), msgsEl = g("agMsgs"), hist = agHist(), busy = false, stop = false, undo = [], changed = false;
     function close() { d.remove(); if (changed && !$("ntTx")) { try { renderList(); } catch (e) {} } }
@@ -649,14 +649,28 @@
     function bubble(role, text) {
       var b = document.createElement("div"); b.className = "nt-agb " + role; b.textContent = text; msgsEl.appendChild(b); msgsEl.scrollTop = msgsEl.scrollHeight; return b;
     }
-    function title() { var dd = c.key ? aiDetect(c.key) : null; g("agT").textContent = c.key ? "AI Agent \u00b7 " + (dd ? dd.name : "") : "AI Agent"; }
+    function title() {
+      var dd = c.key ? aiDetect(c.key) : null, sb = g("agSelb"), sm = g("agSelm");
+      sb.textContent = (c.key ? (dd ? dd.name : "AI") : "\u09AF\u09CB\u0997 \u0995\u09B0\u09C1\u09A8") + " \u25BE";
+      sm.innerHTML = (c.key ? '<div class="nt-agopt on">' + (dd ? dd.name : "AI") + (c.model ? ' <span class="v">' + String(c.model).replace(/[&<>]/g, "") + '</span>' : "") + '</div><div class="nt-aggrp"></div>' : "") + '<div class="nt-agopt" data-act="add">\uFF0B API key \u09A6\u09BF\u09AF\u09BC\u09C7 \u098F\u099C\u09C7\u09A8\u09CD\u099F \u09AF\u09CB\u0997 \u0995\u09B0\u09C1\u09A8</div>';
+    }
     function setOpen(on) { g("agSet").hidden = !on; }
     function drawHist() {
       msgsEl.innerHTML = "";
-      if (!hist.length) bubble("sys", c.key ? "\u09A8\u09CB\u099F\u09C7\u09B0 \u09AF\u09C7\u0995\u09CB\u09A8\u09CB \u0995\u09BE\u099C \u09B2\u09BF\u0996\u09C7 \u09A6\u09BF\u09A8: \u09AA\u09DC\u09BE, \u098F\u09A1\u09BF\u099F, \u09A8\u09A4\u09C1\u09A8 \u09A8\u09CB\u099F, \u0985\u09A8\u09B2\u09BE\u0987\u09A8\u09C7 \u0996\u09C1\u0981\u099C\u09C7 \u09A8\u09CB\u099F\u09C7 \u09B8\u09C7\u09AD\u0964" : "\u09B6\u09C1\u09B0\u09C1 \u0995\u09B0\u09A4\u09C7 \u0989\u09AA\u09B0\u09C7 API key \u09AC\u09CB\u09A4\u09BE\u09AE\u09C7 \u099A\u09BE\u09AA\u09C1\u09A8 \u0993 \u0995\u09C0 \u09AC\u09B8\u09BE\u09A8\u0964");
+      if (!hist.length) bubble("sys", c.key ? "\u09A8\u09CB\u099F\u09C7\u09B0 \u09AF\u09C7\u0995\u09CB\u09A8\u09CB \u0995\u09BE\u099C \u09B2\u09BF\u0996\u09C7 \u09A6\u09BF\u09A8: \u09AA\u09DC\u09BE, \u098F\u09A1\u09BF\u099F, \u09A8\u09A4\u09C1\u09A8 \u09A8\u09CB\u099F, \u0985\u09A8\u09B2\u09BE\u0987\u09A8\u09C7 \u0996\u09C1\u0981\u099C\u09C7 \u09A8\u09CB\u099F\u09C7 \u09B8\u09C7\u09AD\u0964" : "\u09B6\u09C1\u09B0\u09C1 \u0995\u09B0\u09A4\u09C7 \u09A8\u09BF\u099A\u09C7 \"\u09AF\u09CB\u0997 \u0995\u09B0\u09C1\u09A8 \u25BE\" \u099A\u09C7\u09AA\u09C7 \"\uFF0B API key \u09A6\u09BF\u09AF\u09BC\u09C7 \u098F\u099C\u09C7\u09A8\u09CD\u099F \u09AF\u09CB\u0997 \u0995\u09B0\u09C1\u09A8\" \u09AC\u09C7\u099B\u09C7 \u09A8\u09BF\u09A8\u0964");
       hist.forEach(function (h) { bubble(h.r === "u" ? "u" : "a", h.t); });
     }
-    g("agKey").onclick = function () { g("agK").value = c.key || ""; setOpen(g("agSet").hidden); };
+    g("agSelb").onclick = function (ev) { ev.stopPropagation(); g("agSelm").classList.toggle("open"); };
+    d.addEventListener("click", function (ev) { var o = ev.target.closest && ev.target.closest(".nt-agopt"); if (o && o.dataset.act === "add") { g("agK").value = c.key || ""; setOpen(true); g("agK").focus(); } g("agSelm").classList.remove("open"); });
+    var files = [];
+    function chips() { g("agChips").innerHTML = ""; files.forEach(function (f, i) { var e = document.createElement("div"); e.className = "nt-agchip"; var sp = document.createElement("span"); sp.textContent = f.name; var x = document.createElement("b"); x.textContent = "\u2715"; x.onclick = function () { files.splice(i, 1); chips(); }; e.appendChild(sp); e.appendChild(x); g("agChips").appendChild(e); }); }
+    g("agPlus").onclick = function () { g("agFi").click(); };
+    g("agFi").onchange = function () {
+      Array.prototype.forEach.call(this.files, function (f) {
+        if (f.size > 400000 || !(/^text\//.test(f.type) || /\.(txt|md|csv|json|html?|xml|log)$/i.test(f.name))) return toast(f.name + ": text files only (up to 400 KB)");
+        var r = new FileReader(); r.onload = function () { files.push({ name: f.name, text: String(r.result) }); chips(); }; r.readAsText(f);
+      }); this.value = "";
+    };
     g("agClr").onclick = function () { if (busy) return; hist = []; lsSet("dr-agchat", []); drawHist(); };
     g("agSave").onclick = function () {
       var k = g("agK").value.trim(), ks = g("agKs"); if (!k) return toast("Paste the API key");
@@ -666,7 +680,7 @@
         lsSet("dr-ai", { p: dd.p, key: k, base: dd.base || "", model: model }); c = aiCfg(); title(); setOpen(false); g("agSave").disabled = false; drawHist(); toast(dd.name + " ready");
       }).catch(function (e) { g("agSave").disabled = false; ks.textContent = dd.name + " \u0995\u09C0 \u09A8\u09C7\u09DF\u09A8\u09BF: " + (e && e.message || e); });
     };
-    title(); setOpen(!c.key); drawHist();
+    title(); setOpen(false); drawHist();
     /* ---- নোটের টুল ---- */
     function curId() { return cur && $("ntTx") ? cur.meta.id : ""; }
     function find(a) {
@@ -739,15 +753,15 @@
     function setBusy(on) { busy = on; g("agSend").innerHTML = on ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'; }
     function send() {
       if (busy) { stop = true; return; }
-      var inp = g("agIn"), text = inp.value.trim(); if (!text) return;
-      if (!c.key) { setOpen(true); return toast("Add the API key first"); }
-      inp.value = ""; stop = false; setBusy(true);
+      var inp = g("agIn"), text = inp.value.trim(); if (!text && !files.length) return; if (!text) text = "(attached files)";
+      if (!c.key) { setOpen(true); return toast("\u0986\u0997\u09C7 \uFF0B API key \u09A6\u09BF\u09AF\u09BC\u09C7 \u098F\u0995\u099F\u09BE \u098F\u099C\u09C7\u09A8\u09CD\u099F \u09AF\u09CB\u0997 \u0995\u09B0\u09C1\u09A8"); }
+      var att = files.map(function (f) { return "[Attached file: " + f.name + "]\n" + f.text; }).join("\n\n"); files = []; chips(); inp.value = ""; stop = false; setBusy(true);
       if (!hist.length) msgsEl.innerHTML = "";
       bubble("u", text); hist.push({ r: "u", t: text });
       var ctx = "[Context: " + (curId() ? "open note id=" + curId() + " title=\"" + String(cur.t || "").slice(0, 80) + "\"" : "no note is open (notes list screen)") + "]\n";
       var msgs = hist.slice(-13, -1).map(function (h) { return { role: h.r === "u" ? "user" : "assistant", content: h.t }; });
       if (msgs.length && msgs[0].role !== "user") msgs.shift();
-      msgs.push({ role: "user", content: ctx + text });
+      msgs.push({ role: "user", content: ctx + (att ? att + "\n\n" : "") + text });
       msgs = msgs.reduce(function (o, m) { var l = o[o.length - 1]; if (l && l.role === m.role) l.content += "\n\n" + m.content; else o.push({ role: m.role, content: m.content }); return o; }, []);
       var step = 0, wait = bubble("sys", "\u2026");
       function fin(say, err) {
