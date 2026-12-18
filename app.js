@@ -1661,14 +1661,11 @@ function renderReader(mode,s){const g=++RG,rd=$("drReader");GEN++;rd.innerHTML="
  window.__drPlaceBack=place}
 function drShell(){
  setFs(+lsGet("drFs","26")||26);
- const side=$("drSide"),scrim=$("drScrim"),menu=$("drMenu"),box=$("rsBox"),rd=$("drReader");
- const open=on=>{side.classList.toggle("on",on);scrim.classList.toggle("on",on);document.body.classList.toggle("dr-lock",on);side.setAttribute("aria-hidden",on?"false":"true");menu.setAttribute("aria-expanded",on?"true":"false")};
- menu.onclick=()=>open(true);$("drClose").onclick=scrim.onclick=()=>open(false);
- document.addEventListener("keydown",e=>{if(e.key==="Escape")open(false)});
+ const box=$("rsBox"),rd=$("drReader");
  const navs=[...document.querySelectorAll(".dr-nav,.dr-bn,.dr-sbtn")].filter(x=>x.id!=="drMenu");
  let prev="";
  let lastH="home";
- const route=()=>{open(false);const h=(location.hash||"#home").replace(/^#/,""),p=h.split("/");{const rb=$("rsBox"),hd=window.__drHold;window.__drHold=false;if(rb){if(hd)rb.classList.add("dr-tonly");else{if(rb.classList.contains("dr-tonly")){const ro=$("rsOut"),ri=$("rsInfo");if(ro)ro.innerHTML="";if(ri)ri.textContent=""}rb.classList.remove("dr-tonly","dr-topic")}}}
+ const route=()=>{const h=(location.hash||"#home").replace(/^#/,""),p=h.split("/");{const rb=$("rsBox"),hd=window.__drHold;window.__drHold=false;if(rb){if(hd)rb.classList.add("dr-tonly");else{if(rb.classList.contains("dr-tonly")){const ro=$("rsOut"),ri=$("rsInfo");if(ro)ro.innerHTML="";if(ri)ri.textContent=""}rb.classList.remove("dr-tonly","dr-topic")}}}
   document.querySelectorAll("audio").forEach(a=>{try{a.pause()}catch(e){}});
   {const mf0=$("drMushaf"),qi0=$("mpQIdx");if(mf0)mf0.hidden=true;if(qi0)qi0.hidden=true;if(!(p[0]==="mushaf"&&/^\d+$/.test(p[1]||""))){document.body.classList.remove("mq-fs");window.__mqStop&&window.__mqStop()}}
   const al=$("drAlarm");if(al)al.hidden=true;const nt=$("drNote");if(nt)nt.hidden=true;const po=$("drPdfOcr");if(po)po.hidden=true;const tt=$("drTts");if(tt)tt.hidden=true;if(p[0]!=="note"&&window.DRNOTE)DRNOTE.leave();const bd=$("drBadha");if(bd)bd.hidden=true;const hm=$("drHome");if(hm)hm.hidden=true;const ln=$("drLanding");if(ln)ln.hidden=true;const sy=$("drSym");if(sy)sy.hidden=true;const ax=$("drAxes");if(ax)ax.hidden=true;const sx=$("drSys");if(sx)sx.hidden=true;const lk=$("drLkd");if(lk)lk.hidden=true;
@@ -1708,13 +1705,12 @@ function drShell(){
  {const bk=$("drBack");if(bk)bk.onclick=()=>{if(window.__drSubs.length)history.back();else if((window.__drNav||0)>1)history.back();else location.hash="#home"}}
  // ফোনের নিজের ব্যাক বাটন (নেটিভ MainActivity থেকে ডাকা): true = অ্যাপ নিজে ধাপে ধাপে ফিরেছে, false = হোমে আছি, অ্যাপ বন্ধ হোক
  window.__drBackKey=()=>{
-  if(side.classList.contains("on")){open(false);return true}
   if(window.__drSubs.length){history.back();return true}
   const h=location.hash||"#home";
   if(h==="#home"||h==="#"||h==="")return false;
   if((window.__drNav||0)>1)history.back();else location.hash="#home";
   return true};
- navs.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const h=a.getAttribute("href");if(location.hash===h)route();else location.hash=h;open(false)}));
+ navs.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const h=a.getAttribute("href");if(location.hash===h)route();else location.hash=h}));
  addEventListener("hashchange",()=>{window.__drSubs.length=0;route()});
  /* ── সম্পূর্ণ অ্যাপের সার্চ: বিষয়-তালিকা (TOPICS/অঙ্গ, ডায়াগনোসিস-চিকিৎসার প্রকার, সাত-অক্ষ) — ভিন্ন বানান/ভুল বানানেও মেলে; আয়াতের ফলের ওপরে "অ্যাপের বিষয়" বসে ── */
  {const GEN_W=new Set(["জাদু","জিন","বদনজর","ধরন","প্রকার","আয়াত","ও","এর","থেকে","জন্য"]);
@@ -1746,10 +1742,9 @@ function drShell(){
 init();drShell();
 // ---------- অ্যাপের নিজের আপডেট (শুধু ইনস্টল করা APK-তে; ওয়েবে ব্রাউজার নিজেই নতুন করে) ----------
 function drUpdater(){
- const ver=$("drVer"),shr=$("drShare"),fl=$("drUfl"),btn=$("drUbtn"),ph=$("drUph"),pt=$("drUpt");
+ const shr=$("drMenu"),fl=$("drUfl"),btn=$("drUbtn"),ph=$("drUph"),pt=$("drUpt");
  const C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.AppUpdater,native=!!(C&&C.isNativePlatform&&C.isNativePlatform()&&P);
  const NAME="PDF to OCR",WEB=location.href.split("#")[0];
- ver.textContent=NAME;
  shr.onclick=async()=>{
   if(native){try{await P.share();return}catch(e){}}
   try{if(navigator.share){await navigator.share({title:NAME,url:WEB});return}}catch(e){return}
@@ -1762,7 +1757,6 @@ function drUpdater(){
  const setP=(p,t)=>{btn.style.setProperty("--p",p+"%");pt.textContent=t==null?p+"%":t};
  const idle=()=>{busy=false;btn.disabled=false;btn.classList.remove("busy");btn.style.removeProperty("--p");pt.textContent="";show()};
  const toast=t=>{ph.textContent=t;setTimeout(()=>{if(!busy)label()},3500)};
- const closeSide=()=>{const sd=$("drSide");sd.classList.remove("on");$("drScrim").classList.remove("on");document.body.classList.remove("dr-lock")};
  const check=async()=>{if(busy)return;
   try{cur=await P.info();can=!!cur.canInstall;nw=await P.check();lsSet("drChk",String(Date.now()))}catch(e){}
   show();
@@ -1770,7 +1764,7 @@ function drUpdater(){
  const go=async auto=>{if(busy||!nw)return;
   let i;try{i=await P.info()}catch(e){return}
   can=!!i.canInstall;
-  if(!can){if(auto)return;pend=true;closeSide();try{await P.openSettings()}catch(e){}return}
+  if(!can){if(auto)return;pend=true;try{await P.openSettings()}catch(e){}return}
   busy=true;btn.disabled=true;btn.classList.add("busy");fl.hidden=false;t0=Date.now();setP(0);
   let h=null;try{h=await P.addListener("progress",e=>setP(e.pct))}catch(e){}
   try{await P.install({url:nw.url});setP(100,"Installing…");setTimeout(idle,60000)}
