@@ -201,3 +201,20 @@ html:has(#drPdfOcr:not([hidden])) body{overflow:hidden}
 html.has-ad body.is-home{padding-bottom:calc(60px + env(safe-area-inset-bottom) + var(--ad-h,0px))}
 html.has-ad .nt-root{bottom:calc(60px + env(safe-area-inset-bottom,0px) + var(--ad-h,0px))}
 html.kb.has-ad body.is-home{padding-bottom:0}
+
+/* v27: আইকন ছোট; Page ঘর ও Reset সমান আধা-আধা (Page লেখা বাঁয়ে, বাকিটা ফিল্ড); স্ট্যাটাস মাঝখানে, প্রগ্রেস বার + দুই বোতাম নেভ-বারের ঠিক ওপরে */
+#drPdfOcr .po-head img{width:46px;height:46px;border-radius:13px}
+.po-card .po-sc .po-rdlist{flex:1 1 0}
+.po-card .po-sc button.po-reset,.po-card .po-sc button.po-stop{flex:1 1 0}
+.po-card .po-sc .po-rdlist .po-pt{flex:0 0 auto;justify-content:flex-start;padding:0 6px 0 12px}
+.po-card .po-sc input.po-pl{flex:1 1 0;width:0;min-width:0;padding:0 8px}
+.po-dock{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.po-dock .po-st{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;margin-top:6px}
+.po-dock .po-open,.po-dock .po-zip{flex:0 0 auto}
+.po-dock .po-bar{flex:0 0 auto;margin:8px 0 10px}
+.po-dock .po-meth{flex:0 0 auto}
+/* v27b: ঘর = কলাম (হেডিং + কার্ড কার্ডের উচ্চতা বাড়ায় না, নিচ কাটা পড়ে না); অপশন-অংশ ডকের বাকি জায়গা নেয়, স্ট্যাটাস সেই ফাঁকা নেয় */
+#drPdfOcr:not([hidden]){display:flex;flex-direction:column}
+#drPdfOcr .po-card{flex:1 1 auto;height:auto;min-height:0}
+.po-dock .po-opt{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.po-dock .po-sc{flex:0 0 auto}

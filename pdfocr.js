@@ -463,7 +463,7 @@
     var top = box.getBoundingClientRect().top + (window.pageYOffset || 0), h = (window.innerHeight || document.documentElement.clientHeight) - top - nh - 6;
     if (h >= 220) box.style.height = Math.round(h) + "px";
     /* প্রিভিউ ঘর আগের উচ্চতার ২/৩ */
-    var w = $(".po-vwrap"); if (w) { w.style.maxHeight = ""; var h0 = w.offsetHeight; if (h0 > 150) w.style.maxHeight = Math.round(h0 * 2 / 3) + "px"; }
+    var w = $(".po-vwrap"), dk = $(".po-dock"); if (w && dk) { w.style.maxHeight = ""; w.style.height = ""; w.style.flex = "1 1 auto"; dk.style.flex = "0 0 auto"; var h0 = w.offsetHeight; dk.style.flex = ""; if (h0 > 150) { w.style.flex = "0 0 auto"; w.style.height = Math.round(h0 * 2 / 3) + "px"; } }
   }
   var sel = [];
   /* পদ্ধতির বোতাম: চলার সময় সব বন্ধ; ছবি বাছা থাকলে "PDF to JPG" ধূসর (ছবি তো আগে থেকেই JPG) */
@@ -622,10 +622,10 @@
       '<div class="po-rd po-rdlist"><span class="po-pt">Page</span><input class="po-pl" type="text" inputmode="tel" autocomplete="off" placeholder="5, 10-25, 2, 7"></div>' +
       '<button type="button" class="po-reset">🔄 Reset</button><button type="button" class="po-stop" hidden>⏹ Stop & Save</button>' +
       '</div>' +
-      '<div class="po-bar"><i></i></div>' +
-      '<div class="po-meth"><button type="button" class="po-mb" data-m="img">PDF to JPG</button><button type="button" class="po-mb" data-m="jpg">PDF/JPG to TEXT</button></div></div>' +
       '<div class="po-st"></div>' +
       '<button type="button" class="po-open" hidden>📝 Open Note</button><button type="button" class="po-zip" hidden>🗜 Save as ZIP too</button>' +
+      '<div class="po-bar"><i></i></div>' +
+      '<div class="po-meth"><button type="button" class="po-mb" data-m="img">PDF to JPG</button><button type="button" class="po-mb" data-m="jpg">PDF/JPG to TEXT</button></div></div>' +
 '</div></div>';
     $(".po-view").onclick = function () { if (!run) $(".po-file").click(); };
     window.addEventListener("resize", fit); try { window.visualViewport && window.visualViewport.addEventListener("resize", fit); } catch (e) {}
