@@ -405,7 +405,7 @@
   function vwRefresh() {
     var v = $(".po-view"); if (!v || run) return; vwClear();
     var f = pickedFiles(), tok = vw.tok, isI = f.length && /^image\//.test(f[0].type || "");
-    if (!f.length) { v.innerHTML = '<div class="po-ph"><div>Preview Screen<br><b>SELECT PDF / IMAGE</b></div></div>'; return; }
+    if (!f.length) { v.innerHTML = '<div class="po-ph"><div>Preview Screen<br><b>SELECT PDF / IMAGE</b><span class="po-free">No Upload · No Sign Up · No Limit</span></div></div>'; return; }
     if (isI) {
       vw.kind = "img"; vw.total = f.length; v.className = "po-view po-strip" + (f.length > 1 ? "" : " one");
       f.forEach(function (x, i) { var u = URL.createObjectURL(x), d = document.createElement("div"); vw.urls.push(u); d.className = "po-pgbox"; d.setAttribute("data-p", i + 1); d.innerHTML = '<img decoding="async" alt=""><span class="po-pn">' + bn(i + 1) + "</span>"; d.firstChild.src = u; v.appendChild(d); });
