@@ -326,6 +326,8 @@
     it("listplus", "Edit categories", function () { catEdit(); });
     items.push('<div class="nt-dsep"></div>');
     IC.ai = IC.ai || "M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z";
+    IC.tts = IC.tts || "M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z";
+    it("tts", "Text to speech", function () { lock(false); location.hash = "#tts"; });
     it("ai", "AI assistant", function () { aiPanel(); });
     it("backup", "Backup", function () { pop([["Backup all notes to a file", backupOut], ["Restore from backup file", backupIn]]); });
     it("trash", "Trash", function () { L.trash = true; L.cat = ""; }, L.trash);
@@ -571,113 +573,206 @@
     });
   }
   /* সম্পাদকের ভেতর থেকে খুললে এই নোট/নির্বাচিত অংশ; বার্গার মেনু থেকে খুললে নোট বেছে/সব নোটে */
-  function aiPanel() {
-    var ta = $("ntTx"), LM = !ta;
-    var ss = ta ? ta.selectionStart : 0, se = ta ? ta.selectionEnd : 0, hasSel = se > ss;
-    var selIds = LM && L.selMode ? Object.keys(L.sel || {}) : [], pool = LM ? lastList.slice() : [];
-    closePop(); var old = host.querySelector(".nt-ai"); if (old) old.remove();
-    var d = document.createElement("div"); d.className = "nt-ai";
-    var scopeOpts = LM ? ((selIds.length ? '<option value="sel">Selected notes (' + selIds.length + ')</option>' : '') + '<option value="one">One note</option><option value="all">All notes in this list (' + pool.length + ')</option>')
-      : ('<option value="all">Whole note</option>' + (hasSel ? '<option value="sel" selected>Selected text</option>' : ''));
-    d.innerHTML = '<div class="nt-aic"><div class="nt-aih"><b id="aiT">AI</b><button type="button" id="aiGear">API key</button><button type="button" id="aiX">\u2715</button></div>' +
-      '<div id="aiSet" hidden><label>API key<input id="aiK" type="password" autocomplete="off" spellcheck="false" placeholder="Paste API key here"></label>' +
-      '<button type="button" id="aiSave" class="nt-aib">Save</button><div id="aiKs" class="nt-ain">The AI is detected automatically from the key. The key stays only on this phone.</div></div>' +
-      '<div id="aiMain"><label>Apply to<select id="aiScope">' + scopeOpts + '</select></label>' +
-      (LM ? '<label id="aiNW">Note<select id="aiNote"></select></label>' : '') +
-      '<div class="nt-aich"></div><textarea id="aiIn" dir="auto" placeholder="Tell AI what to do (any language)\u2026" rows="3"></textarea>' +
-      '<label id="aiPW" hidden class="nt-aick"><input type="checkbox" id="aiPart" checked> Long note: process in parts (edit / translate tasks; turn off for summaries)</label>' +
-      '<button type="button" id="aiRun" class="nt-aib">Run</button><div id="aiSt" class="nt-ain"></div>' +
-      '<textarea id="aiOut" dir="auto" hidden rows="8"></textarea><div id="aiAct" class="nt-aiact" hidden><button type="button" id="aiRep" class="nt-aib">Replace</button><button type="button" id="aiIns" class="nt-aib">Insert below</button><button type="button" id="aiCp" class="nt-aib">Copy</button></div>' +
-      '<div id="aiUW" class="nt-aiact" hidden><button type="button" id="aiUn" class="nt-aib">Undo the last bulk change</button></div></div></div>';
-    root().appendChild(d);
-    var g = function (i) { return d.querySelector("#" + i); }, c = aiCfg();
-    g("aiX").onclick = function () { d.remove(); };
-    d.addEventListener("click", function (e) { if (e.target === d) d.remove(); });
-    function title() { var dd = c.key ? aiDetect(c.key) : null; g("aiT").textContent = c.key ? "AI \u00b7 " + (dd ? dd.name : "") + (c.model ? " \u00b7 " + c.model : "") : "AI"; }
-    var setOpen = function (on) { g("aiSet").hidden = !on; g("aiMain").hidden = on; };
-    g("aiK").value = c.key || ""; title(); setOpen(!c.key);
-    g("aiGear").onclick = function () { setOpen(g("aiSet").hidden); };
-    g("aiSave").onclick = function () {
-      var k = g("aiK").value.trim(), ks = g("aiKs"); if (!k) return toast("Paste the API key");
-      var dd = aiDetect(k); if (!dd) { ks.textContent = "Could not recognise this key. It should start like AIza\u2026, sk-\u2026, sk-ant-\u2026, sk-or-\u2026, gsk_\u2026 or xai-\u2026"; return; }
-      g("aiSave").disabled = true; ks.textContent = "Detected " + dd.name + ". Checking the key\u2026";
-      aiPick(dd, k).then(function (model) {
-        lsSet("dr-ai", { p: dd.p, key: k, base: dd.base || "", model: model }); c = aiCfg(); title(); setOpen(false); g("aiSave").disabled = false; toast(dd.name + " ready");
-      }).catch(function (e) { g("aiSave").disabled = false; ks.textContent = "Key not accepted by " + dd.name + ": " + (e && e.message || e); });
-    };
-    var chips = [["Fix spelling & spacing", "Fix spelling, punctuation and extra spaces. Do not change the meaning or wording otherwise."],
-      ["Remove author/book lines", "Remove the author name, book name and scanner/camera-scanner lines that repeat as page headers. Keep everything else unchanged."],
-      ["Translate to English", "Translate to English."], ["Translate to Bangla", "Translate to Bangla."], ["Summarize", "Summarize in short bullet points."],
-      ["Make it formal", "Rewrite in a clear, formal tone."]];
-    chips.forEach(function (ch) { var b = document.createElement("button"); b.type = "button"; b.textContent = ch[0]; b.onclick = function () { g("aiIn").value = ch[1]; g("aiIn").focus(); }; d.querySelector(".nt-aich").appendChild(b); });
-    if (LM) {
-      var ns = g("aiNote"); pool.forEach(function (m) { var o = document.createElement("option"); o.value = m.id; o.textContent = (m.title || "Untitled").slice(0, 60); ns.appendChild(o); });
-      var upd = function () { var v = g("aiScope").value; g("aiNW").hidden = v !== "one"; g("aiPW").hidden = true; g("aiIns").hidden = v !== "one"; g("aiRep").hidden = v !== "one"; };
-      g("aiScope").onchange = upd; upd();
-      if (aiUndoBulk) g("aiUW").hidden = false;
+  /* ---------- AI এজেন্ট: চ্যাট বক্স। নোট পড়া/লেখা/এডিট ও অনলাইন সার্চ (API key চ্যাট বক্সের ভেতর থেকেই বসে) ---------- */
+  var AGSYS = [
+    "You are an agent inside a notes app called Daily Note. You can read, create and edit the user's notes, and search the web. Reply in the language the user writes in.",
+    "To use a tool, write one or more tool tags and nothing after them. The results come back in the next message. When the job is done, reply in plain text with no tool tags and say briefly what you did.",
+    "Tool tags look like <tool name=\"NAME\" attr=\"value\">BODY</tool>. Put text in BODY exactly as it should be saved, with real line breaks. Tools:",
+    "list_notes (attrs: query optional) - lists notes as: id | title | length. Matches title and text.",
+    "read_note (attrs: id or title, from optional character offset) - returns the note text. id=\"current\" means the note open in the editor.",
+    "create_note (attrs: title; BODY = text) - makes a new note.",
+    "write_note (attrs: id or title; BODY = the full new text) - replaces the whole note text. Optional attr newtitle.",
+    "append_note (attrs: id or title; BODY = text to add at the end).",
+    "replace_text (attrs: id or title, all=\"yes\" optional; BODY = text to find, then a line with only <<<WITH>>>, then the replacement) - replaces text inside a note.",
+    "trash_note (attrs: id or title) - moves a note to Trash (can be restored).",
+    "web_search (attrs: query) - searches the web and returns result snippets.",
+    "fetch_url (attrs: url) - returns the readable text of a web page.",
+    "Rules: read a note before editing it. For small changes use replace_text or append_note instead of rewriting the whole note. Never remove content the user did not ask to remove. When you save facts found online, keep the source URL beside them. Do not invent facts: search first if unsure."
+  ].join("\n");
+  function agHist() { return lsGet("dr-agchat", []); }
+  function agCall(c, msgs) {
+    var f;
+    if (c.p === "anthropic") {
+      f = aiJson("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": c.key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
+        body: JSON.stringify({ model: c.model, max_tokens: 8192, system: AGSYS, messages: msgs }) })
+        .then(function (j) { return (j.content || []).map(function (x) { return x.text || ""; }).join(""); });
+    } else if (c.p === "gemini") {
+      f = aiJson("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(c.model) + ":generateContent?key=" + encodeURIComponent(c.key), { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: AGSYS }] }, contents: msgs.map(function (m) { return { role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }; }), generationConfig: { temperature: 0.3, maxOutputTokens: 8192 } }) })
+        .then(function (j) { var cd = (j.candidates || [])[0] || {}; return ((cd.content || {}).parts || []).map(function (x) { return x.text || ""; }).join(""); });
+    } else {
+      f = aiJson(c.base.replace(/\/+$/, "") + "/chat/completions", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + c.key },
+        body: JSON.stringify({ model: c.model, temperature: 0.3, messages: [{ role: "system", content: AGSYS }].concat(msgs) }) })
+        .then(function (j) { return ((j.choices || [])[0] || {}).message ? j.choices[0].message.content : ""; });
     }
-    function scopeText() { return g("aiScope").value === "sel" ? ta.value.slice(ss, se) : ta.value; }
-    function chk() { if (!LM) g("aiPW").hidden = scopeText().length <= 7000; }
-    if (!LM) { g("aiScope").onchange = chk; chk(); }
-    var oneM = null, oneT = "";
-    function done(st) { g("aiSt").textContent = st; g("aiRun").disabled = false; }
-    g("aiRun").onclick = function () {
-      var ins = g("aiIn").value.trim(), c2 = aiCfg(), chunk = g("aiPart").checked;
-      if (!c2.key || !c2.model) return setOpen(true);
-      if (!ins) return toast("Write an instruction");
-      g("aiOut").hidden = true; g("aiAct").hidden = true;
-      var prog = function (i, n) { g("aiSt").textContent = "Working\u2026 " + (n > 1 ? i + "/" + n : ""); };
-      if (!LM) {
-        g("aiRun").disabled = true;
-        aiProcess(c2, ins, scopeText(), chunk, prog).then(function (r) { g("aiOut").value = r; g("aiOut").hidden = false; g("aiAct").hidden = false; done("Done. Check the result, edit it if needed, then choose."); })
-          .catch(function (e) { done("Failed: " + (e && e.message || e)); });
-        return;
-      }
-      var v = g("aiScope").value;
-      if (v === "one") {
-        var id = g("aiNote").value; if (!id) return toast("No note");
-        g("aiRun").disabled = true;
-        Promise.all([getMeta(id), getBody(id)]).then(function (r) { oneM = r[0]; oneT = r[1]; return aiProcess(c2, ins, oneT, chunk, prog); })
-          .then(function (out) { g("aiOut").value = out; g("aiOut").hidden = false; g("aiAct").hidden = false; done("Done. Check the result, edit it if needed, then choose."); })
-          .catch(function (e) { done("Failed: " + (e && e.message || e)); });
-        return;
-      }
-      var ids = v === "sel" ? selIds : pool.map(function (m) { return m.id; });
-      if (!ids.length) return toast("No notes");
-      if (!confirm("Run this on " + ids.length + " notes and overwrite them?\n\nYou can undo the last bulk change from this same panel in this session. Exporting a backup first is safer. Continue?")) return;
-      g("aiRun").disabled = true; var saved = [], n = 0;
-      ids.reduce(function (pr, id) {
-        return pr.then(function () {
-          return Promise.all([getMeta(id), getBody(id)]).then(function (r) {
-            var m = r[0], t = r[1]; if (!m) return;
-            g("aiSt").textContent = "Working\u2026 note " + (n + 1) + "/" + ids.length;
-            return aiProcess(c2, ins, t, chunk).then(function (out) { saved.push({ m: JSON.parse(JSON.stringify(m)), t: t }); n++; return putNote(m, out); });
-          });
-        });
-      }, Promise.resolve()).then(function () { aiUndoBulk = saved; g("aiUW").hidden = !saved.length; renderList(); done("Done: " + n + " note(s) changed."); })
-        .catch(function (e) { if (saved.length) { aiUndoBulk = saved; g("aiUW").hidden = false; } renderList(); done("Stopped after " + n + " note(s): " + (e && e.message || e)); });
-    };
-    if (LM) g("aiUn").onclick = function () {
-      var u = aiUndoBulk; if (!u || !u.length) return;
-      if (!confirm("Restore " + u.length + " notes to how they were before the last bulk change?")) return;
-      u.reduce(function (pr, x) { return pr.then(function () { return putNote(x.m, x.t); }); }, Promise.resolve()).then(function () { aiUndoBulk = null; g("aiUW").hidden = true; renderList(); toast("Restored"); });
-    };
-    function apply(mode) {
-      var out = g("aiOut").value;
-      if (LM) {
-        if (!oneM) return;
-        var nt = mode === "rep" ? out : oneT + (oneT && !/\n$/.test(oneT) ? "\n\n" : "") + out;
-        putNote(oneM, nt).then(function () { d.remove(); renderList(); toast(mode === "rep" ? "Replaced" : "Inserted"); });
-        return;
-      }
-      var v = ta.value, sel = g("aiScope").value === "sel";
-      if (mode === "rep") ta.value = sel ? v.slice(0, ss) + out + v.slice(se) : out;
-      else { var at = sel ? se : v.length; ta.value = v.slice(0, at) + (at && v.charAt(at - 1) !== "\n" ? "\n\n" : "") + out + v.slice(at); }
-      ta.dispatchEvent(new Event("input")); d.remove(); toast(mode === "rep" ? "Replaced (UNDO available)" : "Inserted");
-    }
-    g("aiRep").onclick = function () { apply("rep"); }; g("aiIns").onclick = function () { apply("ins"); };
-    g("aiCp").onclick = function () { try { navigator.clipboard.writeText(g("aiOut").value); toast("Copied"); } catch (e) {} };
+    return f.then(function (t) { return String(t || ""); });
   }
+  function agParse(t) {
+    var calls = [], re = /<tool\s+([^>]*?)(?:\/>|>([\s\S]*?)<\/tool>)/g, m;
+    while ((m = re.exec(t))) {
+      var a = {}, ar = /(\w+)="([^"]*)"/g, x;
+      while ((x = ar.exec(m[1]))) a[x[1]] = x[2];
+      a.body = (m[2] || "").replace(/^\r?\n/, "").replace(/\r?\n$/, ""); calls.push(a);
+    }
+    var say = t.replace(/<tool\s+[^>]*?(?:\/>|>[\s\S]*?<\/tool>)/g, "").trim();
+    return { calls: calls, say: say };
+  }
+  function agWebSearch(q) {
+    var bn = /[\u0980-\u09FF]/.test(q);
+    return fetch("https://r.jina.ai/https://html.duckduckgo.com/html/?q=" + encodeURIComponent(q), { headers: { Accept: "text/plain" } })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(function (t) { if (t.length < 80) throw new Error("empty"); return t.slice(0, 7000); })
+      .catch(function () {
+        return aiJson("https://" + (bn ? "bn" : "en") + ".wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=6&srsearch=" + encodeURIComponent(q)).then(function (j) {
+          var r = ((j.query || {}).search || []).map(function (s) { return "- " + s.title + ": " + String(s.snippet || "").replace(/<[^>]+>/g, "") + " (https://" + (bn ? "bn" : "en") + ".wikipedia.org/wiki/" + encodeURIComponent(String(s.title).replace(/ /g, "_")) + ")"; });
+          return r.length ? "Web search was not reachable; Wikipedia results:\n" + r.join("\n") : "No results.";
+        });
+      });
+  }
+  function agFetchUrl(u) {
+    if (!/^https?:\/\//i.test(u)) return Promise.reject(new Error("URL must start with http(s)://"));
+    return fetch("https://r.jina.ai/" + u, { headers: { Accept: "text/plain" } }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(function (t) { return t.slice(0, 12000); });
+  }
+  function agPanel() {
+    closePop(); var old = host.querySelector(".nt-ag"); if (old) old.remove();
+    var d = document.createElement("div"); d.className = "nt-ag";
+    d.innerHTML = '<div class="nt-agh"><b id="agT">AI Agent</b><button type="button" id="agKey">API key</button><button type="button" id="agClr">Clear</button><button type="button" id="agX">\u2715</button></div>' +
+      '<div id="agSet" class="nt-agset" hidden><input id="agK" type="password" autocomplete="off" spellcheck="false" placeholder="Paste API key here"><button type="button" id="agSave" class="nt-aib">Save</button><div id="agKs" class="nt-ain">AI \u0995\u09C0 \u09A5\u09C7\u0995\u09C7 \u09A8\u09BF\u099C\u09C7 \u099A\u09BF\u09A8\u09C7 \u09A8\u09C7\u09DF\u0964 \u0995\u09C0 \u09B6\u09C1\u09A7\u09C1 \u098F\u0987 \u09AB\u09CB\u09A8\u09C7 \u09A5\u09BE\u0995\u09C7\u0964</div></div>' +
+      '<div id="agMsgs" class="nt-agm"></div>' +
+      '<div class="nt-agf"><div class="nt-agbox"><textarea id="agIn" dir="auto" rows="3" placeholder="Give instructions"></textarea><div class="nt-agtl"><button type="button" id="agUn" hidden>Undo edit</button><span class="sp"></span><button type="button" id="agSend" class="nt-agsend" aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></div></div>';
+    root().appendChild(d);
+    var g = function (i) { return d.querySelector("#" + i); }, c = aiCfg(), msgsEl = g("agMsgs"), hist = agHist(), busy = false, stop = false, undo = [], changed = false;
+    function close() { d.remove(); if (changed && !$("ntTx")) { try { renderList(); } catch (e) {} } }
+    g("agX").onclick = close;
+    function bubble(role, text) {
+      var b = document.createElement("div"); b.className = "nt-agb " + role; b.textContent = text; msgsEl.appendChild(b); msgsEl.scrollTop = msgsEl.scrollHeight; return b;
+    }
+    function title() { var dd = c.key ? aiDetect(c.key) : null; g("agT").textContent = c.key ? "AI Agent \u00b7 " + (dd ? dd.name : "") : "AI Agent"; }
+    function setOpen(on) { g("agSet").hidden = !on; }
+    function drawHist() {
+      msgsEl.innerHTML = "";
+      if (!hist.length) bubble("sys", c.key ? "\u09A8\u09CB\u099F\u09C7\u09B0 \u09AF\u09C7\u0995\u09CB\u09A8\u09CB \u0995\u09BE\u099C \u09B2\u09BF\u0996\u09C7 \u09A6\u09BF\u09A8: \u09AA\u09DC\u09BE, \u098F\u09A1\u09BF\u099F, \u09A8\u09A4\u09C1\u09A8 \u09A8\u09CB\u099F, \u0985\u09A8\u09B2\u09BE\u0987\u09A8\u09C7 \u0996\u09C1\u0981\u099C\u09C7 \u09A8\u09CB\u099F\u09C7 \u09B8\u09C7\u09AD\u0964" : "\u09B6\u09C1\u09B0\u09C1 \u0995\u09B0\u09A4\u09C7 \u0989\u09AA\u09B0\u09C7 API key \u09AC\u09CB\u09A4\u09BE\u09AE\u09C7 \u099A\u09BE\u09AA\u09C1\u09A8 \u0993 \u0995\u09C0 \u09AC\u09B8\u09BE\u09A8\u0964");
+      hist.forEach(function (h) { bubble(h.r === "u" ? "u" : "a", h.t); });
+    }
+    g("agKey").onclick = function () { g("agK").value = c.key || ""; setOpen(g("agSet").hidden); };
+    g("agClr").onclick = function () { if (busy) return; hist = []; lsSet("dr-agchat", []); drawHist(); };
+    g("agSave").onclick = function () {
+      var k = g("agK").value.trim(), ks = g("agKs"); if (!k) return toast("Paste the API key");
+      var dd = aiDetect(k); if (!dd) { ks.textContent = "\u0995\u09C0 \u099A\u09BF\u09A8\u09A4\u09C7 \u09AA\u09BE\u09B0\u09BF\u09A8\u09BF\u0964 \u09B6\u09C1\u09B0\u09C1 \u09B9\u0993\u09DF\u09BE \u0989\u099A\u09BF\u09A4: AIza\u2026, sk-\u2026, sk-ant-\u2026, sk-or-\u2026, gsk_\u2026 \u09AC\u09BE xai-\u2026"; return; }
+      g("agSave").disabled = true; ks.textContent = dd.name + " \u09B6\u09A8\u09BE\u0995\u09CD\u09A4 \u09B9\u09DF\u09C7\u099B\u09C7\u0964 \u0995\u09C0 \u09AF\u09BE\u099A\u09BE\u0987 \u09B9\u099A\u09CD\u099B\u09C7\u2026";
+      aiPick(dd, k).then(function (model) {
+        lsSet("dr-ai", { p: dd.p, key: k, base: dd.base || "", model: model }); c = aiCfg(); title(); setOpen(false); g("agSave").disabled = false; drawHist(); toast(dd.name + " ready");
+      }).catch(function (e) { g("agSave").disabled = false; ks.textContent = dd.name + " \u0995\u09C0 \u09A8\u09C7\u09DF\u09A8\u09BF: " + (e && e.message || e); });
+    };
+    title(); setOpen(!c.key); drawHist();
+    /* ---- নোটের টুল ---- */
+    function curId() { return cur && $("ntTx") ? cur.meta.id : ""; }
+    function find(a) {
+      var ref = a.id || a.title || ""; if (!ref) return Promise.resolve(null);
+      if (ref === "current") ref = curId(); if (!ref) return Promise.resolve(null);
+      return (curId() === ref ? flush() : Promise.resolve()).then(function () { return getMeta(ref); }).then(function (m) {
+        if (m && !m.trash) return m;
+        return rawMeta().then(function (r) {
+          r = r.filter(function (x) { return !x.trash; }); var q = String(ref).trim().toLowerCase();
+          return r.filter(function (x) { return String(x.title || "").toLowerCase() === q; })[0] || r.filter(function (x) { return String(x.title || "").toLowerCase().indexOf(q) >= 0; })[0] || null;
+        });
+      });
+    }
+    function textOf(m) { return curId() === m.id ? Promise.resolve($("ntTx").value) : getBody(m.id); }
+    function save(m, text, ttl) {
+      return textOf(m).then(function (old) {
+        undo.push({ id: m.id, text: old, t: m.t || "" }); g("agUn").hidden = false; g("agUn").textContent = "Undo edit (" + undo.length + ")"; changed = true;
+        if (curId() === m.id) {
+          var ta = $("ntTx"); ta.value = text; ta.dispatchEvent(new Event("input"));
+          if (ttl != null) { var ti = $("ntTi"); if (ti) { ti.value = ttl; ti.dispatchEvent(new Event("input")); } }
+          return flush();
+        }
+        if (ttl != null) m.t = ttl; m.updated = Date.now(); return putNote(m, text);
+      });
+    }
+    g("agUn").onclick = function () {
+      var u = undo.pop(); if (!u) return;
+      getMeta(u.id).then(function (m) {
+        if (!m) return;
+        if (curId() === u.id) { var ta = $("ntTx"); ta.value = u.text; ta.dispatchEvent(new Event("input")); return flush(); }
+        m.t = u.t; m.updated = Date.now(); return putNote(m, u.text);
+      }).then(function () { g("agUn").textContent = "Undo edit (" + undo.length + ")"; if (!undo.length) g("agUn").hidden = true; toast("Restored"); });
+    };
+    var NF = "Note not found. Use list_notes to see the ids.";
+    function runTool(a) {
+      var n = a.name;
+      if (n === "list_notes") {
+        return rawMeta().then(function (r) {
+          r = r.filter(function (x) { return !x.trash; }).sort(function (p, q) { return (q.updated || 0) - (p.updated || 0); });
+          var qq = String(a.query || "").toLowerCase();
+          if (!qq) return r;
+          var out = [], pr = Promise.resolve();
+          r.forEach(function (x) { pr = pr.then(function () { if (out.length >= 40) return; if (String(x.title || "").toLowerCase().indexOf(qq) >= 0) { out.push(x); return; } return getBody(x.id).then(function (b) { if (String(b).toLowerCase().indexOf(qq) >= 0) out.push(x); }); }); });
+          return pr.then(function () { return out; });
+        }).then(function (r) { return r.length ? r.slice(0, 60).map(function (x) { return x.id + " | " + (x.title || "Untitled") + " | " + (x.len || 0) + " chars"; }).join("\n") + (curId() ? "\n(current open note id: " + curId() + ")" : "") : "No notes."; });
+      }
+      if (n === "read_note") return find(a).then(function (m) { if (!m) return NF; return textOf(m).then(function (t) { var f = parseInt(a.from, 10) || 0, s = t.slice(f, f + 14000); return "[" + m.id + " | " + (m.title || "Untitled") + " | " + t.length + " chars]\n" + s + (t.length > f + 14000 ? "\n[... more: call read_note with from=\"" + (f + 14000) + "\"]" : ""); }); });
+      if (n === "create_note") {
+        var now = Date.now(), m = { id: nid(), created: now, updated: now, t: a.title || "", sep: 1 }; if (L.cat && !L.trash) m.cat = L.cat;
+        return putNote(m, a.body || "").then(function () { changed = true; undo.push({ id: m.id, text: "", t: m.t }); g("agUn").hidden = false; g("agUn").textContent = "Undo edit (" + undo.length + ")"; return "Created note " + m.id; });
+      }
+      if (n === "write_note") return find(a).then(function (m) { if (!m) return NF; return save(m, a.body || "", a.newtitle != null ? a.newtitle : null).then(function () { return "Saved (" + (a.body || "").length + " chars)."; }); });
+      if (n === "append_note") return find(a).then(function (m) { if (!m) return NF; return textOf(m).then(function (t) { return save(m, t + (t && !/\n$/.test(t) ? "\n" : "") + (a.body || ""), null); }).then(function () { return "Appended."; }); });
+      if (n === "replace_text") return find(a).then(function (m) {
+        if (!m) return NF; var i = String(a.body || "").indexOf("\n<<<WITH>>>"), fnd, rep;
+        if (i < 0) return "Bad format: BODY must be find text, a line <<<WITH>>>, then the replacement."; fnd = a.body.slice(0, i); rep = a.body.slice(i + 11).replace(/^\r?\n/, "");
+        return textOf(m).then(function (t) {
+          if (!fnd || t.indexOf(fnd) < 0) return "Text to find was not found in the note.";
+          var out = a.all === "yes" ? t.split(fnd).join(rep) : t.replace(fnd, function () { return rep; });
+          return save(m, out, null).then(function () { return "Replaced" + (a.all === "yes" ? " all occurrences." : " the first occurrence."); });
+        });
+      });
+      if (n === "trash_note") return find(a).then(function (m) { if (!m) return NF; if (curId() === m.id) return "That note is open in the editor; ask the user to close it first."; return setTrash([m.id], true).then(function () { changed = true; return "Moved to Trash."; }); });
+      if (n === "web_search") return agWebSearch(a.query || a.body || "");
+      if (n === "fetch_url") return agFetchUrl(a.url || a.body || "");
+      return Promise.resolve("Unknown tool: " + n);
+    }
+    function label(a) { return (a.name || "?") + (a.query ? " \u00b7 " + a.query : a.url ? " \u00b7 " + a.url : a.title ? " \u00b7 " + a.title : a.id ? " \u00b7 " + a.id : ""); }
+    /* ---- চ্যাট চালানো ---- */
+    function setBusy(on) { busy = on; g("agSend").innerHTML = on ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'; }
+    function send() {
+      if (busy) { stop = true; return; }
+      var inp = g("agIn"), text = inp.value.trim(); if (!text) return;
+      if (!c.key) { setOpen(true); return toast("Add the API key first"); }
+      inp.value = ""; stop = false; setBusy(true);
+      if (!hist.length) msgsEl.innerHTML = "";
+      bubble("u", text); hist.push({ r: "u", t: text });
+      var ctx = "[Context: " + (curId() ? "open note id=" + curId() + " title=\"" + String(cur.t || "").slice(0, 80) + "\"" : "no note is open (notes list screen)") + "]\n";
+      var msgs = hist.slice(-13, -1).map(function (h) { return { role: h.r === "u" ? "user" : "assistant", content: h.t }; });
+      if (msgs.length && msgs[0].role !== "user") msgs.shift();
+      msgs.push({ role: "user", content: ctx + text });
+      msgs = msgs.reduce(function (o, m) { var l = o[o.length - 1]; if (l && l.role === m.role) l.content += "\n\n" + m.content; else o.push({ role: m.role, content: m.content }); return o; }, []);
+      var step = 0, wait = bubble("sys", "\u2026");
+      function fin(say, err) {
+        wait.remove(); var t = say || (err ? "\u26A0 " + err : "\u2705"); bubble(err ? "err" : "a", t); if (!err) hist.push({ r: "a", t: t }); lsSet("dr-agchat", hist.slice(-40)); setBusy(false);
+      }
+      (function loop() {
+        if (stop) return fin("\u09A5\u09BE\u09AE\u09BE\u09A8\u09CB \u09B9\u09DF\u09C7\u099B\u09C7\u0964");
+        if (++step > 10) return fin("\u09AC\u09C7\u09B6\u09BF \u09A7\u09BE\u09AA \u09B9\u09DF\u09C7 \u0997\u09C7\u099B\u09C7, \u09A5\u09BE\u09AE\u09BF\u09DF\u09C7 \u09A6\u09BF\u09B2\u09BE\u09AE\u0964 \u0986\u09AC\u09BE\u09B0 \u09B2\u09BF\u0996\u09C7 \u0995\u09BE\u099C\u099F\u09BE \u099A\u09BE\u09B2\u09BF\u09DF\u09C7 \u09A8\u09BF\u09A8\u0964");
+        agCall(c, msgs).then(function (out) {
+          var p = agParse(out);
+          if (!p.calls.length) return fin(p.say || "\u2705");
+          if (p.say) { wait.remove(); bubble("a", p.say); wait = bubble("sys", "\u2026"); }
+          msgs.push({ role: "assistant", content: out });
+          var res = [], pr = Promise.resolve();
+          p.calls.slice(0, 6).forEach(function (a) {
+            pr = pr.then(function () {
+              if (stop) return; wait.textContent = "\u2699 " + label(a);
+              return runTool(a).then(function (r) { res.push("<result tool=\"" + a.name + "\">\n" + r + "\n</result>"); }, function (e) { res.push("<result tool=\"" + a.name + "\">\nError: " + (e && e.message || e) + "\n</result>"); });
+            });
+          });
+          return pr.then(function () { msgs.push({ role: "user", content: res.join("\n") || "(stopped)" }); loop(); });
+        }).catch(function (e) { fin("", e && e.message || String(e)); });
+      })();
+    }
+    g("agSend").onclick = send;
+  }
+  function aiPanel() { agPanel(); }
   function editMenu() {
     var ta = $("ntTx"), ti = $("ntTi"), isCheck = /^\s*[☐☑] /m.test(ta.value);
     pop([
