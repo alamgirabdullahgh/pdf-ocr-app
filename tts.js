@@ -147,4 +147,6 @@
       if (!built) {  hist = jget("drTtsHist", []); build(); renderHist(); getTok().then(function (t) { tok = t; if (tok) hist.filter(function (h) { return h.st === "run"; }).forEach(function (h) { poll(h.name); }); }); }
     }
   };
+  /* অ্যাপ রিলোড/ঠান্ডা চালুতে app.js আগে রাউট চালায়, tts.js তখনো তৈরি নয়; ঠিকানা #tts হলে এখন পাতা বানাই */
+  if (/^#tts/.test(location.hash)) DRTTS.show();
 })();
