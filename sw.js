@@ -1,6 +1,6 @@
-const V="dr-shell-v7";
+const V="dr-shell-v8";
 // PDF to OCR — অফলাইনে অ্যাপ খোলার জন্য
-const SHELL=["./","index.html","style.css?v=168","note.css?v=8","pdfocr.css?v=29","note.js?v=11","tts.js?v=1","ttstok.enc.js?v=1","pdfocr.js?v=54","app.js?v=197","account.js?v=3","ads.js?v=1","boot.js?v=11","manifest.webmanifest","icons/icon-192.png","fonts/playfair-display-latin-800-italic.woff2","icons/icon-512.png","data/lib/pdf.min.js?v=1","data/lib/pdf.worker.min.js?v=1","data/lib/pdf-lib.min.js?v=1","fonts/noto-sans-bengali-bengali-wght.woff2","fonts/noto-sans-bengali-latin-wght.woff2","fonts/indopak-waqf-lazim.woff2"];
+const SHELL=["./","index.html","style.css?v=168","note.css?v=8","pdfocr.css?v=29","note.js?v=12","tts.js?v=1","ttstok.enc.js?v=1","pdfocr.js?v=54","app.js?v=197","account.js?v=3","ads.js?v=1","boot.js?v=11","manifest.webmanifest","icons/icon-192.png","fonts/playfair-display-latin-800-italic.woff2","icons/icon-512.png","data/lib/pdf.min.js?v=1","data/lib/pdf.worker.min.js?v=1","data/lib/pdf-lib.min.js?v=1","fonts/noto-sans-bengali-bengali-wght.woff2","fonts/noto-sans-bengali-latin-wght.woff2","fonts/indopak-waqf-lazim.woff2"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("dr-shell-")&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{

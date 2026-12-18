@@ -327,7 +327,7 @@
     items.push('<div class="nt-dsep"></div>');
     IC.ai = IC.ai || "M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z";
     IC.tts = IC.tts || "M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z";
-    it("tts", "Text to speech", function () { lock(false); location.hash = "#tts"; });
+    items.push('<a class="dr-nav" href="#tts" data-nav="tts"><i>🔊</i><span class="nv"><b>টেক্সট টু স্পিচ</b><small>লেখা থেকে বাংলা অডিও বানান, শুনুন ও ডাউনলোড করুন</small></span><u aria-hidden="true">›</u></a>');
     it("ai", "AI assistant", function () { aiPanel(); });
     it("backup", "Backup", function () { pop([["Backup all notes to a file", backupOut], ["Restore from backup file", backupIn]]); });
     it("trash", "Trash", function () { L.trash = true; L.cat = ""; }, L.trash);
@@ -336,6 +336,8 @@
     var dp = $("ntDp");
     dp.innerHTML = '<div class="nt-dh">Daily Note</div>' + items.join("");
     dp.onclick = function (e) {
+      var tl = e.target.closest(".dr-nav");
+      if (tl) { e.preventDefault(); closeDrawer(); lock(false); location.hash = "#tts"; return; }
       var b = e.target.closest(".nt-di"); if (!b) return;
       var f = fns[+b.getAttribute("data-i")]; closeDrawer(); f();
       if (L.selMode) { L.selMode = false; L.sel = {}; }
