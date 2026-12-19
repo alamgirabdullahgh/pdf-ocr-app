@@ -33,7 +33,7 @@ jobs:
       - name: Prepare web files
         run: |
           mkdir www
-          cp -r index.html app.js note.js note.css pdfocr.js pdfocr.css ads.js boot.js style.css sw.js manifest.webmanifest icons fonts data www/
+          cp -r index.html app.js note.js note.css pdfocr.js pdfocr.css ads.js tts.js ttstok.enc.js account.js boot.js style.css sw.js manifest.webmanifest icons fonts data www/
           # প্রতিটি বিল্ডের নম্বর অ্যাপে বসে (অ্যাপের আপডেট-যাচাইয়ের সাথে মেলাতে)
           sed -i "s/__BUILD_ID__/${{ github.run_number }}/" www/app.js
       - name: Minify web files
