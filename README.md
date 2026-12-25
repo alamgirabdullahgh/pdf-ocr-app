@@ -1,2 +1,3 @@
-# pdf-ocr-app
-ব্রিজ: পুরনো PDF to OCR অ্যাপ এখান থেকে একবার আপডেট হয়ে Daily-OCR-এ চলে যায়। মুছবেন না।
+# ব্রিজ (মুছবেন না)
+
+পুরনো "PDF to OCR" অ্যাপ এই রিপোতে আপডেট খোঁজে। এখানকার রিলিজ থেকে সেটি একবার Daily OCR-এ আপডেট হয়, এরপর থেকে আপডেট নেয় [Daily-OCR](https://github.com/alamgirabdullahgh/Daily-OCR) থেকে।
